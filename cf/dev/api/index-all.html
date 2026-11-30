@@ -1195,6 +1195,17 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="org/checkerframework/afu/annotator/find/ConstructorInsertion.html#addReceiverInsertion(org.checkerframework.afu.annotator.find.ReceiverInsertion)" class="member-name-link">addReceiverInsertion(ReceiverInsertion)</a> - Method in class org.checkerframework.afu.annotator.find.<a href="org/checkerframework/afu/annotator/find/ConstructorInsertion.html" title="class in org.checkerframework.afu.annotator.find">ConstructorInsertion</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="org/checkerframework/checker/initialization/InitializationFieldAccessAnnotatedTypeFactory.html#addRedundantFlowAnalysisValues(org.checkerframework.dataflow.cfg.ControlFlowGraph,java.util.IdentityHashMap)" class="member-name-link">addRedundantFlowAnalysisValues(ControlFlowGraph, IdentityHashMap&lt;Node, CFValue&gt;)</a> - Method in class org.checkerframework.checker.initialization.<a href="org/checkerframework/checker/initialization/InitializationFieldAccessAnnotatedTypeFactory.html" title="class in org.checkerframework.checker.initialization">InitializationFieldAccessAnnotatedTypeFactory</a></dt>
+<dd>
+<div class="block">In a method whose analysis is redundant, the analysis computes <code>@Initialized</code> for every
+ local variable and every assignment to one.</div>
+</dd>
+<dt><a href="org/checkerframework/framework/type/GenericAnnotatedTypeFactory.html#addRedundantFlowAnalysisValues(org.checkerframework.dataflow.cfg.ControlFlowGraph,java.util.IdentityHashMap)" class="member-name-link">addRedundantFlowAnalysisValues(ControlFlowGraph, IdentityHashMap&lt;Node, Value&gt;)</a> - Method in class org.checkerframework.framework.type.<a href="org/checkerframework/framework/type/GenericAnnotatedTypeFactory.html" title="class in org.checkerframework.framework.type">GenericAnnotatedTypeFactory</a></dt>
+<dd>
+<div class="block">Adds the values that the dataflow analysis of <code>cfg</code> computes to <code>nodeValues</code>, for
+ a method or a lambda whose analysis is skipped because <a href="org/checkerframework/framework/type/GenericAnnotatedTypeFactory.html#isFlowAnalysisRedundant(org.checkerframework.dataflow.cfg.UnderlyingAST.CFGMethod,java.util.List)"><code>GenericAnnotatedTypeFactory.isFlowAnalysisRedundant(org.checkerframework.dataflow.cfg.UnderlyingAST.CFGMethod, java.util.List&lt;org.checkerframework.framework.flow.CFAbstractAnalysis.FieldInitialValue&lt;Value&gt;&gt;)</code></a>
+ returned true.</div>
+</dd>
 <dt><a href="org/checkerframework/framework/type/visitor/EquivalentAtmComboScannerVisitedTest.html#addReplacesTheResult()" class="member-name-link">addReplacesTheResult()</a> - Method in class org.checkerframework.framework.type.visitor.<a href="org/checkerframework/framework/type/visitor/EquivalentAtmComboScannerVisitedTest.html" title="class in org.checkerframework.framework.type.visitor">EquivalentAtmComboScannerVisitedTest</a></dt>
 <dd>
 <div class="block">Adding a pair again replaces its result, and a null result is distinguished from an absent
@@ -13316,6 +13327,15 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="org/checkerframework/framework/testchecker/javaexpression/qual/FlowExp.html" class="type-name-link" title="annotation interface in org.checkerframework.framework.testchecker.javaexpression.qual">FlowExp</a> - Annotation Interface in <a href="org/checkerframework/framework/testchecker/javaexpression/qual/package-summary.html">org.checkerframework.framework.testchecker.javaexpression.qual</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="org/checkerframework/framework/flow/FlowRefinementSources.html" class="type-name-link" title="class in org.checkerframework.framework.flow">FlowRefinementSources&lt;V&gt;</a> - Class in <a href="org/checkerframework/framework/flow/package-summary.html">org.checkerframework.framework.flow</a></dt>
+<dd>
+<div class="block">Decides whether the dataflow analysis of a method can compute a value that has a relevant
+ qualifier.</div>
+</dd>
+<dt><a href="org/checkerframework/framework/flow/FlowRefinementSources.html#%3Cinit%3E(org.checkerframework.framework.type.GenericAnnotatedTypeFactory)" class="member-name-link">FlowRefinementSources(GenericAnnotatedTypeFactory&lt;V, ?, ?, ?&gt;)</a> - Constructor for class org.checkerframework.framework.flow.<a href="org/checkerframework/framework/flow/FlowRefinementSources.html" title="class in org.checkerframework.framework.flow">FlowRefinementSources</a></dt>
+<dd>
+<div class="block">Creates a FlowRefinementSources.</div>
+</dd>
 <dt><a href="org/checkerframework/framework/type/GenericAnnotatedTypeFactory.html#flowResult" class="member-name-link">flowResult</a> - Variable in class org.checkerframework.framework.type.<a href="org/checkerframework/framework/type/GenericAnnotatedTypeFactory.html" title="class in org.checkerframework.framework.type">GenericAnnotatedTypeFactory</a></dt>
 <dd>
 <div class="block">The merged result of all the analyses performed in the current compilation unit.</div>
@@ -22859,6 +22879,11 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Returns true if this kind is a constructor reference.</div>
 </dd>
+<dt><a href="org/checkerframework/framework/flow/FlowRefinementSources.html#isConstructorResultQualifierUsed()" class="member-name-link">isConstructorResultQualifierUsed()</a> - Method in class org.checkerframework.framework.flow.<a href="org/checkerframework/framework/flow/FlowRefinementSources.html" title="class in org.checkerframework.framework.flow">FlowRefinementSources</a></dt>
+<dd>
+<div class="block">Returns true if the type of an object creation can have the primary qualifier of the return
+ type of the constructor.</div>
+</dd>
 <dt><a href="org/checkerframework/framework/type/DefaultTypeHierarchy.html#isContainedBy(org.checkerframework.framework.type.AnnotatedTypeMirror,org.checkerframework.framework.type.AnnotatedTypeMirror,boolean)" class="member-name-link">isContainedBy(AnnotatedTypeMirror, AnnotatedTypeMirror, boolean)</a> - Method in class org.checkerframework.framework.type.<a href="org/checkerframework/framework/type/DefaultTypeHierarchy.html" title="class in org.checkerframework.framework.type">DefaultTypeHierarchy</a></dt>
 <dd>
 <div class="block">Returns true if <code>outside</code> contains <code>inside</code>, that is, if the set of types denoted
@@ -23178,6 +23203,21 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Returns true iff the argument is a primitive floating point type.</div>
 </dd>
+<dt><a href="org/checkerframework/checker/nullness/KeyForAnnotatedTypeFactory.html#isFlowAnalysisRedundant(org.checkerframework.dataflow.cfg.UnderlyingAST.CFGMethod,java.util.List)" class="member-name-link">isFlowAnalysisRedundant(UnderlyingAST.CFGMethod, List&lt;CFAbstractAnalysis.FieldInitialValue&lt;KeyForValue&gt;&gt;)</a> - Method in class org.checkerframework.checker.nullness.<a href="org/checkerframework/checker/nullness/KeyForAnnotatedTypeFactory.html" title="class in org.checkerframework.checker.nullness">KeyForAnnotatedTypeFactory</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="org/checkerframework/checker/initialization/InitializationFieldAccessAnnotatedTypeFactory.html#isFlowAnalysisRedundant(org.checkerframework.dataflow.cfg.UnderlyingAST.CFGMethod,java.util.List)" class="member-name-link">isFlowAnalysisRedundant(UnderlyingAST.CFGMethod, List&lt;CFAbstractAnalysis.FieldInitialValue&lt;CFValue&gt;&gt;)</a> - Method in class org.checkerframework.checker.initialization.<a href="org/checkerframework/checker/initialization/InitializationFieldAccessAnnotatedTypeFactory.html" title="class in org.checkerframework.checker.initialization">InitializationFieldAccessAnnotatedTypeFactory</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="org/checkerframework/framework/flow/FlowRefinementSources.html#isFlowAnalysisRedundant(org.checkerframework.dataflow.cfg.UnderlyingAST.CFGMethod,java.util.List)" class="member-name-link">isFlowAnalysisRedundant(UnderlyingAST.CFGMethod, List&lt;CFAbstractAnalysis.FieldInitialValue&lt;V&gt;&gt;)</a> - Method in class org.checkerframework.framework.flow.<a href="org/checkerframework/framework/flow/FlowRefinementSources.html" title="class in org.checkerframework.framework.flow">FlowRefinementSources</a></dt>
+<dd>
+<div class="block">Returns true if the dataflow analysis of <code>method</code> cannot compute a value that has a
+ relevant qualifier.</div>
+</dd>
+<dt><a href="org/checkerframework/framework/type/GenericAnnotatedTypeFactory.html#isFlowAnalysisRedundant(org.checkerframework.dataflow.cfg.UnderlyingAST.CFGMethod,java.util.List)" class="member-name-link">isFlowAnalysisRedundant(UnderlyingAST.CFGMethod, List&lt;CFAbstractAnalysis.FieldInitialValue&lt;Value&gt;&gt;)</a> - Method in class org.checkerframework.framework.type.<a href="org/checkerframework/framework/type/GenericAnnotatedTypeFactory.html" title="class in org.checkerframework.framework.type">GenericAnnotatedTypeFactory</a></dt>
+<dd>
+<div class="block">Returns true if the dataflow analysis of <code>method</code> cannot refine any type: every value
+ and every store that the analysis would compute contains no more information than the
+ declared types and the values that <a href="org/checkerframework/framework/type/GenericAnnotatedTypeFactory.html#addRedundantFlowAnalysisValues(org.checkerframework.dataflow.cfg.ControlFlowGraph,java.util.IdentityHashMap)"><code>GenericAnnotatedTypeFactory.addRedundantFlowAnalysisValues(org.checkerframework.dataflow.cfg.ControlFlowGraph, java.util.IdentityHashMap&lt;org.checkerframework.dataflow.cfg.node.Node, Value&gt;)</code></a> supplies.</div>
+</dd>
 <dt><a href="org/checkerframework/dataflow/expression/JavaExpressionParseException.html#isFlowParseError()" class="member-name-link">isFlowParseError()</a> - Method in exception class org.checkerframework.dataflow.expression.<a href="org/checkerframework/dataflow/expression/JavaExpressionParseException.html" title="class in org.checkerframework.dataflow.expression">JavaExpressionParseException</a></dt>
 <dd>
 <div class="block">Returns true if this is a flowexpr.parse.error.</div>
@@ -23406,6 +23446,11 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Returns true if the invocation of this constraint has been reduced as part of this inference
  problem, so that its additional argument constraints can be created.</div>
+</dd>
+<dt><a href="org/checkerframework/framework/flow/FlowRefinementSources.html#isIrrelevantQualifier(javax.lang.model.element.AnnotationMirror)" class="member-name-link">isIrrelevantQualifier(AnnotationMirror)</a> - Method in class org.checkerframework.framework.flow.<a href="org/checkerframework/framework/flow/FlowRefinementSources.html" title="class in org.checkerframework.framework.flow">FlowRefinementSources</a></dt>
+<dd>
+<div class="block">Returns true if <code>anno</code> is irrelevant: a value with only irrelevant qualifiers is what
+ the type factory computes without the analysis, or what <a href="org/checkerframework/framework/type/GenericAnnotatedTypeFactory.html#addRedundantFlowAnalysisValues(org.checkerframework.dataflow.cfg.ControlFlowGraph,java.util.IdentityHashMap)"><code>GenericAnnotatedTypeFactory.addRedundantFlowAnalysisValues(org.checkerframework.dataflow.cfg.ControlFlowGraph, java.util.IdentityHashMap&lt;org.checkerframework.dataflow.cfg.node.Node, Value&gt;)</code></a> supplies.</div>
 </dd>
 <dt><a href="org/checkerframework/checker/i18nformatter/I18nFormatterTreeUtil.html#isIsFormatCall(org.checkerframework.dataflow.cfg.node.MethodInvocationNode,org.checkerframework.framework.type.AnnotatedTypeFactory)" class="member-name-link">isIsFormatCall(MethodInvocationNode, AnnotatedTypeFactory)</a> - Method in class org.checkerframework.checker.i18nformatter.<a href="org/checkerframework/checker/i18nformatter/I18nFormatterTreeUtil.html" title="class in org.checkerframework.checker.i18nformatter">I18nFormatterTreeUtil</a></dt>
 <dd>
@@ -24089,6 +24134,15 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Returns true if users can write type annotations from this type system on the given Java
  type.</div>
+</dd>
+<dt><a href="org/checkerframework/framework/flow/FlowRefinementSources.html#isRelevantInvocation(com.sun.source.tree.MethodInvocationTree)" class="member-name-link">isRelevantInvocation(MethodInvocationTree)</a> - Method in class org.checkerframework.framework.flow.<a href="org/checkerframework/framework/flow/FlowRefinementSources.html" title="class in org.checkerframework.framework.flow">FlowRefinementSources</a></dt>
+<dd>
+<div class="block">Returns true if the transfer function treats <code>tree</code> specially, so that the analysis can
+ compute a value with a relevant qualifier for its arguments or its receiver.</div>
+</dd>
+<dt><a href="org/checkerframework/framework/flow/FlowRefinementSources.html#isRelevantValue(V)" class="member-name-link">isRelevantValue(V)</a> - Method in class org.checkerframework.framework.flow.<a href="org/checkerframework/framework/flow/FlowRefinementSources.html" title="class in org.checkerframework.framework.flow">FlowRefinementSources</a></dt>
+<dd>
+<div class="block">Returns true if <code>value</code> has a relevant qualifier.</div>
 </dd>
 <dt><a href="org/checkerframework/javacutil/ElementUtils.html#isResourceVariable(javax.lang.model.element.Element)" class="member-name-link">isResourceVariable(Element)</a> - Static method in class org.checkerframework.javacutil.<a href="org/checkerframework/javacutil/ElementUtils.html" title="class in org.checkerframework.javacutil">ElementUtils</a></dt>
 <dd>
@@ -30991,7 +31045,9 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/checkerframework/checker/guieffect/GuiEffectVisitor.html#processClassTree(com.sun.source.tree.ClassTree)" class="member-name-link">processClassTree(ClassTree)</a> - Method in class org.checkerframework.checker.guieffect.<a href="org/checkerframework/checker/guieffect/GuiEffectVisitor.html" title="class in org.checkerframework.checker.guieffect">GuiEffectVisitor</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="org/checkerframework/checker/initialization/InitializationFieldAccessVisitor.html#processClassTree(com.sun.source.tree.ClassTree)" class="member-name-link">processClassTree(ClassTree)</a> - Method in class org.checkerframework.checker.initialization.<a href="org/checkerframework/checker/initialization/InitializationFieldAccessVisitor.html" title="class in org.checkerframework.checker.initialization">InitializationFieldAccessVisitor</a></dt>
-<dd>&nbsp;</dd>
+<dd>
+<div class="block">Visits the classes nested in <code>classTree</code>, at any depth, and nothing else.</div>
+</dd>
 <dt><a href="org/checkerframework/checker/initialization/InitializationVisitor.html#processClassTree(com.sun.source.tree.ClassTree)" class="member-name-link">processClassTree(ClassTree)</a> - Method in class org.checkerframework.checker.initialization.<a href="org/checkerframework/checker/initialization/InitializationVisitor.html" title="class in org.checkerframework.checker.initialization">InitializationVisitor</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="org/checkerframework/checker/interning/InterningVisitor.html#processClassTree(com.sun.source.tree.ClassTree)" class="member-name-link">processClassTree(ClassTree)</a> - Method in class org.checkerframework.checker.interning.<a href="org/checkerframework/checker/interning/InterningVisitor.html" title="class in org.checkerframework.checker.interning">InterningVisitor</a></dt>

@@ -162,11 +162,26 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected <a href="InitializationAnalysis.html" title="class in org.checkerframework.checker.initialization">InitializationAnalysis</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#createFlowAnalysis()" class="member-name-link">createFlowAnalysis</a>()</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#addRedundantFlowAnalysisValues(org.checkerframework.dataflow.cfg.ControlFlowGraph,java.util.IdentityHashMap)" class="member-name-link">addRedundantFlowAnalysisValues</a><wbr>(<a href="../../dataflow/cfg/ControlFlowGraph.html" title="class in org.checkerframework.dataflow.cfg">ControlFlowGraph</a>&nbsp;cfg,
+ <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/IdentityHashMap.html" title="class or interface in java.util" class="external-link">IdentityHashMap</a>&lt;<a href="../../dataflow/cfg/node/Node.html" title="class in org.checkerframework.dataflow.cfg.node">Node</a>,<wbr><a href="../../framework/flow/CFValue.html" title="class in org.checkerframework.framework.flow">CFValue</a>&gt;&nbsp;nodeValues)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">In a method whose analysis is redundant, the analysis computes <code>@Initialized</code> for every
+ local variable and every assignment to one.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected <a href="InitializationAnalysis.html" title="class in org.checkerframework.checker.initialization">InitializationAnalysis</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#createFlowAnalysis()" class="member-name-link">createFlowAnalysis</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the appropriate flow analysis class that is used for the
  org.checkerframework.dataflow analysis.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isFlowAnalysisRedundant(org.checkerframework.dataflow.cfg.UnderlyingAST.CFGMethod,java.util.List)" class="member-name-link">isFlowAnalysisRedundant</a><wbr>(<a href="../../dataflow/cfg/UnderlyingAST.CFGMethod.html" title="class in org.checkerframework.dataflow.cfg">UnderlyingAST.CFGMethod</a>&nbsp;method,
+ <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="../../framework/flow/CFAbstractAnalysis.FieldInitialValue.html" title="class in org.checkerframework.framework.flow">CFAbstractAnalysis.FieldInitialValue</a>&lt;<a href="../../framework/flow/CFValue.html" title="class in org.checkerframework.framework.flow">CFValue</a>&gt;&gt;&nbsp;fieldValues)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns true if the dataflow analysis of <code>method</code> cannot refine any type: every value
+ and every store that the analysis would compute contains no more information than the
+ declared types and the values that <a href="../../framework/type/GenericAnnotatedTypeFactory.html#addRedundantFlowAnalysisValues(org.checkerframework.dataflow.cfg.ControlFlowGraph,java.util.IdentityHashMap)"><code>GenericAnnotatedTypeFactory.addRedundantFlowAnalysisValues(org.checkerframework.dataflow.cfg.ControlFlowGraph, java.util.IdentityHashMap&lt;org.checkerframework.dataflow.cfg.node.Node, Value&gt;)</code></a> supplies.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#performFlowAnalysisForClassImpl(com.sun.source.tree.ClassTree)" class="member-name-link">performFlowAnalysisForClassImpl</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/jdk.compiler/com/sun/source/tree/ClassTree.html" title="class or interface in com.sun.source.tree" class="external-link">ClassTree</a>&nbsp;classTree)</code></div>
@@ -218,6 +233,54 @@ loadScripts(document, 'script');</script>
 <section class="method-details" id="method-detail">
 <h2>Method Details</h2>
 <ul class="member-list">
+<li>
+<section class="detail" id="isFlowAnalysisRedundant(org.checkerframework.dataflow.cfg.UnderlyingAST.CFGMethod,java.util.List)">
+<h3>isFlowAnalysisRedundant</h3>
+<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">isFlowAnalysisRedundant</span><wbr><span class="parameters">(<a href="../../dataflow/cfg/UnderlyingAST.CFGMethod.html" title="class in org.checkerframework.dataflow.cfg">UnderlyingAST.CFGMethod</a>&nbsp;method,
+ <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="../../framework/flow/CFAbstractAnalysis.FieldInitialValue.html" title="class in org.checkerframework.framework.flow">CFAbstractAnalysis.FieldInitialValue</a>&lt;<a href="../../framework/flow/CFValue.html" title="class in org.checkerframework.framework.flow">CFValue</a>&gt;&gt;&nbsp;fieldValues)</span></div>
+<div class="block"><span class="description-from-type-label">Description copied from class:&nbsp;<code><a href="../../framework/type/GenericAnnotatedTypeFactory.html#isFlowAnalysisRedundant(org.checkerframework.dataflow.cfg.UnderlyingAST.CFGMethod,java.util.List)">GenericAnnotatedTypeFactory</a></code></span></div>
+<div class="block">Returns true if the dataflow analysis of <code>method</code> cannot refine any type: every value
+ and every store that the analysis would compute contains no more information than the
+ declared types and the values that <a href="../../framework/type/GenericAnnotatedTypeFactory.html#addRedundantFlowAnalysisValues(org.checkerframework.dataflow.cfg.ControlFlowGraph,java.util.IdentityHashMap)"><code>GenericAnnotatedTypeFactory.addRedundantFlowAnalysisValues(org.checkerframework.dataflow.cfg.ControlFlowGraph, java.util.IdentityHashMap&lt;org.checkerframework.dataflow.cfg.node.Node, Value&gt;)</code></a> supplies. The
+ analysis of such a method, and of the lambdas in it, is skipped.
+
+ <p>An override must return false if the transfer functions of the analysis have another
+ effect, such as reporting an error. It must also return false for a method that has a
+ postcondition: a skipped method has no exit stores, so its postconditions are not checked.
+
+ <p>This method is only called for a method that is not a constructor, that has no captured
+ store, and whose initial store has no values of final local variables of an enclosing method,
+ and not with <code>-Acfgviz</code> or <code>-Aflowdotdir</code>.
+
+ <p><a href="../../framework/flow/FlowRefinementSources.html" title="class in org.checkerframework.framework.flow"><code>FlowRefinementSources</code></a> implements an override.</div>
+<dl class="notes">
+<dt>Overrides:</dt>
+<dd><code><a href="../../framework/type/GenericAnnotatedTypeFactory.html#isFlowAnalysisRedundant(org.checkerframework.dataflow.cfg.UnderlyingAST.CFGMethod,java.util.List)">isFlowAnalysisRedundant</a></code>&nbsp;in class&nbsp;<code><a href="../../framework/type/GenericAnnotatedTypeFactory.html" title="class in org.checkerframework.framework.type">GenericAnnotatedTypeFactory</a>&lt;<a href="../../framework/flow/CFValue.html" title="class in org.checkerframework.framework.flow">CFValue</a>,<wbr><a href="InitializationStore.html" title="class in org.checkerframework.checker.initialization">InitializationStore</a>,<wbr><a href="InitializationTransfer.html" title="class in org.checkerframework.checker.initialization">InitializationTransfer</a>,<wbr><a href="InitializationAnalysis.html" title="class in org.checkerframework.checker.initialization">InitializationAnalysis</a>&gt;</code></dd>
+<dt>Parameters:</dt>
+<dd><code>method</code> - the method that is about to be analyzed</dd>
+<dd><code>fieldValues</code> - the abstract values of the fields of the class of <code>method</code></dd>
+<dt>Returns:</dt>
+<dd>true if the dataflow analysis of <code>method</code> cannot refine any type</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="addRedundantFlowAnalysisValues(org.checkerframework.dataflow.cfg.ControlFlowGraph,java.util.IdentityHashMap)">
+<h3>addRedundantFlowAnalysisValues</h3>
+<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">addRedundantFlowAnalysisValues</span><wbr><span class="parameters">(<a href="../../dataflow/cfg/ControlFlowGraph.html" title="class in org.checkerframework.dataflow.cfg">ControlFlowGraph</a>&nbsp;cfg,
+ <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/IdentityHashMap.html" title="class or interface in java.util" class="external-link">IdentityHashMap</a>&lt;<a href="../../dataflow/cfg/node/Node.html" title="class in org.checkerframework.dataflow.cfg.node">Node</a>,<wbr><a href="../../framework/flow/CFValue.html" title="class in org.checkerframework.framework.flow">CFValue</a>&gt;&nbsp;nodeValues)</span></div>
+<div class="block">In a method whose analysis is redundant, the analysis computes <code>@Initialized</code> for every
+ local variable and every assignment to one. Their declared type is the top type, so the type
+ factory needs these values. Nodes in dead code get no value, as in the analysis.</div>
+<dl class="notes">
+<dt>Overrides:</dt>
+<dd><code><a href="../../framework/type/GenericAnnotatedTypeFactory.html#addRedundantFlowAnalysisValues(org.checkerframework.dataflow.cfg.ControlFlowGraph,java.util.IdentityHashMap)">addRedundantFlowAnalysisValues</a></code>&nbsp;in class&nbsp;<code><a href="../../framework/type/GenericAnnotatedTypeFactory.html" title="class in org.checkerframework.framework.type">GenericAnnotatedTypeFactory</a>&lt;<a href="../../framework/flow/CFValue.html" title="class in org.checkerframework.framework.flow">CFValue</a>,<wbr><a href="InitializationStore.html" title="class in org.checkerframework.checker.initialization">InitializationStore</a>,<wbr><a href="InitializationTransfer.html" title="class in org.checkerframework.checker.initialization">InitializationTransfer</a>,<wbr><a href="InitializationAnalysis.html" title="class in org.checkerframework.checker.initialization">InitializationAnalysis</a>&gt;</code></dd>
+<dt>Parameters:</dt>
+<dd><code>cfg</code> - the control flow graph whose analysis is skipped</dd>
+<dd><code>nodeValues</code> - the values of the nodes of <code>cfg</code></dd>
+</dl>
+</section>
+</li>
 <li>
 <section class="detail" id="createFlowAnalysis()">
 <h3>createFlowAnalysis</h3>
