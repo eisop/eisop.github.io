@@ -92,7 +92,7 @@ loadScripts(document, 'script');</script>
 <hr>
 <div class="type-signature"><span class="modifiers">public class </span><span class="element-name type-name-label">AnnotationFileElementTypesTest</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
-<div class="block">Unit test for <code>AnnotationFileElementTypes.buildSigIndex(java.util.List&lt;javax.lang.model.element.ExecutableElement&gt;)</code> and <code>AnnotationFileElementTypes.findAnnotatedJdk(java.lang.Class&lt;?&gt;)</code>.
+<div class="block">Unit test for <code>AnnotationFileElementTypes.buildSigIndex(java.util.List&lt;javax.lang.model.element.ExecutableElement&gt;)</code> and <code>AnnotationFileElementTypes.findAnnotatedJdk(java.lang.Class&lt;?&gt;, java.lang.Class&lt;?&gt;)</code>.
 
  <p>Regression test for a crash: <code>TypesUtils.simpleTypeName</code> throws <a href="../../javacutil/BugInCF.html" title="class in org.checkerframework.javacutil"><code>BugInCF</code></a> (a <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/RuntimeException.html" title="class or interface in java.lang" class="external-link"><code>RuntimeException</code></a>) for a parameter whose type
  is <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.compiler/javax/lang/model/type/TypeKind.html#ERROR" title="class or interface in javax.lang.model.type" class="external-link"><code>TypeKind.ERROR</code></a> -- which is exactly what happens for an unresolvable parameter type,
@@ -159,8 +159,9 @@ loadScripts(document, 'script');</script>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#testFindAnnotatedJdk()" class="member-name-link">testFindAnnotatedJdk</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block"><code>findAnnotatedJdk</code> returns the annotated JDK in the jar or directory of the factory
- class if it has one, even when a jar earlier on the class path has an annotated JDK too, and
- otherwise the first one on the class path.</div>
+ class if it has one, even when a jar earlier on the class path has an annotated JDK too;
+ otherwise the one in the jar of the framework class if it has one; and otherwise the first
+ one on the class path.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#unresolvableParameterTypeIsErrorKind()" class="member-name-link">unresolvableParameterTypeIsErrorKind</a>()</code></div>
@@ -254,8 +255,9 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">testFindAnnotatedJdk</span>()
                           throws <span class="exceptions"><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Exception.html" title="class or interface in java.lang" class="external-link">Exception</a></span></div>
 <div class="block"><code>findAnnotatedJdk</code> returns the annotated JDK in the jar or directory of the factory
- class if it has one, even when a jar earlier on the class path has an annotated JDK too, and
- otherwise the first one on the class path.</div>
+ class if it has one, even when a jar earlier on the class path has an annotated JDK too;
+ otherwise the one in the jar of the framework class if it has one; and otherwise the first
+ one on the class path.</div>
 <dl class="notes">
 <dt>Throws:</dt>
 <dd><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Exception.html" title="class or interface in java.lang" class="external-link">Exception</a></code></dd>

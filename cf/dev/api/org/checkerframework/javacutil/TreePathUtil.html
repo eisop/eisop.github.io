@@ -468,7 +468,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="../checker/nullness/qual/Nullable.html" title="annotation interface in org.checkerframework.checker.nullness.qual">@Nullable</a> <a href="https://docs.oracle.com/en/java/javase/21/docs/api/jdk.compiler/com/sun/source/tree/Tree.html" title="class or interface in com.sun.source.tree" class="external-link">Tree</a></span>&nbsp;<span class="element-name">getContextForPolyExpression</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/jdk.compiler/com/sun/source/util/TreePath.html" title="class or interface in com.sun.source.util" class="external-link">TreePath</a>&nbsp;treePath)</span></div>
 <div class="block">Returns the tree representing the context for the poly expression which is the leaf of <code>
  treePath</code>. The context then can be used to find the target type of the poly expression.
- Returns null if the leaf of <code>treePath</code> is not a poly expression.</div>
+ Returns null if the leaf of <code>treePath</code> is not a poly expression.
+
+ <p>The right-hand operand of a compound assignment such as <code>s += e</code> has no context: it
+ is an operand of the binary operation, so it is a standalone expression (JLS 15.26.2).</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>treePath</code> - a path. If the leaf of the path is a poly expression, then its context is

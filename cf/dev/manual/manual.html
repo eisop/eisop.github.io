@@ -80,7 +80,7 @@ Custom pluggable types for Java
 <!--CUT STYLE book--><!--CUT DEF chapter 1 --><div class="center">
 <img src="CFLogo.png">
 </div><table class="title"><tr><td style="padding:1ex"><h1 class="titlemain">The Checker Framework Manual: <br>
-Custom pluggable types for Java</h1><h3 class="titlerest"><a href="https://eisop.github.io/"><span style="font-family:monospace">https://eisop.github.io/</span></a></h3><h3 class="titlerest">Version 3.55.1-eisop2 (29 Nov 2026)</h3></td></tr>
+Custom pluggable types for Java</h1><h3 class="titlerest"><a href="https://eisop.github.io/"><span style="font-family:monospace">https://eisop.github.io/</span></a></h3><h3 class="titlerest">Version 3.55.1-eisop2 (3 Dec 2026)</h3></td></tr>
 </table><p><span style="font-weight:bold">For the impatient:</span>
 Section <a href="#installation">1.3</a>
 describes how to <span style="font-weight:bold">install and use</span> pluggable type-checkers.</p><p>This manual is also available in <a href="https://eisop.github.io/cf/manual/checker-framework-manual.pdf">PDF</a>.</p><!--TOC chapter id="sec1" Contents-->
@@ -996,7 +996,8 @@ Format of diagnostic messages; see Section <a href="#creating-debugging-options
 <span style="font-family:monospace">-ApermitMissingJdk</span>,
 <span style="font-family:monospace">-AparseAllJdk</span>,
 <span style="font-family:monospace">-AstubDebug</span>
-Stub and JDK libraries; see Section <a href="#creating-debugging-options-libraries">36.12.3</a>.</li><li class="li-itemize"><span style="font-family:monospace">-Afilenames</span>,
+Stub and JDK libraries; see Section <a href="#creating-debugging-options-libraries">36.12.3</a>.
+<span style="font-family:monospace">-AparseAllJdk</span> needs a Checker Framework built from source.</li><li class="li-itemize"><span style="font-family:monospace">-Afilenames</span>,
 <span style="font-family:monospace">-Ashowchecks</span>,
 <span style="font-family:monospace">-AshowWpiFailedInferences</span>
 Progress tracing; see Section <a href="#creating-debugging-options-progress">36.12.4</a>.</li><li class="li-itemize"><span style="font-family:monospace">-AoutputArgsToFile</span>
@@ -11774,7 +11775,11 @@ it and issues a warning. Section <a href="#suppresswarnings-command-line">33.3<
 to suppress that warning. The Checker Framework also text-parses the annotated
 JDK, without a warning, when <span style="font-family:monospace">-AparseAllJdk</span> or <span style="font-family:monospace">-AmergeStubsWithSource</span> is
 supplied. The binary stub file omits the JDK’s private classes, whose
-annotations <span style="font-family:monospace">-AmergeStubsWithSource</span> applies.</p>
+annotations <span style="font-family:monospace">-AmergeStubsWithSource</span> applies.</p><p>A released Checker Framework contains the annotated JDK only as its binary stub
+file. With it, <span style="font-family:monospace">-AmergeStubsWithSource</span> uses the binary stub file, which
+matters only when checking the JDK’s own source. <span style="font-family:monospace">-AparseAllJdk</span> needs the
+source files of the annotated JDK and therefore a Checker Framework built from
+source (Section <a href="#build-source">40.3</a>).</p>
 <!--TOC section id="compiling-libraries" Compiling partially-annotated libraries-->
 <h2 id="compiling-libraries" class="section">35.4 Compiling partially-annotated libraries <a href="#compiling-libraries"><img src="chainlink.svg" width="10" height="10"></a></h2><!--SEC END --><p>If you <em>completely</em> annotate a library, then you can compile it using a
 pluggable type-checker. You get a guarantee that the library contains no
@@ -13876,7 +13881,9 @@ ignore the <span style="font-family:monospace">jdk.astub</span> and <span style=
 through the <span style="font-family:monospace">-Astubs</span> option are still processed. This is useful
 when experimenting with an alternative stub file.</li><li class="li-itemize"><span style="font-family:monospace">-ApermitMissingJdk</span>:
 don’t issue an error if no annotated JDK can be found.</li><li class="li-itemize"><span style="font-family:monospace">-AparseAllJdk</span>:
-parse all JDK files at startup rather than as needed.</li><li class="li-itemize"><span style="font-family:monospace">-AstubDebug</span>:
+parse all JDK files at startup rather than as needed. This requires a
+Checker Framework built from source, because a released Checker Framework
+contains the annotated JDK only as its binary stub file.</li><li class="li-itemize"><span style="font-family:monospace">-AstubDebug</span>:
 Print debugging messages while processing stub files.
 Section <a href="#stub-troubleshooting">35.5.8</a> describes more diagnostic command-line
 arguments.</li></ul>
@@ -14592,8 +14599,8 @@ Alternately, you can get all of the jars mentioned in this section from Maven Ce
 </li></ul><p>Note the <span style="font-family:monospace">-all</span> classifier on that last URL. On Maven Central,
 <span style="font-family:monospace">checker-</span><span style="font-family:monospace"><em>version</em></span><span style="font-family:monospace">-all.jar</span> is the self-contained jar, and it is the one
 that corresponds to <span style="font-family:monospace">checker/dist/checker.jar</span> in the release zip. The plain
-<span style="font-family:monospace">checker-</span><span style="font-family:monospace"><em>version</em></span><span style="font-family:monospace">.jar</span> artifact is <em>not</em> self-contained: it omits the
-qualifier and utility classes, declaring <span style="font-family:monospace">checker-qual</span> and <span style="font-family:monospace">checker-util</span> as
+<span style="font-family:monospace">checker-</span><span style="font-family:monospace"><em>version</em></span><span style="font-family:monospace">.jar</span> artifact is <em>not</em> self-contained: it contains only
+the checkers, declaring <span style="font-family:monospace">framework-all</span>, <span style="font-family:monospace">checker-qual</span>, and <span style="font-family:monospace">checker-util</span> as
 Maven dependencies instead, so on its own it does not work as a processor path.
 Build tools that read the Maven metadata resolve those dependencies for you; a
 manual download does not.</p><p>Different arguments to <span style="font-family:monospace">javac</span> are required for JDK 8

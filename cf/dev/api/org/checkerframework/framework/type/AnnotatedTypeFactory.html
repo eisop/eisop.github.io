@@ -3734,14 +3734,14 @@ implements <a href="../../javacutil/AnnotationProvider.html" title="interface in
 <h3>getIterableElementType</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="AnnotatedTypeMirror.html" title="class in org.checkerframework.framework.type">AnnotatedTypeMirror</a></span>&nbsp;<span class="element-name">getIterableElementType</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/jdk.compiler/com/sun/source/tree/ExpressionTree.html" title="class or interface in com.sun.source.tree" class="external-link">ExpressionTree</a>&nbsp;expression)</span></div>
 <div class="block">Returns the element type of <code>expression</code>. This is usually the type of <code>
- expression.itertor().next()</code>. If <code>expression</code> is an array, it is the component type of
+ expression.iterator().next()</code>. If <code>expression</code> is an array, it is the component type of
  the array.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>expression</code> - an expression whose type is an array or implements <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Iterable.html" title="class or interface in java.lang" class="external-link"><code>Iterable</code></a></dd>
 <dt>Returns:</dt>
-<dd>the type of <code>expression.itertor().next()</code> or if <code>expression</code> is an array,
-     the component type of the array</dd>
+<dd>the type of <code>expression.iterator().next()</code> or if <code>expression</code> is an
+     array, the component type of the array</dd>
 </dl>
 </section>
 </li>
@@ -3751,15 +3751,15 @@ implements <a href="../../javacutil/AnnotationProvider.html" title="interface in
 <div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type"><a href="AnnotatedTypeMirror.html" title="class in org.checkerframework.framework.type">AnnotatedTypeMirror</a></span>&nbsp;<span class="element-name">getIterableElementType</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/jdk.compiler/com/sun/source/tree/ExpressionTree.html" title="class or interface in com.sun.source.tree" class="external-link">ExpressionTree</a>&nbsp;expression,
  <a href="AnnotatedTypeMirror.html" title="class in org.checkerframework.framework.type">AnnotatedTypeMirror</a>&nbsp;iterableType)</span></div>
 <div class="block">Returns the element type of <code>iterableType</code>. This is usually the type of <code>
- expression.itertor().next()</code>. If <code>expression</code> is an array, it is the component type of
+ expression.iterator().next()</code>. If <code>expression</code> is an array, it is the component type of
  the array.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>expression</code> - an expression whose type is an array or implements <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Iterable.html" title="class or interface in java.lang" class="external-link"><code>Iterable</code></a></dd>
 <dd><code>iterableType</code> - the type of the expression</dd>
 <dt>Returns:</dt>
-<dd>the type of <code>expression.itertor().next()</code> or if <code>expression</code> is an array,
-     the component type of the array</dd>
+<dd>the type of <code>expression.iterator().next()</code> or if <code>expression</code> is an
+     array, the component type of the array</dd>
 </dl>
 </section>
 </li>

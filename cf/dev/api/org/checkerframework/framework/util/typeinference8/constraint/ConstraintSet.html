@@ -547,7 +547,9 @@ implements <a href="ReductionResult.html" title="interface in org.checkerframewo
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">reduceAdditionalArgsOfReducedInvocations</span><wbr><span class="parameters">(<a href="../util/Java8InferenceContext.html" title="class in org.checkerframework.framework.util.typeinference8.util">Java8InferenceContext</a>&nbsp;context)</span></div>
 <div class="block">Reduces the additional argument constraints in this set whose invocation has been reduced as
  part of this inference problem (see <a href="AdditionalArgument.html#isInvocationReduced(org.checkerframework.framework.util.typeinference8.util.Java8InferenceContext)"><code>AdditionalArgument.isInvocationReduced(org.checkerframework.framework.util.typeinference8.util.Java8InferenceContext)</code></a>) and adds
- the resulting constraints to this set.</div>
+ the resulting constraints to this set. A resulting constraint may itself be such an
+ additional argument constraint, for an invocation in a lambda that is an argument of the
+ reduced invocation, so this repeats until there are none left.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>context</code> - the context</dd>

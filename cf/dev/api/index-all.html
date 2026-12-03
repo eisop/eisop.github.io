@@ -2408,7 +2408,7 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="org/checkerframework/framework/stub/AnnotationFileElementTypesTest.html" class="type-name-link" title="class in org.checkerframework.framework.stub">AnnotationFileElementTypesTest</a> - Class in <a href="org/checkerframework/framework/stub/package-summary.html">org.checkerframework.framework.stub</a></dt>
 <dd>
-<div class="block">Unit test for <code>AnnotationFileElementTypes.buildSigIndex(java.util.List&lt;javax.lang.model.element.ExecutableElement&gt;)</code> and <code>AnnotationFileElementTypes.findAnnotatedJdk(java.lang.Class&lt;?&gt;)</code>.</div>
+<div class="block">Unit test for <code>AnnotationFileElementTypes.buildSigIndex(java.util.List&lt;javax.lang.model.element.ExecutableElement&gt;)</code> and <code>AnnotationFileElementTypes.findAnnotatedJdk(java.lang.Class&lt;?&gt;, java.lang.Class&lt;?&gt;)</code>.</div>
 </dd>
 <dt><a href="org/checkerframework/framework/stub/AnnotationFileElementTypesTest.html#%3Cinit%3E()" class="member-name-link">AnnotationFileElementTypesTest()</a> - Constructor for class org.checkerframework.framework.stub.<a href="org/checkerframework/framework/stub/AnnotationFileElementTypesTest.html" title="class in org.checkerframework.framework.stub">AnnotationFileElementTypesTest</a></dt>
 <dd>&nbsp;</dd>
@@ -37701,8 +37701,9 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/checkerframework/framework/stub/AnnotationFileElementTypesTest.html#testFindAnnotatedJdk()" class="member-name-link">testFindAnnotatedJdk()</a> - Method in class org.checkerframework.framework.stub.<a href="org/checkerframework/framework/stub/AnnotationFileElementTypesTest.html" title="class in org.checkerframework.framework.stub">AnnotationFileElementTypesTest</a></dt>
 <dd>
 <div class="block"><code>findAnnotatedJdk</code> returns the annotated JDK in the jar or directory of the factory
- class if it has one, even when a jar earlier on the class path has an annotated JDK too, and
- otherwise the first one on the class path.</div>
+ class if it has one, even when a jar earlier on the class path has an annotated JDK too;
+ otherwise the one in the jar of the framework class if it has one; and otherwise the first
+ one on the class path.</div>
 </dd>
 <dt><a href="org/checkerframework/framework/test/junit/RangeTest.html#testGreaterThan()" class="member-name-link">testGreaterThan()</a> - Method in class org.checkerframework.framework.test.junit.<a href="org/checkerframework/framework/test/junit/RangeTest.html" title="class in org.checkerframework.framework.test.junit">RangeTest</a></dt>
 <dd>&nbsp;</dd>
