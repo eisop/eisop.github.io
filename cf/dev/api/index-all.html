@@ -8517,6 +8517,10 @@ loadScripts(document, 'script');</script>
 <div class="block">Creates constraints against the target type of <code>invocation</code> and then reduces and
  incorporates those constraints with <code>b2</code>.</div>
 </dd>
+<dt><a href="org/checkerframework/framework/util/typeinference8/InvocationTypeInference.html#createB3ForUncheckedInvocation(org.checkerframework.framework.util.typeinference8.bound.BoundSet,com.sun.source.tree.ExpressionTree,org.checkerframework.framework.util.typeinference8.types.AbstractType,org.checkerframework.framework.util.typeinference8.types.AbstractType)" class="member-name-link">createB3ForUncheckedInvocation(BoundSet, ExpressionTree, AbstractType, AbstractType)</a> - Method in class org.checkerframework.framework.util.typeinference8.<a href="org/checkerframework/framework/util/typeinference8/InvocationTypeInference.html" title="class in org.checkerframework.framework.util.typeinference8">InvocationTypeInference</a></dt>
+<dd>
+<div class="block">Returns the bound set B3 for an invocation that needs unchecked conversion to be applicable.</div>
+</dd>
 <dt><a href="org/checkerframework/checker/propkey/PropertyKeyAnnotatedTypeFactory.html#createBasicTreeAnnotator()" class="member-name-link">createBasicTreeAnnotator()</a> - Method in class org.checkerframework.checker.propkey.<a href="org/checkerframework/checker/propkey/PropertyKeyAnnotatedTypeFactory.html" title="class in org.checkerframework.checker.propkey">PropertyKeyAnnotatedTypeFactory</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="org/checkerframework/common/value/ValueAnnotatedTypeFactory.html#createBooleanAnnotation(java.util.List)" class="member-name-link">createBooleanAnnotation(List&lt;Boolean&gt;)</a> - Method in class org.checkerframework.common.value.<a href="org/checkerframework/common/value/ValueAnnotatedTypeFactory.html" title="class in org.checkerframework.common.value">ValueAnnotatedTypeFactory</a></dt>
@@ -15571,13 +15575,19 @@ loadScripts(document, 'script');</script>
 <div class="block">Determine the environment for the given path.</div>
 </dd>
 <dt><a href="org/checkerframework/framework/type/AnnotatedTypeMirror.AnnotatedArrayType.html#getErased()" class="member-name-link">getErased()</a> - Method in class org.checkerframework.framework.type.<a href="org/checkerframework/framework/type/AnnotatedTypeMirror.AnnotatedArrayType.html" title="class in org.checkerframework.framework.type">AnnotatedTypeMirror.AnnotatedArrayType</a></dt>
-<dd>&nbsp;</dd>
+<dd>
+<div class="block">Returns the erasure type of this type, according to JLS specifications.</div>
+</dd>
 <dt><a href="org/checkerframework/framework/type/AnnotatedTypeMirror.AnnotatedDeclaredType.html#getErased()" class="member-name-link">getErased()</a> - Method in class org.checkerframework.framework.type.<a href="org/checkerframework/framework/type/AnnotatedTypeMirror.AnnotatedDeclaredType.html" title="class in org.checkerframework.framework.type">AnnotatedTypeMirror.AnnotatedDeclaredType</a></dt>
 <dd>
 <div class="block">Returns the declared type with its type arguments removed.</div>
 </dd>
 <dt><a href="org/checkerframework/framework/type/AnnotatedTypeMirror.AnnotatedExecutableType.html#getErased()" class="member-name-link">getErased()</a> - Method in class org.checkerframework.framework.type.<a href="org/checkerframework/framework/type/AnnotatedTypeMirror.AnnotatedExecutableType.html" title="class in org.checkerframework.framework.type">AnnotatedTypeMirror.AnnotatedExecutableType</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="org/checkerframework/framework/type/AnnotatedTypeMirror.AnnotatedIntersectionType.html#getErased()" class="member-name-link">getErased()</a> - Method in class org.checkerframework.framework.type.<a href="org/checkerframework/framework/type/AnnotatedTypeMirror.AnnotatedIntersectionType.html" title="class in org.checkerframework.framework.type">AnnotatedTypeMirror.AnnotatedIntersectionType</a></dt>
+<dd>
+<div class="block">Returns the erasure type of this type, according to JLS specifications.</div>
+</dd>
 <dt><a href="org/checkerframework/framework/type/AnnotatedTypeMirror.AnnotatedTypeVariable.html#getErased()" class="member-name-link">getErased()</a> - Method in class org.checkerframework.framework.type.<a href="org/checkerframework/framework/type/AnnotatedTypeMirror.AnnotatedTypeVariable.html" title="class in org.checkerframework.framework.type">AnnotatedTypeMirror.AnnotatedTypeVariable</a></dt>
 <dd>
 <div class="block">This method will traverse the upper bound of this type variable calling getErased until
@@ -17182,6 +17192,11 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="org/checkerframework/framework/test/diagnostics/TestDiagnosticLine.html#getOriginalLine()" class="member-name-link">getOriginalLine()</a> - Method in class org.checkerframework.framework.test.diagnostics.<a href="org/checkerframework/framework/test/diagnostics/TestDiagnosticLine.html" title="class in org.checkerframework.framework.test.diagnostics">TestDiagnosticLine</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="org/checkerframework/javacutil/TreeUtils.html#getOutermostAnnotatedTypeTree(com.sun.source.tree.Tree)" class="member-name-link">getOutermostAnnotatedTypeTree(Tree)</a> - Static method in class org.checkerframework.javacutil.<a href="org/checkerframework/javacutil/TreeUtils.html" title="class in org.checkerframework.javacutil">TreeUtils</a></dt>
+<dd>
+<div class="block">Returns the tree that holds the annotations written on the outermost type of the given type
+ tree, or null if there are none.</div>
+</dd>
 <dt><a href="org/checkerframework/dataflow/cfg/visualize/CFGVisualizeOptions.html#getOutputDirectory()" class="member-name-link">getOutputDirectory()</a> - Method in class org.checkerframework.dataflow.cfg.visualize.<a href="org/checkerframework/dataflow/cfg/visualize/CFGVisualizeOptions.html" title="class in org.checkerframework.dataflow.cfg.visualize">CFGVisualizeOptions</a></dt>
 <dd>
 <div class="block">Getter for the output directory.</div>
@@ -19470,6 +19485,11 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/checkerframework/framework/util/typeinference8/types/AbstractType.html#getWildcardUpperBound()" class="member-name-link">getWildcardUpperBound()</a> - Method in class org.checkerframework.framework.util.typeinference8.types.<a href="org/checkerframework/framework/util/typeinference8/types/AbstractType.html" title="class in org.checkerframework.framework.util.typeinference8.types">AbstractType</a></dt>
 <dd>
 <div class="block">Returns if this type is a wildcard return its upper bound; otherwise, return null.</div>
+</dd>
+<dt><a href="org/checkerframework/framework/util/typeinference8/bound/CaptureBound.html#getWildcardVariablesOnLHS()" class="member-name-link">getWildcardVariablesOnLHS()</a> - Method in class org.checkerframework.framework.util.typeinference8.bound.<a href="org/checkerframework/framework/util/typeinference8/bound/CaptureBound.html" title="class in org.checkerframework.framework.util.typeinference8.bound">CaptureBound</a></dt>
+<dd>
+<div class="block">Returns the variables on the left-hand side of this capture whose corresponding type argument
+ on the right-hand side is a wildcard.</div>
 </dd>
 <dt><a href="org/checkerframework/checker/units/qual/Prefix.html#giga" class="member-name-link">giga</a> - Enum constant in enum class org.checkerframework.checker.units.qual.<a href="org/checkerframework/checker/units/qual/Prefix.html" title="enum class in org.checkerframework.checker.units.qual">Prefix</a></dt>
 <dd>
@@ -30220,6 +30240,11 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/checkerframework/framework/util/typeinference8/util/Java8InferenceContext.html#pathToExpression" class="member-name-link">pathToExpression</a> - Variable in class org.checkerframework.framework.util.typeinference8.util.<a href="org/checkerframework/framework/util/typeinference8/util/Java8InferenceContext.html" title="class in org.checkerframework.framework.util.typeinference8.util">Java8InferenceContext</a></dt>
 <dd>
 <div class="block">Path to the top level expression whose type arguments are inferred.</div>
+</dd>
+<dt><a href="org/checkerframework/javacutil/TreePathUtil.html#pathToSwitchExpressionOfResult(com.sun.source.tree.Tree,com.sun.source.util.TreePath)" class="member-name-link">pathToSwitchExpressionOfResult(Tree, TreePath)</a> - Static method in class org.checkerframework.javacutil.<a href="org/checkerframework/javacutil/TreePathUtil.html" title="class in org.checkerframework.javacutil">TreePathUtil</a></dt>
+<dd>
+<div class="block">Returns the path to the switch expression that has <code>tree</code> as one of its result
+ expressions (JLS 15.28.1), or null if there is none.</div>
 </dd>
 <dt><a href="org/checkerframework/framework/testchecker/util/PatternA.html" class="type-name-link" title="annotation interface in org.checkerframework.framework.testchecker.util">PatternA</a> - Annotation Interface in <a href="org/checkerframework/framework/testchecker/util/package-summary.html">org.checkerframework.framework.testchecker.util</a></dt>
 <dd>&nbsp;</dd>

@@ -220,28 +220,36 @@ loadScripts(document, 'script');</script>
 <div class="block">Creates constraints against the target type of <code>invocation</code> and then reduces and
  incorporates those constraints with <code>b2</code>.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="constraint/ConstraintSet.html" title="class in org.checkerframework.framework.util.typeinference8.constraint">ConstraintSet</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#createC(org.checkerframework.framework.util.typeinference8.types.InvocationType,java.util.List,org.checkerframework.framework.util.typeinference8.util.Theta)" class="member-name-link">createC</a><wbr>(<a href="types/InvocationType.html" title="class in org.checkerframework.framework.util.typeinference8.types">InvocationType</a>&nbsp;methodType,
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="bound/BoundSet.html" title="class in org.checkerframework.framework.util.typeinference8.bound">BoundSet</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#createB3ForUncheckedInvocation(org.checkerframework.framework.util.typeinference8.bound.BoundSet,com.sun.source.tree.ExpressionTree,org.checkerframework.framework.util.typeinference8.types.AbstractType,org.checkerframework.framework.util.typeinference8.types.AbstractType)" class="member-name-link">createB3ForUncheckedInvocation</a><wbr>(<a href="bound/BoundSet.html" title="class in org.checkerframework.framework.util.typeinference8.bound">BoundSet</a>&nbsp;b2,
+ <a href="https://docs.oracle.com/en/java/javase/21/docs/api/jdk.compiler/com/sun/source/tree/ExpressionTree.html" title="class or interface in com.sun.source.tree" class="external-link">ExpressionTree</a>&nbsp;invocation,
+ <a href="types/AbstractType.html" title="class in org.checkerframework.framework.util.typeinference8.types">AbstractType</a>&nbsp;r,
+ <a href="types/AbstractType.html" title="class in org.checkerframework.framework.util.typeinference8.types">AbstractType</a>&nbsp;target)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns the bound set B3 for an invocation that needs unchecked conversion to be applicable.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="constraint/ConstraintSet.html" title="class in org.checkerframework.framework.util.typeinference8.constraint">ConstraintSet</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#createC(org.checkerframework.framework.util.typeinference8.types.InvocationType,java.util.List,org.checkerframework.framework.util.typeinference8.util.Theta)" class="member-name-link">createC</a><wbr>(<a href="types/InvocationType.html" title="class in org.checkerframework.framework.util.typeinference8.types">InvocationType</a>&nbsp;methodType,
  <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;? extends <a href="https://docs.oracle.com/en/java/javase/21/docs/api/jdk.compiler/com/sun/source/tree/ExpressionTree.html" title="class or interface in com.sun.source.tree" class="external-link">ExpressionTree</a>&gt;&nbsp;args,
  <a href="util/Theta.html" title="class in org.checkerframework.framework.util.typeinference8.util">Theta</a>&nbsp;map)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Creates the constraints between the formal parameters and arguments that are not pertinent to
  applicability.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/jdk.compiler/com/sun/source/tree/Tree.html" title="class or interface in com.sun.source.tree" class="external-link">Tree</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getInferenceExpression()" class="member-name-link">getInferenceExpression</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/jdk.compiler/com/sun/source/tree/Tree.html" title="class or interface in com.sun.source.tree" class="external-link">Tree</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getInferenceExpression()" class="member-name-link">getInferenceExpression</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the tree for which inference is being inferred.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="InferenceResult.html" title="class in org.checkerframework.framework.util.typeinference8">InferenceResult</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#infer(com.sun.source.tree.ExpressionTree,org.checkerframework.framework.type.AnnotatedTypeMirror.AnnotatedExecutableType)" class="member-name-link">infer</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/jdk.compiler/com/sun/source/tree/ExpressionTree.html" title="class or interface in com.sun.source.tree" class="external-link">ExpressionTree</a>&nbsp;invocation,
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="InferenceResult.html" title="class in org.checkerframework.framework.util.typeinference8">InferenceResult</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#infer(com.sun.source.tree.ExpressionTree,org.checkerframework.framework.type.AnnotatedTypeMirror.AnnotatedExecutableType)" class="member-name-link">infer</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/jdk.compiler/com/sun/source/tree/ExpressionTree.html" title="class or interface in com.sun.source.tree" class="external-link">ExpressionTree</a>&nbsp;invocation,
  <a href="../../type/AnnotatedTypeMirror.AnnotatedExecutableType.html" title="class in org.checkerframework.framework.type">AnnotatedTypeMirror.AnnotatedExecutableType</a>&nbsp;methodType)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Perform invocation type inference on <code>invocation</code>.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="InferenceResult.html" title="class in org.checkerframework.framework.util.typeinference8">InferenceResult</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#infer(com.sun.source.tree.MemberReferenceTree)" class="member-name-link">infer</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/jdk.compiler/com/sun/source/tree/MemberReferenceTree.html" title="class or interface in com.sun.source.tree" class="external-link">MemberReferenceTree</a>&nbsp;invocation)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="InferenceResult.html" title="class in org.checkerframework.framework.util.typeinference8">InferenceResult</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#infer(com.sun.source.tree.MemberReferenceTree)" class="member-name-link">infer</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/jdk.compiler/com/sun/source/tree/MemberReferenceTree.html" title="class or interface in com.sun.source.tree" class="external-link">MemberReferenceTree</a>&nbsp;invocation)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Perform invocation type inference on <code>invocation</code>.</div>
 </div>
 </div>
@@ -411,6 +419,37 @@ loadScripts(document, 'script');</script>
 </section>
 </li>
 <li>
+<section class="detail" id="createB3ForUncheckedInvocation(org.checkerframework.framework.util.typeinference8.bound.BoundSet,com.sun.source.tree.ExpressionTree,org.checkerframework.framework.util.typeinference8.types.AbstractType,org.checkerframework.framework.util.typeinference8.types.AbstractType)">
+<h3>createB3ForUncheckedInvocation</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="bound/BoundSet.html" title="class in org.checkerframework.framework.util.typeinference8.bound">BoundSet</a></span>&nbsp;<span class="element-name">createB3ForUncheckedInvocation</span><wbr><span class="parameters">(<a href="bound/BoundSet.html" title="class in org.checkerframework.framework.util.typeinference8.bound">BoundSet</a>&nbsp;b2,
+ <a href="https://docs.oracle.com/en/java/javase/21/docs/api/jdk.compiler/com/sun/source/tree/ExpressionTree.html" title="class or interface in com.sun.source.tree" class="external-link">ExpressionTree</a>&nbsp;invocation,
+ <a href="types/AbstractType.html" title="class in org.checkerframework.framework.util.typeinference8.types">AbstractType</a>&nbsp;r,
+ <a href="types/AbstractType.html" title="class in org.checkerframework.framework.util.typeinference8.types">AbstractType</a>&nbsp;target)</span></div>
+<div class="block">Returns the bound set B3 for an invocation that needs unchecked conversion to be applicable.
+
+ <p>If unchecked conversion was necessary for the method to be applicable during constraint
+ set reduction in 18.5.1, JLS 18.5.2.1 reduces &lt;|R| -&gt; T&gt;, where |R| is the erasure
+ of the declared return type. javac instead does not use the target type to infer the type
+ arguments of an unchecked invocation: it resolves the inference variables with the bounds in
+ B2, erases the instantiated return type, and checks that type against the target type. (See
+ Infer#instantiateMethod, Infer.PartiallyInferredMethodType#check, and Attr#checkMethod in
+ javac.) The two differ if R mentions a type variable: for T[], where T is instantiated to
+ String, |R| is Object[], but javac uses String[]. Follow javac, so that code that javac
+ accepts does not lead to a false bound.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>b2</code> - the bound set created by <a href="#createB2(org.checkerframework.framework.util.typeinference8.types.InvocationType,java.util.List,org.checkerframework.framework.util.typeinference8.util.Theta)"><code>createB2(InvocationType, List, Theta)</code></a>, or <a href="#createB2MethodRef(org.checkerframework.framework.util.typeinference8.types.InvocationType,java.util.List,org.checkerframework.framework.util.typeinference8.util.Theta)"><code>createB2MethodRef(org.checkerframework.framework.util.typeinference8.types.InvocationType, java.util.List&lt;org.checkerframework.framework.util.typeinference8.types.AbstractType&gt;, org.checkerframework.framework.util.typeinference8.util.Theta)</code></a> for a method reference</dd>
+<dd><code>invocation</code> - a method or constructor invocation, or a method reference</dd>
+<dd><code>r</code> - the return type of the invoked method, with its type variables replaced by inference
+     variables</dd>
+<dd><code>target</code> - target type of the invocation</dd>
+<dt>Returns:</dt>
+<dd>b2 with the inference variables of <code>r</code> resolved, and with the bounds from the
+     constraint between the erasure of the instantiated return type and the target type</dd>
+</dl>
+</section>
+</li>
+<li>
 <section class="detail" id="createB3(org.checkerframework.framework.util.typeinference8.bound.BoundSet,com.sun.source.tree.ExpressionTree,org.checkerframework.framework.util.typeinference8.types.InvocationType,org.checkerframework.framework.util.typeinference8.types.AbstractType,org.checkerframework.framework.util.typeinference8.util.Theta)">
 <h3>createB3</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="bound/BoundSet.html" title="class in org.checkerframework.framework.util.typeinference8.bound">BoundSet</a></span>&nbsp;<span class="element-name">createB3</span><wbr><span class="parameters">(<a href="bound/BoundSet.html" title="class in org.checkerframework.framework.util.typeinference8.bound">BoundSet</a>&nbsp;b2,
@@ -420,7 +459,12 @@ loadScripts(document, 'script');</script>
  <a href="util/Theta.html" title="class in org.checkerframework.framework.util.typeinference8.util">Theta</a>&nbsp;map)</span></div>
 <div class="block">Creates constraints against the target type of <code>invocation</code> and then reduces and
  incorporates those constraints with <code>b2</code>. (See <a href="https://docs.oracle.com/javase/specs/jls/se11/html/jls-18.html#jls-18.5.2.1">JLS
- 18.5.2.1</a>.)</div>
+ 18.5.2.1</a>.)
+
+ <p>If unchecked conversion was necessary for the method to be applicable, this method follows
+ javac rather than the JLS: the inference variables in the return type are resolved with the
+ bounds in <code>b2</code>, without the target type, and the constraint is between the erasure of
+ the instantiated return type and the target type.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>b2</code> - BoundSet created by <a href="#createB2(org.checkerframework.framework.util.typeinference8.types.InvocationType,java.util.List,org.checkerframework.framework.util.typeinference8.util.Theta)"><code>createB2(InvocationType, List, Theta)</code></a></dd>

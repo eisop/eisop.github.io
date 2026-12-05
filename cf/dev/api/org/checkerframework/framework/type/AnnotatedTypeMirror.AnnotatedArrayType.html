@@ -384,14 +384,16 @@ P&gt;</span>&nbsp;<span class="return-type">R</span>&nbsp;<span class="element-n
 <section class="detail" id="getErased()">
 <h3>getErased</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="AnnotatedTypeMirror.AnnotatedArrayType.html" title="class in org.checkerframework.framework.type">AnnotatedTypeMirror.AnnotatedArrayType</a></span>&nbsp;<span class="element-name">getErased</span>()</div>
-<div class="block"><span class="description-from-type-label">Description copied from class:&nbsp;<code><a href="AnnotatedTypeMirror.html#getErased()">AnnotatedTypeMirror</a></code></span></div>
-<div class="block">Returns the erasure type of this type, according to JLS specifications.</div>
+<div class="block">Returns the erasure type of this type, according to JLS specifications.
+
+ <p>The erasure of an array type <code>T[]</code> is <code>|T|[]</code>. The underlying type is
+ erased along with the component type, so that the two agree: the erasure of <code>
+ List&lt;String&gt;[]</code> has the underlying type <code>List[]</code>.</div>
 <dl class="notes">
 <dt>Overrides:</dt>
 <dd><code><a href="AnnotatedTypeMirror.html#getErased()">getErased</a></code>&nbsp;in class&nbsp;<code><a href="AnnotatedTypeMirror.html" title="class in org.checkerframework.framework.type">AnnotatedTypeMirror</a></code></dd>
 <dt>Returns:</dt>
-<dd>the erasure of this AnnotatedTypeMirror, this is always a copy even if the erasure
-     and the original type are equivalent</dd>
+<dd>the erasure of this array type</dd>
 <dt>See Also:</dt>
 <dd>
 <ul class="tag-list-long">

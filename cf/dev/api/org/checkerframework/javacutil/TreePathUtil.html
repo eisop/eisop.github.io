@@ -224,9 +224,16 @@ loadScripts(document, 'script');</script>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Gets path to the first (innermost) enclosing tree with any one of the given kinds.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#toString(com.sun.source.util.TreePath)" class="member-name-link">toString</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/jdk.compiler/com/sun/source/util/TreePath.html" title="class or interface in com.sun.source.util" class="external-link">TreePath</a>&nbsp;path)</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="../checker/nullness/qual/Nullable.html" title="annotation interface in org.checkerframework.checker.nullness.qual">@Nullable</a> <a href="https://docs.oracle.com/en/java/javase/21/docs/api/jdk.compiler/com/sun/source/util/TreePath.html" title="class or interface in com.sun.source.util" class="external-link">TreePath</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#pathToSwitchExpressionOfResult(com.sun.source.tree.Tree,com.sun.source.util.TreePath)" class="member-name-link">pathToSwitchExpressionOfResult</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/jdk.compiler/com/sun/source/tree/Tree.html" title="class or interface in com.sun.source.tree" class="external-link">Tree</a>&nbsp;tree,
+ <a href="https://docs.oracle.com/en/java/javase/21/docs/api/jdk.compiler/com/sun/source/util/TreePath.html" title="class or interface in com.sun.source.util" class="external-link">TreePath</a>&nbsp;parentPath)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Returns the path to the switch expression that has <code>tree</code> as one of its result
+ expressions (JLS 15.28.1), or null if there is none.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#toString(com.sun.source.util.TreePath)" class="member-name-link">toString</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/jdk.compiler/com/sun/source/util/TreePath.html" title="class or interface in com.sun.source.util" class="external-link">TreePath</a>&nbsp;path)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Returns a printed representation of a TreePath.</div>
 </div>
 </div>
@@ -479,6 +486,25 @@ loadScripts(document, 'script');</script>
 <dt>Returns:</dt>
 <dd>the tree representing the context for the poly expression which is the leaf of <code>
      treePath</code>; or null if the leaf is not a poly expression</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="pathToSwitchExpressionOfResult(com.sun.source.tree.Tree,com.sun.source.util.TreePath)">
+<h3>pathToSwitchExpressionOfResult</h3>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="../checker/nullness/qual/Nullable.html" title="annotation interface in org.checkerframework.checker.nullness.qual">@Nullable</a> <a href="https://docs.oracle.com/en/java/javase/21/docs/api/jdk.compiler/com/sun/source/util/TreePath.html" title="class or interface in com.sun.source.util" class="external-link">TreePath</a></span>&nbsp;<span class="element-name">pathToSwitchExpressionOfResult</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/jdk.compiler/com/sun/source/tree/Tree.html" title="class or interface in com.sun.source.tree" class="external-link">Tree</a>&nbsp;tree,
+ <a href="https://docs.oracle.com/en/java/javase/21/docs/api/jdk.compiler/com/sun/source/util/TreePath.html" title="class or interface in com.sun.source.util" class="external-link">TreePath</a>&nbsp;parentPath)</span></div>
+<div class="block">Returns the path to the switch expression that has <code>tree</code> as one of its result
+ expressions (JLS 15.28.1), or null if there is none. A result expression is the expression
+ body of a <code>case ... -&gt;</code> rule or the operand of a <code>yield</code> statement, which may be
+ nested in other statements.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>tree</code> - a tree</dd>
+<dd><code>parentPath</code> - path to the parent of <code>tree</code></dd>
+<dt>Returns:</dt>
+<dd>the path to the switch expression that has <code>tree</code> as a result expression, or
+     null if <code>tree</code> is not a result expression</dd>
 </dl>
 </section>
 </li>

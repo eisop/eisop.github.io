@@ -130,9 +130,15 @@ loadScripts(document, 'script');</script>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns all variables on the right-hand side of this capture.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isCaptureMentionsAny(java.util.Collection)" class="member-name-link">isCaptureMentionsAny</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Collection.html" title="class or interface in java.util" class="external-link">Collection</a>&lt;<a href="../types/Variable.html" title="class in org.checkerframework.framework.util.typeinference8.types">Variable</a>&gt;&nbsp;variables)</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="../types/CaptureVariable.html" title="class in org.checkerframework.framework.util.typeinference8.types">CaptureVariable</a>&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getWildcardVariablesOnLHS()" class="member-name-link">getWildcardVariablesOnLHS</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns the variables on the left-hand side of this capture whose corresponding type argument
+ on the right-hand side is a wildcard.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isCaptureMentionsAny(java.util.Collection)" class="member-name-link">isCaptureMentionsAny</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Collection.html" title="class or interface in java.util" class="external-link">Collection</a>&lt;<a href="../types/Variable.html" title="class in org.checkerframework.framework.util.typeinference8.types">Variable</a>&gt;&nbsp;variables)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns true if this bound contains any <code>variables</code>.</div>
 </div>
 </div>
@@ -184,6 +190,19 @@ loadScripts(document, 'script');</script>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>all variables on the left-hand side of this capture</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="getWildcardVariablesOnLHS()">
+<h3>getWildcardVariablesOnLHS</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="../types/CaptureVariable.html" title="class in org.checkerframework.framework.util.typeinference8.types">CaptureVariable</a>&gt;</span>&nbsp;<span class="element-name">getWildcardVariablesOnLHS</span>()</div>
+<div class="block">Returns the variables on the left-hand side of this capture whose corresponding type argument
+ on the right-hand side is a wildcard. For any other variable <code>ai</code> on the left-hand
+ side, this capture only implies the bound <code>ai = Ai</code>.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the variables on the left-hand side of this capture that capture a wildcard</dd>
 </dl>
 </section>
 </li>
