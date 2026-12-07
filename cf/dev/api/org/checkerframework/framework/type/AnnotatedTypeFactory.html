@@ -1058,14 +1058,16 @@ implements <a href="../../javacutil/AnnotationProvider.html" title="interface in
  <a href="https://docs.oracle.com/en/java/javase/21/docs/api/jdk.compiler/com/sun/source/tree/Tree.html" title="class or interface in com.sun.source.tree" class="external-link">Tree</a>&nbsp;tree)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the <a href="AnnotatedTypeMirror.html" title="class in org.checkerframework.framework.type"><code>AnnotatedTypeMirror</code></a> of the enclosing type at the location of <code>tree</code>
- that is a subtype of <code>typeElement</code>.</div>
+ that is a subtype of <code>typeElement</code>: the innermost of the type of <code>this</code> at <code>
+ tree</code>, which is the class that contains <code>tree</code> itself, and its enclosing types.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="AnnotatedTypeMirror.AnnotatedDeclaredType.html" title="class in org.checkerframework.framework.type">AnnotatedTypeMirror.AnnotatedDeclaredType</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getEnclosingType(javax.lang.model.element.TypeElement,com.sun.source.tree.Tree)" class="member-name-link">getEnclosingType</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.compiler/javax/lang/model/element/TypeElement.html" title="class or interface in javax.lang.model.element" class="external-link">TypeElement</a>&nbsp;typeElement,
  <a href="https://docs.oracle.com/en/java/javase/21/docs/api/jdk.compiler/com/sun/source/tree/Tree.html" title="class or interface in com.sun.source.tree" class="external-link">Tree</a>&nbsp;tree)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the <a href="AnnotatedTypeMirror.html" title="class in org.checkerframework.framework.type"><code>AnnotatedTypeMirror</code></a> of the enclosing type at the location of <code>tree</code>
- that is the same type as <code>typeElement</code>.</div>
+ whose class is <code>typeElement</code>: the one of the type of <code>this</code> at <code>tree</code>,
+ which is the class that contains <code>tree</code> itself, and its enclosing types.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected <a href="../../javacutil/AnnotationMirrorSet.html" title="class in org.checkerframework.javacutil">AnnotationMirrorSet</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getEnumConstructorQualifiers()" class="member-name-link">getEnumConstructorQualifiers</a>()</code></div>
@@ -3483,14 +3485,16 @@ implements <a href="../../javacutil/AnnotationProvider.html" title="interface in
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="AnnotatedTypeMirror.AnnotatedDeclaredType.html" title="class in org.checkerframework.framework.type">AnnotatedTypeMirror.AnnotatedDeclaredType</a></span>&nbsp;<span class="element-name">getEnclosingType</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.compiler/javax/lang/model/element/TypeElement.html" title="class or interface in javax.lang.model.element" class="external-link">TypeElement</a>&nbsp;typeElement,
  <a href="https://docs.oracle.com/en/java/javase/21/docs/api/jdk.compiler/com/sun/source/tree/Tree.html" title="class or interface in com.sun.source.tree" class="external-link">Tree</a>&nbsp;tree)</span></div>
 <div class="block">Returns the <a href="AnnotatedTypeMirror.html" title="class in org.checkerframework.framework.type"><code>AnnotatedTypeMirror</code></a> of the enclosing type at the location of <code>tree</code>
- that is the same type as <code>typeElement</code>.</div>
+ whose class is <code>typeElement</code>: the one of the type of <code>this</code> at <code>tree</code>,
+ which is the class that contains <code>tree</code> itself, and its enclosing types.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
-<dd><code>typeElement</code> - type of the enclosing type to return</dd>
+<dd><code>typeElement</code> - class of the enclosing type to return</dd>
 <dd><code>tree</code> - location to use</dd>
 <dt>Returns:</dt>
-<dd>the enclosing type at the location of <code>tree</code> that is the same type as <code>
-     typeElement</code></dd>
+<dd>the enclosing type at the location of <code>tree</code> whose class is <code>typeElement</code></dd>
+<dt>Throws:</dt>
+<dd><code><a href="../../javacutil/BugInCF.html" title="class in org.checkerframework.javacutil">BugInCF</a></code> - if no such enclosing type exists</dd>
 </dl>
 </section>
 </li>
@@ -3500,7 +3504,8 @@ implements <a href="../../javacutil/AnnotationProvider.html" title="interface in
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="AnnotatedTypeMirror.AnnotatedDeclaredType.html" title="class in org.checkerframework.framework.type">AnnotatedTypeMirror.AnnotatedDeclaredType</a></span>&nbsp;<span class="element-name">getEnclosingSubType</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.compiler/javax/lang/model/element/TypeElement.html" title="class or interface in javax.lang.model.element" class="external-link">TypeElement</a>&nbsp;typeElement,
  <a href="https://docs.oracle.com/en/java/javase/21/docs/api/jdk.compiler/com/sun/source/tree/Tree.html" title="class or interface in com.sun.source.tree" class="external-link">Tree</a>&nbsp;tree)</span></div>
 <div class="block">Returns the <a href="AnnotatedTypeMirror.html" title="class in org.checkerframework.framework.type"><code>AnnotatedTypeMirror</code></a> of the enclosing type at the location of <code>tree</code>
- that is a subtype of <code>typeElement</code>.</div>
+ that is a subtype of <code>typeElement</code>: the innermost of the type of <code>this</code> at <code>
+ tree</code>, which is the class that contains <code>tree</code> itself, and its enclosing types.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>typeElement</code> - super type of the enclosing type to return</dd>
@@ -3508,6 +3513,8 @@ implements <a href="../../javacutil/AnnotationProvider.html" title="interface in
 <dt>Returns:</dt>
 <dd>the enclosing type at the location of <code>tree</code> that is a subtype of <code>
      typeElement</code></dd>
+<dt>Throws:</dt>
+<dd><code><a href="../../javacutil/BugInCF.html" title="class in org.checkerframework.javacutil">BugInCF</a></code> - if no such enclosing type exists</dd>
 </dl>
 </section>
 </li>

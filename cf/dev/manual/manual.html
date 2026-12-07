@@ -80,7 +80,7 @@ Custom pluggable types for Java
 <!--CUT STYLE book--><!--CUT DEF chapter 1 --><div class="center">
 <img src="CFLogo.png">
 </div><table class="title"><tr><td style="padding:1ex"><h1 class="titlemain">The Checker Framework Manual: <br>
-Custom pluggable types for Java</h1><h3 class="titlerest"><a href="https://eisop.github.io/"><span style="font-family:monospace">https://eisop.github.io/</span></a></h3><h3 class="titlerest">Version 3.55.1-eisop2 (4 Dec 2026)</h3></td></tr>
+Custom pluggable types for Java</h1><h3 class="titlerest"><a href="https://eisop.github.io/"><span style="font-family:monospace">https://eisop.github.io/</span></a></h3><h3 class="titlerest">Version 3.55.1-eisop2 (6 Dec 2026)</h3></td></tr>
 </table><p><span style="font-weight:bold">For the impatient:</span>
 Section <a href="#installation">1.3</a>
 describes how to <span style="font-weight:bold">install and use</span> pluggable type-checkers.</p><p>This manual is also available in <a href="https://eisop.github.io/cf/manual/checker-framework-manual.pdf">PDF</a>.</p><!--TOC chapter id="sec1" Contents-->
@@ -3153,12 +3153,15 @@ as in <span style="font-family:monospace">MySet2</span> (and <span style="font-f
 class Client {
   @Nullable Graph&lt;@KeyFor("g.nodes") String&gt; g;
 }
-</pre><p>The Nullness Checker issues this error message:</p><pre class="verbatim">Graph.java:14: error: [type.argument.type.incompatible] incompatible types in type argument.
+</pre><p>The Nullness Checker issues this error message:</p><pre class="verbatim">Graph.java:14: error: [type.argument.type.incompatible] incompatible type argument for type parameter N of Graph.
   @Nullable Graph&lt;@KeyFor("g.nodes") String&gt; g;
                   ^
   found   : @KeyFor("this.g.nodes") String
-  required: T [ extends @UnknownKeyFor Object super @UnknownKeyFor NullType ]
-</pre><p>Note that the upper and lower bounds are both <span style="font-family:monospace">@UnknownKeyFor</span>. You can
+  required: N [ extends Object super NullType ]
+</pre><p>The upper and lower bounds of <span style="font-family:monospace">N</span> are both <span style="font-family:monospace">@UnknownKeyFor</span>, which the
+message does not print by default; with <span style="font-family:monospace">-AprintAllQualifiers</span>, the
+required type is <span style="font-family:monospace">N [ extends @UnknownKeyFor Object super @UnknownKeyFor
+NullType ]</span>. You can
 make the code type-check by writing a lower bound, which is written before
 the type variable name (Section <a href="#generics-instantiation">31.1.2</a>):</p><pre class="verbatim">public class Graph&lt;@KeyForBottom N&gt; {
 ...
@@ -9284,7 +9287,14 @@ single type qualifier for a concrete Java class or interface. By contrast,
 a type variable use represents a set of possible types.</p><p>Similarly, an unannotated cast to a type variable does not change the
 qualifier of its operand, because Java checks the cast only against the
 erasure of the type variable. For example, if <span style="font-family:monospace">o</span> has type
-<span style="font-family:monospace">@Nullable Object</span>, then <span style="font-family:monospace">(T) o</span> has type <span style="font-family:monospace">@Nullable T</span>.</p>
+<span style="font-family:monospace">@Nullable Object</span>, then <span style="font-family:monospace">(T) o</span> has type <span style="font-family:monospace">@Nullable T</span>.
+Returning <span style="font-family:monospace">(T) o</span> from a method whose return type is <span style="font-family:monospace">T</span> is
+therefore an error, which the Nullness Checker reports with the found type
+<span style="font-family:monospace">@Nullable T</span> and the required type <span style="font-family:monospace">T</span>. If the method may
+return <span style="font-family:monospace">null</span> for every type argument, declare its return type as
+<span style="font-family:monospace">@Nullable T</span>; suppress the error only if the value is non-null
+whenever the type argument is. See
+Section <a href="#faq-nullable-type-variable-use">39.7.4</a> for examples.</p>
 <!--TOC subsection id="generics-receiver" Receivers of generic classes-->
 <h3 id="generics-receiver" class="subsection">31.1.4 Receivers of generic classes <a href="#generics-receiver"><img src="chainlink.svg" width="10" height="10"></a></h3><!--SEC END --><p>In a generic class, the type of a method’s receiver parameter <span style="font-family:monospace">this</span> is the
 class applied to its own type parameters: in <span style="font-family:monospace">class Box&lt;T&gt;</span>, it is
@@ -13871,8 +13881,9 @@ example, <span style="font-family:monospace">-AexceptionLineSeparator=" "</span>
 <h3 id="creating-debugging-options-format" class="subsection">36.12.2 Format of output <a href="#creating-debugging-options-format"><img src="chainlink.svg" width="10" height="10"></a></h3><!--SEC END --><ul class="itemize"><li class="li-itemize"><span style="font-family:monospace">-Adetailedmsgtext</span>: Output error/warning messages in a
 stylized format that is easy for tools to parse. This is useful for
 tools that run the Checker Framework and parse its output, such as IDE
-plugins. See the source code of <span style="font-family:monospace">SourceChecker.java</span> for details about
-the format.</li></ul><p>The
+plugins. Each argument of the message, such as a found or required type,
+is printed on one line, with “ / ” between its lines. See the source
+code of <span style="font-family:monospace">SourceChecker.java</span> for details about the format.</li></ul><p>The
 <a href="https://github.com/eisopux/javac-diagnostics-wrapper">javac-diagnostics-wrapper</a>
 tool can transform javac’s textual output into other formats, such as JSON
 in LSP (Language Server Protocol) format or SARIF (Static Analysis Results
@@ -15481,9 +15492,11 @@ fully-qualified type name?
 <br>
 <a href="#faq-writing-generics">39.7.3</a>: How should I annotate code that uses generics?
 <br>
-<a href="#faq-runtime-retention">39.7.4</a>: Why are type annotations declared with <span style="font-family:monospace">@Retention(RetentionPolicy.RUNTIME)</span>?
+<a href="#faq-nullable-type-variable-use">39.7.4</a>: Why do I need <span style="font-family:monospace">@Nullable T</span> when the bound of <span style="font-family:monospace">T</span> is already <span style="font-family:monospace">@Nullable</span>?
 <br>
-<a href="#faq-annotatedfor-runtime-retention">39.7.5</a>: Why are <span style="font-family:monospace">@AnnotatedFor</span> and <span style="font-family:monospace">@UnannotatedFor</span> declared with <span style="font-family:monospace">@Retention(RetentionPolicy.RUNTIME)</span>?</p><p><a href="#faq-create-a-checker-section"><span style="font-weight:bold">39.8</span></a><span style="font-weight:bold">: Creating a new checker</span>
+<a href="#faq-runtime-retention">39.7.5</a>: Why are type annotations declared with <span style="font-family:monospace">@Retention(RetentionPolicy.RUNTIME)</span>?
+<br>
+<a href="#faq-annotatedfor-runtime-retention">39.7.6</a>: Why are <span style="font-family:monospace">@AnnotatedFor</span> and <span style="font-family:monospace">@UnannotatedFor</span> declared with <span style="font-family:monospace">@Retention(RetentionPolicy.RUNTIME)</span>?</p><p><a href="#faq-create-a-checker-section"><span style="font-weight:bold">39.8</span></a><span style="font-weight:bold">: Creating a new checker</span>
 <br>
 <a href="#faq-create-a-checker">39.8.1</a>: How do I create a new checker?
 <br>
@@ -15776,7 +15789,10 @@ not make sense to you, and what you have already done to try to understand it.</
 <!--TOC subsection id="faq-warnings-square-brackets" What do square brackets mean in a Checker Framework warning message?-->
 <h3 id="faq-warnings-square-brackets" class="subsection">39.4.4 What do square brackets mean in a Checker Framework warning message? <a href="#faq-warnings-square-brackets"><img src="chainlink.svg" width="10" height="10"></a></h3><!--SEC END --><p>In a message like this:</p><pre class="verbatim">  found   : ? extends T extends @UnknownKeyFor Object
   required: T [ extends @UnknownKeyFor Object super @UnknownKeyFor NullType ]
-</pre><p>the square brackets enclose the upper and lower bounds that the type parameter needs to be within.</p>
+</pre><p>the square brackets enclose the upper and lower bounds that the type parameter needs to be within.
+A qualifier before the name of a type variable, as in <span style="font-family:monospace">@Nullable T</span>, is
+on the use of the type variable, not on its bounds; see
+Section <a href="#faq-nullable-type-variable-use">39.7.4</a>.</p>
 <!--TOC subsection id="faq-no-absolute-guarantee" Can a pluggable type-checker guarantee that my code is correct?-->
 <h3 id="faq-no-absolute-guarantee" class="subsection">39.4.5 Can a pluggable type-checker guarantee that my code is correct? <a href="#faq-no-absolute-guarantee"><img src="chainlink.svg" width="10" height="10"></a></h3><!--SEC END --><p>Each checker looks for certain errors. You can use multiple checkers to
 detect more errors in your code, but you will never have a guarantee that
@@ -16378,7 +16394,9 @@ some IDEs will suggest removing it.
 </p></li></ul>
 <!--TOC subsection id="faq-writing-generics" How should I annotate code that uses generics?-->
 <h3 id="faq-writing-generics" class="subsection">39.7.3 How should I annotate code that uses generics? <a href="#faq-writing-generics"><img src="chainlink.svg" width="10" height="10"></a></h3><!--SEC END --><p>Suppose unannotated code contains a declaration of a type parameter
-<span style="font-family:monospace">&lt;T&gt;</span>. How should you annotate that declaration?</p><p>This is really a question about Java’s generic types, so if you understand
+<span style="font-family:monospace">&lt;T&gt;</span>. How should you annotate that declaration?
+For annotations on uses of a type variable, such as <span style="font-family:monospace">@Nullable T</span>, see
+Section <a href="#faq-nullable-type-variable-use">39.7.4</a>.</p><p>This is really a question about Java’s generic types, so if you understand
 Java generics, this question is moot. However, Java generics can be hard
 to understand, so here is a brief explanation of some concrete annotations,
 using nullness annotations for concreteness.</p><dl class="description"><dt class="dt-description"><span style="font-weight:bold"><span style="font-family:monospace">&lt;T&gt;</span></span></dt><dd class="dd-description">
@@ -16407,8 +16425,44 @@ qualifier is <span style="font-family:monospace">@Nullable</span>.</dd><dt class
 Since <span style="font-family:monospace">@NonNull</span> is the bottom type qualifier, the instantiating type
 can have any type qualifier.</dd></dl><p>For more details about how the Checker Framework supports generics and
 polymorphism, see Chapter <a href="#polymorphism">31</a>.</p>
+<!--TOC subsection id="faq-nullable-type-variable-use" Why do I need <span style="font-family:monospace">@Nullable T</span> when the bound of <span style="font-family:monospace">T</span> is already <span style="font-family:monospace">@Nullable</span>?-->
+<h3 id="faq-nullable-type-variable-use" class="subsection">39.7.4 Why do I need <span style="font-family:monospace">@Nullable T</span> when the bound of <span style="font-family:monospace">T</span> is already <span style="font-family:monospace">@Nullable</span>? <a href="#faq-nullable-type-variable-use"><img src="chainlink.svg" width="10" height="10"></a></h3><!--SEC END --><p>The bound and an annotation on a use of <span style="font-family:monospace">T</span> mean different things.
+The bound <span style="font-family:monospace">&lt;T extends @Nullable Object&gt;</span> <em>permits</em> a client to
+instantiate <span style="font-family:monospace">T</span> with a nullable type, such as <span style="font-family:monospace">@Nullable String</span>,
+but a client may also instantiate it with <span style="font-family:monospace">@NonNull String</span>. A use of
+<span style="font-family:monospace">T</span> without an annotation has exactly the nullness of the type
+argument: it is non-null for <span style="font-family:monospace">@NonNull String</span>. A use
+<span style="font-family:monospace">@Nullable T</span> is nullable for every type argument (see
+Section <a href="#type-variable-use">31.1.3</a>).</p><p>So a method whose result may be <span style="font-family:monospace">null</span> for every type argument must
+declare its result as <span style="font-family:monospace">@Nullable T</span>, even if the bound of <span style="font-family:monospace">T</span> is
+<span style="font-family:monospace">@Nullable</span>:</p><pre class="verbatim">  &lt;T extends @Nullable Object&gt; @Nullable T get(Property&lt;T&gt; key, @Nullable T defaultValue) {
+    return (T) map.getOrDefault(key, defaultValue);  // may be null even if T is non-null
+  }
+</pre><p>If the result were declared as <span style="font-family:monospace">T</span>, a client that instantiates
+<span style="font-family:monospace">T</span> with <span style="font-family:monospace">@NonNull String</span> would get a <span style="font-family:monospace">String</span> that may be
+<span style="font-family:monospace">null</span>. The Nullness Checker reports such a return as
+<span style="font-family:monospace">@Nullable T</span> versus <span style="font-family:monospace">T</span>. A cast to a type variable does not
+change the nullness of its operand (see Section <a href="#type-variable-use">31.1.3</a>),
+so the cast in the example does not make the error go away.</p><p>Before suppressing such an error, check whether the nullness of the value
+really depends on the type argument. In this example, it does not:</p><pre class="verbatim">  interface MyList&lt;T extends @Nullable Object&gt; extends Iterable&lt;T&gt; {
+    default &lt;S extends @Nullable Object&gt; S[] toArray(Class&lt;S&gt; type) {
+      S[] result = (S[]) Array.newInstance(type, size());
+      int pos = 0;
+      for (T element : this) {
+        result[pos++] = type.cast(element);  // error: found @Nullable S, required S
+      }
+      return result;
+    }
+  }
+</pre><p><span style="font-family:monospace">T</span> and <span style="font-family:monospace">S</span> are independent: a
+<span style="font-family:monospace">MyList&lt;@Nullable String&gt;</span> may call <span style="font-family:monospace">toArray(String.class)</span>,
+which would store <span style="font-family:monospace">null</span> into an array whose element type is
+<span style="font-family:monospace">@NonNull String</span>. The error is correct, and suppressing it is
+unsound. Declare the array as <span style="font-family:monospace">@Nullable S[]</span> instead, both the
+variable <span style="font-family:monospace">result</span> and the return type, or restrict the element type,
+for example to <span style="font-family:monospace">MyList&lt;T extends @NonNull Object&gt;</span>.</p>
 <!--TOC subsection id="faq-runtime-retention" Why are type annotations declared with <span style="font-family:monospace">@Retention(RetentionPolicy.RUNTIME)</span>?-->
-<h3 id="faq-runtime-retention" class="subsection">39.7.4 Why are type annotations declared with <span style="font-family:monospace">@Retention(RetentionPolicy.RUNTIME)</span>? <a href="#faq-runtime-retention"><img src="chainlink.svg" width="10" height="10"></a></h3><!--SEC END --><p>Annotations such as <a href="../api/org/checkerframework/checker/nullness/qual/NonNull.html"><span style="font-family:monospace">@NonNull</span></a> are
+<h3 id="faq-runtime-retention" class="subsection">39.7.5 Why are type annotations declared with <span style="font-family:monospace">@Retention(RetentionPolicy.RUNTIME)</span>? <a href="#faq-runtime-retention"><img src="chainlink.svg" width="10" height="10"></a></h3><!--SEC END --><p>Annotations such as <a href="../api/org/checkerframework/checker/nullness/qual/NonNull.html"><span style="font-family:monospace">@NonNull</span></a> are
 declared with
 <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/annotation/Retention.html"><span style="font-family:monospace">@Retention</span></a><span style="font-family:monospace">(RetentionPolicy.</span><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/annotation/RetentionPolicy.html#RUNTIME"><span style="font-family:monospace">RUNTIME</span></a><span style="font-family:monospace">)</span>. In other words,
 these type annotations are available to tools at run time. Such run-time
@@ -16431,7 +16485,7 @@ type-checking a class, the compiler needs to read the annotations on
 libraries that it uses, and separately-compiled libraries are available to
 the compiler only as class files.</p>
 <!--TOC subsection id="faq-annotatedfor-runtime-retention" Why are <span style="font-family:monospace">@AnnotatedFor</span> and <span style="font-family:monospace">@UnannotatedFor</span> declared with <span style="font-family:monospace">@Retention(RetentionPolicy.RUNTIME)</span>?-->
-<h3 id="faq-annotatedfor-runtime-retention" class="subsection">39.7.5 Why are <span style="font-family:monospace">@AnnotatedFor</span> and <span style="font-family:monospace">@UnannotatedFor</span> declared with <span style="font-family:monospace">@Retention(RetentionPolicy.RUNTIME)</span>? <a href="#faq-annotatedfor-runtime-retention"><img src="chainlink.svg" width="10" height="10"></a></h3><!--SEC END --><p><a href="../api/org/checkerframework/framework/qual/AnnotatedFor.html"><span style="font-family:monospace">@AnnotatedFor</span></a> and
+<h3 id="faq-annotatedfor-runtime-retention" class="subsection">39.7.6 Why are <span style="font-family:monospace">@AnnotatedFor</span> and <span style="font-family:monospace">@UnannotatedFor</span> declared with <span style="font-family:monospace">@Retention(RetentionPolicy.RUNTIME)</span>? <a href="#faq-annotatedfor-runtime-retention"><img src="chainlink.svg" width="10" height="10"></a></h3><!--SEC END --><p><a href="../api/org/checkerframework/framework/qual/AnnotatedFor.html"><span style="font-family:monospace">@AnnotatedFor</span></a> and
 <a href="../api/org/checkerframework/framework/qual/UnannotatedFor.html"><span style="font-family:monospace">@UnannotatedFor</span></a> are declaration annotations,
 not type annotations, but they are retained at run time for similar
 reasons. They record which code the authors have annotated for which type
@@ -17378,6 +17432,7 @@ bug, then you should contribute to the project in other ways. Thanks!</p>
 in the <span style="font-family:monospace">docs/CHANGELOG.md</span> file. This file is included in the
 Checker Framework distribution and is also available on the web at
 <a href="https://eisop.github.io/cf/CHANGELOG.md"><span style="font-family:monospace">https://eisop.github.io/cf/CHANGELOG.md</span></a>.</p><p>Developers who have contributed code to the Checker Framework include
+Werner Dietl.
 </p><p>In addition, too many users to list have provided valuable feedback, which
 has improved the toolset’s design and implementation.
 Thanks for your help!</p>
@@ -17513,8 +17568,8 @@ typestate-oriented language (Master’s Thesis, 2021) [<a href="#daLuzMotaM2021
 </li><li class="li-itemize">Scalability and Precision by Combining Expressive Type Systems and
 Deductive Verification (OOPSLA 2021) [<a href="#LanzingerWUD2021">LWUD21</a>]
 </li><li class="li-itemize">Automatic Annotation of Confidential Data in Java Code (FPS 2021) [<a href="#BastysBRS2021">BBRS21</a>]</li><li class="li-itemize">Accumulation Analysis (ECOOP 2022) [<a href="#KelloggSSE2022">KSSE22</a>]
-</li><li class="li-itemize">Lightweight Verification via Specialized Typecheckers (PhD thesis, 2022) [<a href="#Kellogg2022">Kel22</a>]</li></ul><hr><!--TOC chapter id="sec688" References-->
-<h1 id="sec688" class="chapter">References</h1><!--SEC END --><dl class="thebibliography"><dt class="dt-thebibliography"><a id="AlmeidaBBCCGPPST2019">[ABB<sup>+</sup>19]</a></dt><dd class="dd-thebibliography">
+</li><li class="li-itemize">Lightweight Verification via Specialized Typecheckers (PhD thesis, 2022) [<a href="#Kellogg2022">Kel22</a>]</li></ul><hr><!--TOC chapter id="sec689" References-->
+<h1 id="sec689" class="chapter">References</h1><!--SEC END --><dl class="thebibliography"><dt class="dt-thebibliography"><a id="AlmeidaBBCCGPPST2019">[ABB<sup>+</sup>19]</a></dt><dd class="dd-thebibliography">
 José Bacelar Almeida, Manuel Barbosa, Gilles Barthe, Matthew Campagna,
 Ernie Cohen, Benjamin Gregoire, Vitor Pereira, Bernardo Portela, Pierre-Yves
 Strub, and Serdar Tasiran.

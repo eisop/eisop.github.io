@@ -689,7 +689,10 @@ loadScripts(document, 'script');</script>
 <h3>getWildcardConstraints</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../constraint/ConstraintSet.html" title="class in org.checkerframework.framework.util.typeinference8.constraint">ConstraintSet</a></span>&nbsp;<span class="element-name">getWildcardConstraints</span><wbr><span class="parameters">(<a href="AbstractType.html" title="class in org.checkerframework.framework.util.typeinference8.types">AbstractType</a>&nbsp;Ai,
  <a href="AbstractType.html" title="class in org.checkerframework.framework.util.typeinference8.types">AbstractType</a>&nbsp;Bi)</span></div>
-<div class="block">Returns the constraints generated when incorporating a capture bound. See JLS 18.3.2.</div>
+<div class="block">Returns the constraints generated when incorporating a capture bound. See JLS 18.3.2.
+
+ <p>Unlike JLS 18.3.2, an equal or lower bound that is a captured type variable does not make
+ the bound false; see <code>isCapturedTypeVariable(AbstractType)</code>.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>Ai</code> - the captured type argument</dd>

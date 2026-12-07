@@ -95,7 +95,8 @@ loadScripts(document, 'script');</script>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
 <div class="block">A <code>DiagMessage</code> is a kind, a message key, and arguments. The message key will be expanded
  according to the user locale. Any arguments will then be interpolated into the localized message.
- A <code>DiagMessage</code> may also carry suggested fixes; see <a href="#withFixes(java.util.List)"><code>withFixes(java.util.List&lt;org.checkerframework.framework.source.SuggestedFixData&gt;)</code></a>.
+ A <code>DiagMessage</code> may also carry suggested fixes, see <a href="#withFixes(java.util.List)"><code>withFixes(java.util.List&lt;org.checkerframework.framework.source.SuggestedFixData&gt;)</code></a>, and a note that
+ explains it, see <a href="#withNote(java.lang.String,java.lang.Object...)"><code>withNote(java.lang.String, java.lang.Object...)</code></a>.
 
  <p>By contrast, <code>javax.tools.Diagnostic</code> has just a string message.</div>
 </section>
@@ -162,35 +163,47 @@ loadScripts(document, 'script');</script>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the message key of this DiagMessage.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#hashCode()" class="member-name-link">hashCode</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="../../checker/nullness/qual/Nullable.html" title="annotation interface in org.checkerframework.checker.nullness.qual">@Nullable</a> <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="DiagMessage.html" title="class in org.checkerframework.framework.source">DiagMessage</a>&gt;</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#mergeLists(java.util.List,java.util.List)" class="member-name-link">mergeLists</a><wbr>(<a href="../../checker/nullness/qual/Nullable.html" title="annotation interface in org.checkerframework.checker.nullness.qual">@Nullable</a> <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="DiagMessage.html" title="class in org.checkerframework.framework.source">DiagMessage</a>&gt;&nbsp;list1,
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../checker/nullness/qual/Nullable.html" title="annotation interface in org.checkerframework.checker.nullness.qual">@Nullable</a> <a href="DiagMessage.html" title="class in org.checkerframework.framework.source">DiagMessage</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getNote()" class="member-name-link">getNote</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns the note that explains this diagnostic, or null if there is none.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#hashCode()" class="member-name-link">hashCode</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="../../checker/nullness/qual/Nullable.html" title="annotation interface in org.checkerframework.checker.nullness.qual">@Nullable</a> <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="DiagMessage.html" title="class in org.checkerframework.framework.source">DiagMessage</a>&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#mergeLists(java.util.List,java.util.List)" class="member-name-link">mergeLists</a><wbr>(<a href="../../checker/nullness/qual/Nullable.html" title="annotation interface in org.checkerframework.checker.nullness.qual">@Nullable</a> <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="DiagMessage.html" title="class in org.checkerframework.framework.source">DiagMessage</a>&gt;&nbsp;list1,
  <a href="../../checker/nullness/qual/Nullable.html" title="annotation interface in org.checkerframework.checker.nullness.qual">@Nullable</a> <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="DiagMessage.html" title="class in org.checkerframework.framework.source">DiagMessage</a>&gt;&nbsp;list2)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Returns the concatenation of the lists.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toString()" class="member-name-link">toString</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="DiagMessage.html" title="class in org.checkerframework.framework.source">DiagMessage</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#warning(java.lang.String,java.lang.Object...)" class="member-name-link">warning</a><wbr>(<a href="../../checker/compilermsgs/qual/CompilerMessageKey.html" title="annotation interface in org.checkerframework.checker.compilermsgs.qual">@CompilerMessageKey</a> <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;messageKey,
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toString()" class="member-name-link">toString</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="DiagMessage.html" title="class in org.checkerframework.framework.source">DiagMessage</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#warning(java.lang.String,java.lang.Object...)" class="member-name-link">warning</a><wbr>(<a href="../../checker/compilermsgs/qual/CompilerMessageKey.html" title="annotation interface in org.checkerframework.checker.compilermsgs.qual">@CompilerMessageKey</a> <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;messageKey,
  <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>...&nbsp;args)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Create a DiagMessage with kind MANDATORY_WARNING.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="DiagMessage.html" title="class in org.checkerframework.framework.source">DiagMessage</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#withFix(org.checkerframework.framework.source.SuggestedFixData)" class="member-name-link">withFix</a><wbr>(<a href="../../checker/nullness/qual/Nullable.html" title="annotation interface in org.checkerframework.checker.nullness.qual">@Nullable</a> <a href="SuggestedFixData.html" title="class in org.checkerframework.framework.source">SuggestedFixData</a>&nbsp;fix)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="DiagMessage.html" title="class in org.checkerframework.framework.source">DiagMessage</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#withFix(org.checkerframework.framework.source.SuggestedFixData)" class="member-name-link">withFix</a><wbr>(<a href="../../checker/nullness/qual/Nullable.html" title="annotation interface in org.checkerframework.checker.nullness.qual">@Nullable</a> <a href="SuggestedFixData.html" title="class in org.checkerframework.framework.source">SuggestedFixData</a>&nbsp;fix)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns a copy of this <code>DiagMessage</code> with the given suggested fix added, or this
  instance if <code>fix</code> is null.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="DiagMessage.html" title="class in org.checkerframework.framework.source">DiagMessage</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#withFixes(java.util.List)" class="member-name-link">withFixes</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="SuggestedFixData.html" title="class in org.checkerframework.framework.source">SuggestedFixData</a>&gt;&nbsp;moreFixes)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="DiagMessage.html" title="class in org.checkerframework.framework.source">DiagMessage</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#withFixes(java.util.List)" class="member-name-link">withFixes</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="SuggestedFixData.html" title="class in org.checkerframework.framework.source">SuggestedFixData</a>&gt;&nbsp;moreFixes)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns a copy of this <code>DiagMessage</code> with the given suggested fixes added (as
  alternatives).</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="DiagMessage.html" title="class in org.checkerframework.framework.source">DiagMessage</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#withNote(java.lang.String,java.lang.Object...)" class="member-name-link">withNote</a><wbr>(<a href="../../checker/compilermsgs/qual/CompilerMessageKey.html" title="annotation interface in org.checkerframework.checker.compilermsgs.qual">@CompilerMessageKey</a> <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;noteKey,
+ <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>...&nbsp;noteArgs)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns a copy of this <code>DiagMessage</code> with a note that explains it, which replaces any
+ note that this instance has.</div>
 </div>
 </div>
 </div>
@@ -344,6 +357,40 @@ loadScripts(document, 'script');</script>
 <dd><code>moreFixes</code> - suggested fixes for this diagnostic</dd>
 <dt>Returns:</dt>
 <dd>a copy of this DiagMessage with <code>moreFixes</code> added</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="getNote()">
+<h3>getNote</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../checker/nullness/qual/Nullable.html" title="annotation interface in org.checkerframework.checker.nullness.qual">@Nullable</a> <a href="DiagMessage.html" title="class in org.checkerframework.framework.source">DiagMessage</a></span>&nbsp;<span class="element-name">getNote</span>()</div>
+<div class="block">Returns the note that explains this diagnostic, or null if there is none.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the note that explains this diagnostic, or null</dd>
+<dt>See Also:</dt>
+<dd>
+<ul class="tag-list-long">
+<li><a href="#withNote(java.lang.String,java.lang.Object...)"><code>withNote(java.lang.String, java.lang.Object...)</code></a></li>
+</ul>
+</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="withNote(java.lang.String,java.lang.Object...)">
+<h3>withNote</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="DiagMessage.html" title="class in org.checkerframework.framework.source">DiagMessage</a></span>&nbsp;<span class="element-name">withNote</span><wbr><span class="parameters">(<a href="../../checker/compilermsgs/qual/CompilerMessageKey.html" title="annotation interface in org.checkerframework.checker.compilermsgs.qual">@CompilerMessageKey</a> <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;noteKey,
+ <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a>...&nbsp;noteArgs)</span></div>
+<div class="block">Returns a copy of this <code>DiagMessage</code> with a note that explains it, which replaces any
+ note that this instance has. The note is appended to the message text on a line of its own;
+ it is not an argument of this diagnostic. Does not modify this instance.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>noteKey</code> - the message key of the note</dd>
+<dd><code>noteArgs</code> - the arguments that will be interpolated into the localized note</dd>
+<dt>Returns:</dt>
+<dd>a copy of this DiagMessage with the note</dd>
 </dl>
 </section>
 </li>

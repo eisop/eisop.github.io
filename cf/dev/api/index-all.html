@@ -11354,9 +11354,19 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">The type of class that encloses the top level expression whose type arguments are inferred.</div>
 </dd>
+<dt><a href="org/checkerframework/javacutil/TypesUtils.html#enclosingTypeAsDeclaringClass(javax.lang.model.type.TypeMirror,javax.lang.model.element.TypeElement,javax.annotation.processing.ProcessingEnvironment)" class="member-name-link">enclosingTypeAsDeclaringClass(TypeMirror, TypeElement, ProcessingEnvironment)</a> - Static method in class org.checkerframework.javacutil.<a href="org/checkerframework/javacutil/TypesUtils.html" title="class in org.checkerframework.javacutil">TypesUtils</a></dt>
+<dd>
+<div class="block">Returns the enclosing type of a type whose element is <code>memberClass</code>, as a declared type
+ if possible.</div>
+</dd>
 <dt><a href="org/checkerframework/javacutil/ElementUtils.html#enclosingTypeElement(javax.lang.model.element.Element)" class="member-name-link">enclosingTypeElement(Element)</a> - Static method in class org.checkerframework.javacutil.<a href="org/checkerframework/javacutil/ElementUtils.html" title="class in org.checkerframework.javacutil">ElementUtils</a></dt>
 <dd>
 <div class="block">Returns the innermost type element that is, or encloses, the given element.</div>
+</dd>
+<dt><a href="org/checkerframework/framework/util/AnnotatedTypes.html#enclosingTypeOfClass(org.checkerframework.framework.type.AnnotatedTypeMirror.AnnotatedDeclaredType,javax.lang.model.element.TypeElement)" class="member-name-link">enclosingTypeOfClass(AnnotatedTypeMirror.AnnotatedDeclaredType, TypeElement)</a> - Static method in class org.checkerframework.framework.util.<a href="org/checkerframework/framework/util/AnnotatedTypes.html" title="class in org.checkerframework.framework.util">AnnotatedTypes</a></dt>
+<dd>
+<div class="block">Returns <code>type</code> or its enclosing type, at any depth, whose class is <code>classElt</code>, or
+ null if there is none or <code>type</code> is null.</div>
 </dd>
 <dt><a href="org/checkerframework/javacutil/TreePathUtil.html#enclosingVariable(com.sun.source.util.TreePath)" class="member-name-link">enclosingVariable(TreePath)</a> - Static method in class org.checkerframework.javacutil.<a href="org/checkerframework/javacutil/TreePathUtil.html" title="class in org.checkerframework.javacutil">TreePathUtil</a></dt>
 <dd>
@@ -15495,7 +15505,8 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/checkerframework/framework/type/AnnotatedTypeFactory.html#getEnclosingSubType(javax.lang.model.element.TypeElement,com.sun.source.tree.Tree)" class="member-name-link">getEnclosingSubType(TypeElement, Tree)</a> - Method in class org.checkerframework.framework.type.<a href="org/checkerframework/framework/type/AnnotatedTypeFactory.html" title="class in org.checkerframework.framework.type">AnnotatedTypeFactory</a></dt>
 <dd>
 <div class="block">Returns the <a href="org/checkerframework/framework/type/AnnotatedTypeMirror.html" title="class in org.checkerframework.framework.type"><code>AnnotatedTypeMirror</code></a> of the enclosing type at the location of <code>tree</code>
- that is a subtype of <code>typeElement</code>.</div>
+ that is a subtype of <code>typeElement</code>: the innermost of the type of <code>this</code> at <code>
+ tree</code>, which is the class that contains <code>tree</code> itself, and its enclosing types.</div>
 </dd>
 <dt><a href="org/checkerframework/framework/type/AnnotatedTypeMirror.AnnotatedDeclaredType.html#getEnclosingType()" class="member-name-link">getEnclosingType()</a> - Method in class org.checkerframework.framework.type.<a href="org/checkerframework/framework/type/AnnotatedTypeMirror.AnnotatedDeclaredType.html" title="class in org.checkerframework.framework.type">AnnotatedTypeMirror.AnnotatedDeclaredType</a></dt>
 <dd>
@@ -15504,7 +15515,8 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/checkerframework/framework/type/AnnotatedTypeFactory.html#getEnclosingType(javax.lang.model.element.TypeElement,com.sun.source.tree.Tree)" class="member-name-link">getEnclosingType(TypeElement, Tree)</a> - Method in class org.checkerframework.framework.type.<a href="org/checkerframework/framework/type/AnnotatedTypeFactory.html" title="class in org.checkerframework.framework.type">AnnotatedTypeFactory</a></dt>
 <dd>
 <div class="block">Returns the <a href="org/checkerframework/framework/type/AnnotatedTypeMirror.html" title="class in org.checkerframework.framework.type"><code>AnnotatedTypeMirror</code></a> of the enclosing type at the location of <code>tree</code>
- that is the same type as <code>typeElement</code>.</div>
+ whose class is <code>typeElement</code>: the one of the type of <code>this</code> at <code>tree</code>,
+ which is the class that contains <code>tree</code> itself, and its enclosing types.</div>
 </dd>
 <dt><a href="org/checkerframework/framework/test/diagnostics/DetailedTestDiagnostic.html#getEndPosition()" class="member-name-link">getEndPosition()</a> - Method in class org.checkerframework.framework.test.diagnostics.<a href="org/checkerframework/framework/test/diagnostics/DetailedTestDiagnostic.html" title="class in org.checkerframework.framework.test.diagnostics">DetailedTestDiagnostic</a></dt>
 <dd>
@@ -17009,6 +17021,10 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/checkerframework/dataflow/util/PurityChecker.PurityResult.html#getNotDetReasons()" class="member-name-link">getNotDetReasons()</a> - Method in class org.checkerframework.dataflow.util.<a href="org/checkerframework/dataflow/util/PurityChecker.PurityResult.html" title="class in org.checkerframework.dataflow.util">PurityChecker.PurityResult</a></dt>
 <dd>
 <div class="block">Returns the reasons why the method is not deterministic.</div>
+</dd>
+<dt><a href="org/checkerframework/framework/source/DiagMessage.html#getNote()" class="member-name-link">getNote()</a> - Method in class org.checkerframework.framework.source.<a href="org/checkerframework/framework/source/DiagMessage.html" title="class in org.checkerframework.framework.source">DiagMessage</a></dt>
+<dd>
+<div class="block">Returns the note that explains this diagnostic, or null if there is none.</div>
 </dd>
 <dt><a href="org/checkerframework/framework/util/typeinference8/util/Theta.html#getNotInstantiated()" class="member-name-link">getNotInstantiated()</a> - Method in class org.checkerframework.framework.util.typeinference8.util.<a href="org/checkerframework/framework/util/typeinference8/util/Theta.html" title="class in org.checkerframework.framework.util.typeinference8.util">Theta</a></dt>
 <dd>
@@ -21867,7 +21883,7 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/checkerframework/framework/util/AnnotatedTypes.html#innermostEnclosingSubtype(org.checkerframework.framework.type.AnnotatedTypeMirror.AnnotatedDeclaredType,javax.lang.model.type.TypeMirror,javax.lang.model.util.Types)" class="member-name-link">innermostEnclosingSubtype(AnnotatedTypeMirror.AnnotatedDeclaredType, TypeMirror, Types)</a> - Static method in class org.checkerframework.framework.util.<a href="org/checkerframework/framework/util/AnnotatedTypes.html" title="class in org.checkerframework.framework.util">AnnotatedTypes</a></dt>
 <dd>
 <div class="block">Returns the innermost of <code>type</code> and its enclosing types whose erasure is a subtype of
- the erasure of <code>enclosingClass</code>, or null if there is none.</div>
+ the erasure of <code>supertype</code>, or null if there is none or <code>type</code> is null.</div>
 </dd>
 <dt><a href="org/checkerframework/framework/util/AnnotatedTypes.html#innerMostType(org.checkerframework.framework.type.AnnotatedTypeMirror)" class="member-name-link">innerMostType(AnnotatedTypeMirror)</a> - Static method in class org.checkerframework.framework.util.<a href="org/checkerframework/framework/util/AnnotatedTypes.html" title="class in org.checkerframework.framework.util">AnnotatedTypes</a></dt>
 <dd>&nbsp;</dd>
@@ -33119,6 +33135,8 @@ loadScripts(document, 'script');</script>
 <div class="block">Completely replaces the abstract value for the expression <code>expr</code> (correctly deciding
  where to store the information depending on the type of the expression <code>expr</code>).</div>
 </dd>
+<dt><a href="org/checkerframework/checker/initialization/InitializationFieldAccessSubchecker.html#report(java.lang.Object,org.checkerframework.framework.source.DiagMessage)" class="member-name-link">report(Object, DiagMessage)</a> - Method in class org.checkerframework.checker.initialization.<a href="org/checkerframework/checker/initialization/InitializationFieldAccessSubchecker.html" title="class in org.checkerframework.checker.initialization">InitializationFieldAccessSubchecker</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="org/checkerframework/framework/source/SourceChecker.html#report(java.lang.Object,org.checkerframework.framework.source.DiagMessage)" class="member-name-link">report(Object, DiagMessage)</a> - Method in class org.checkerframework.framework.source.<a href="org/checkerframework/framework/source/SourceChecker.html" title="class in org.checkerframework.framework.source">SourceChecker</a></dt>
 <dd>
 <div class="block">Reports a diagnostic message.</div>
@@ -46079,6 +46097,11 @@ the order they are declared.</div>
 </dd>
 <dt><a href="org/checkerframework/framework/util/Heuristics.WithinTrueBranch.html#%3Cinit%3E(org.checkerframework.framework.util.Heuristics.Matcher)" class="member-name-link">WithinTrueBranch(Heuristics.Matcher)</a> - Constructor for class org.checkerframework.framework.util.<a href="org/checkerframework/framework/util/Heuristics.WithinTrueBranch.html" title="class in org.checkerframework.framework.util">Heuristics.WithinTrueBranch</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="org/checkerframework/framework/source/DiagMessage.html#withNote(java.lang.String,java.lang.Object...)" class="member-name-link">withNote(String, Object...)</a> - Method in class org.checkerframework.framework.source.<a href="org/checkerframework/framework/source/DiagMessage.html" title="class in org.checkerframework.framework.source">DiagMessage</a></dt>
+<dd>
+<div class="block">Returns a copy of this <code>DiagMessage</code> with a note that explains it, which replaces any
+ note that this instance has.</div>
+</dd>
 <dt><a href="org/checkerframework/dataflow/cfg/builder/CFGTranslationPhaseOne.html#withoutAssignment(com.sun.source.tree.Tree.Kind)" class="member-name-link">withoutAssignment(Tree.Kind)</a> - Method in class org.checkerframework.dataflow.cfg.builder.<a href="org/checkerframework/dataflow/cfg/builder/CFGTranslationPhaseOne.html" title="class in org.checkerframework.dataflow.cfg.builder">CFGTranslationPhaseOne</a></dt>
 <dd>
 <div class="block">Map an operation with assignment to the corresponding operation without assignment.</div>
