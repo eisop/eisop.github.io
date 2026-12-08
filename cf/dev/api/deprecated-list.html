@@ -250,8 +250,14 @@ loadScripts(document, 'script');</script>
 <div class="col-last even-row-color">
 <div class="block">This method is unused and will be removed.</div>
 </div>
-<div class="col-summary-item-name odd-row-color"><a href="org/checkerframework/javacutil/TypesUtils.html#isThrowable(javax.lang.model.type.TypeMirror)">org.checkerframework.javacutil.TypesUtils.isThrowable<wbr>(TypeMirror)</a></div>
+<div class="col-summary-item-name odd-row-color"><a href="org/checkerframework/javacutil/TypesUtils.html#areSameDeclaredTypes(com.sun.tools.javac.code.Type.ClassType,com.sun.tools.javac.code.Type.ClassType)">org.checkerframework.javacutil.TypesUtils.areSameDeclaredTypes<wbr>(Type.ClassType, Type.ClassType)</a></div>
 <div class="col-last odd-row-color">
+<div class="block">This method is unused and will be removed. Comparing strings treats two different
+     type variables with the same name as the same, so <code>List&lt;T&gt;</code> for two different
+     <code>T</code>s compares equal. Use <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.compiler/javax/lang/model/util/Types.html#isSameType(javax.lang.model.type.TypeMirror,javax.lang.model.type.TypeMirror)" title="class or interface in javax.lang.model.util" class="external-link"><code>Types.isSameType(javax.lang.model.type.TypeMirror, javax.lang.model.type.TypeMirror)</code></a>, or <a href="org/checkerframework/javacutil/TypesUtils.html#areSameRawDeclaredType(com.sun.tools.javac.code.Type.ClassType,com.sun.tools.javac.code.Type.ClassType)"><code>TypesUtils.areSameRawDeclaredType(com.sun.tools.javac.code.Type.ClassType, com.sun.tools.javac.code.Type.ClassType)</code></a> if type arguments do not matter.</div>
+</div>
+<div class="col-summary-item-name even-row-color"><a href="org/checkerframework/javacutil/TypesUtils.html#isThrowable(javax.lang.model.type.TypeMirror)">org.checkerframework.javacutil.TypesUtils.isThrowable<wbr>(TypeMirror)</a></div>
+<div class="col-last even-row-color">
 <div class="block">This method is unused and will be removed.</div>
 </div>
 </div>

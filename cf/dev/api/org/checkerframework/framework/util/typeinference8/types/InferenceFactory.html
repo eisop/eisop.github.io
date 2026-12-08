@@ -151,8 +151,9 @@ loadScripts(document, 'script');</script>
 <div class="block">Creates a fresh type variable using the upper and lower bounds provided.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../util/Theta.html" title="class in org.checkerframework.framework.util.typeinference8.util">Theta</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#createThetaForCapture(com.sun.source.tree.ExpressionTree,org.checkerframework.framework.util.typeinference8.types.AbstractType)" class="member-name-link">createThetaForCapture</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/jdk.compiler/com/sun/source/tree/ExpressionTree.html" title="class or interface in com.sun.source.tree" class="external-link">ExpressionTree</a>&nbsp;tree,
- <a href="AbstractType.html" title="class in org.checkerframework.framework.util.typeinference8.types">AbstractType</a>&nbsp;capturedType)</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#createThetaForCapture(com.sun.source.tree.ExpressionTree,org.checkerframework.framework.util.typeinference8.types.AbstractType,java.util.List)" class="member-name-link">createThetaForCapture</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/jdk.compiler/com/sun/source/tree/ExpressionTree.html" title="class or interface in com.sun.source.tree" class="external-link">ExpressionTree</a>&nbsp;tree,
+ <a href="AbstractType.html" title="class in org.checkerframework.framework.util.typeinference8.types">AbstractType</a>&nbsp;capturedType,
+ <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="AbstractType.html" title="class in org.checkerframework.framework.util.typeinference8.types">AbstractType</a>&gt;&nbsp;capturedTypeArgs)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Creates capture variables for variables introduced by a capture bounds.</div>
 </div>
@@ -527,16 +528,18 @@ loadScripts(document, 'script');</script>
 </section>
 </li>
 <li>
-<section class="detail" id="createThetaForCapture(com.sun.source.tree.ExpressionTree,org.checkerframework.framework.util.typeinference8.types.AbstractType)">
+<section class="detail" id="createThetaForCapture(com.sun.source.tree.ExpressionTree,org.checkerframework.framework.util.typeinference8.types.AbstractType,java.util.List)">
 <h3>createThetaForCapture</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../util/Theta.html" title="class in org.checkerframework.framework.util.typeinference8.util">Theta</a></span>&nbsp;<span class="element-name">createThetaForCapture</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/jdk.compiler/com/sun/source/tree/ExpressionTree.html" title="class or interface in com.sun.source.tree" class="external-link">ExpressionTree</a>&nbsp;tree,
- <a href="AbstractType.html" title="class in org.checkerframework.framework.util.typeinference8.types">AbstractType</a>&nbsp;capturedType)</span></div>
+ <a href="AbstractType.html" title="class in org.checkerframework.framework.util.typeinference8.types">AbstractType</a>&nbsp;capturedType,
+ <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="AbstractType.html" title="class in org.checkerframework.framework.util.typeinference8.types">AbstractType</a>&gt;&nbsp;capturedTypeArgs)</span></div>
 <div class="block">Creates capture variables for variables introduced by a capture bounds. The new variables
  correspond to the type parameters of <code>capturedType</code>.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>tree</code> - invocation tree that created the capture bound</dd>
 <dd><code>capturedType</code> - type that should be captured</dd>
+<dd><code>capturedTypeArgs</code> - the type arguments of <code>capturedType</code></dd>
 <dt>Returns:</dt>
 <dd>a mapping of the type variables of <code>capturedType</code> to capture inference
      variables</dd>

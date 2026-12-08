@@ -119,20 +119,26 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../constraint/ConstraintSet.html" title="class in org.checkerframework.framework.util.typeinference8.constraint">ConstraintSet</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getWildcardConstraints(org.checkerframework.framework.util.typeinference8.types.AbstractType,org.checkerframework.framework.util.typeinference8.types.AbstractType)" class="member-name-link">getWildcardConstraints</a><wbr>(<a href="AbstractType.html" title="class in org.checkerframework.framework.util.typeinference8.types">AbstractType</a>&nbsp;Ai,
- <a href="AbstractType.html" title="class in org.checkerframework.framework.util.typeinference8.types">AbstractType</a>&nbsp;Bi)</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../../../checker/nullness/qual/Nullable.html" title="annotation interface in org.checkerframework.checker.nullness.qual">@Nullable</a> <a href="AbstractType.html" title="class in org.checkerframework.framework.util.typeinference8.types">AbstractType</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getCapturedWildcard()" class="member-name-link">getCapturedWildcard</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns the wildcard that this variable captures, or null if the captured type argument is
+ not a wildcard.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../constraint/ConstraintSet.html" title="class in org.checkerframework.framework.util.typeinference8.constraint">ConstraintSet</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getWildcardConstraints(org.checkerframework.framework.util.typeinference8.types.AbstractType,org.checkerframework.framework.util.typeinference8.types.AbstractType)" class="member-name-link">getWildcardConstraints</a><wbr>(<a href="AbstractType.html" title="class in org.checkerframework.framework.util.typeinference8.types">AbstractType</a>&nbsp;Ai,
+ <a href="AbstractType.html" title="class in org.checkerframework.framework.util.typeinference8.types">AbstractType</a>&nbsp;Bi)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the constraints generated when incorporating a capture bound.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isCaptureVariable()" class="member-name-link">isCaptureVariable</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isCaptureVariable()" class="member-name-link">isCaptureVariable</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns true if this variable was created for a capture bound.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toString()" class="member-name-link">toString</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toString()" class="member-name-link">toString</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 </div>
 </div>
 </div>
@@ -153,6 +159,18 @@ loadScripts(document, 'script');</script>
 <section class="method-details" id="method-detail">
 <h2>Method Details</h2>
 <ul class="member-list">
+<li>
+<section class="detail" id="getCapturedWildcard()">
+<h3>getCapturedWildcard</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../../../checker/nullness/qual/Nullable.html" title="annotation interface in org.checkerframework.checker.nullness.qual">@Nullable</a> <a href="AbstractType.html" title="class in org.checkerframework.framework.util.typeinference8.types">AbstractType</a></span>&nbsp;<span class="element-name">getCapturedWildcard</span>()</div>
+<div class="block">Returns the wildcard that this variable captures, or null if the captured type argument is
+ not a wildcard.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the wildcard that this variable captures, or null</dd>
+</dl>
+</section>
+</li>
 <li>
 <section class="detail" id="toString()">
 <h3>toString</h3>

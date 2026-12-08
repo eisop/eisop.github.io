@@ -148,14 +148,21 @@ loadScripts(document, 'script');</script>
 <div class="block">Returns a Subsequence representing the <a href="qual/HasSubsequence.html" title="annotation interface in org.checkerframework.checker.index.qual"><code>HasSubsequence</code></a> annotation on the declaration
  of <code>varTree</code> or null if there is not such annotation.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#negateString(java.lang.String)" class="member-name-link">negateString</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;s)</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#isResultOfAssignedValue(com.sun.source.tree.ExpressionTree,com.sun.source.util.TreePath)" class="member-name-link">isResultOfAssignedValue</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/jdk.compiler/com/sun/source/tree/ExpressionTree.html" title="class or interface in com.sun.source.tree" class="external-link">ExpressionTree</a>&nbsp;valueTree,
+ <a href="https://docs.oracle.com/en/java/javase/21/docs/api/jdk.compiler/com/sun/source/util/TreePath.html" title="class or interface in com.sun.source.util" class="external-link">TreePath</a>&nbsp;path)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Returns true if <code>valueTree</code> is a result expression of the value of the assignment or
+ variable declaration at the leaf of <code>path</code>, rather than the value itself.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#negateString(java.lang.String)" class="member-name-link">negateString</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;s)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Returns the additive inverse of the given String.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toString()" class="member-name-link">toString</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toString()" class="member-name-link">toString</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 </div>
 </div>
 </div>
@@ -218,6 +225,26 @@ loadScripts(document, 'script');</script>
 <dd><code>factory</code> - an AnnotatedTypeFactory</dd>
 <dt>Returns:</dt>
 <dd>null or a new Subsequence from the declaration of <code>varTree</code></dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="isResultOfAssignedValue(com.sun.source.tree.ExpressionTree,com.sun.source.util.TreePath)">
+<h3>isResultOfAssignedValue</h3>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">isResultOfAssignedValue</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/jdk.compiler/com/sun/source/tree/ExpressionTree.html" title="class or interface in com.sun.source.tree" class="external-link">ExpressionTree</a>&nbsp;valueTree,
+ <a href="https://docs.oracle.com/en/java/javase/21/docs/api/jdk.compiler/com/sun/source/util/TreePath.html" title="class or interface in com.sun.source.util" class="external-link">TreePath</a>&nbsp;path)</span></div>
+<div class="block">Returns true if <code>valueTree</code> is a result expression of the value of the assignment or
+ variable declaration at the leaf of <code>path</code>, rather than the value itself. <code>
+ BaseTypeVisitor#commonAssignmentCheck(Tree, ExpressionTree, String, Object[])</code> checks each
+ result expression of an assigned conditional or switch expression with another call, but the
+ <a href="qual/HasSubsequence.html" title="annotation interface in org.checkerframework.checker.index.qual"><code>HasSubsequence</code></a> checks depend only on the variable, so they are made once, for the
+ whole value.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>valueTree</code> - the value of a (pseudo-)assignment, or one of its result expressions</dd>
+<dd><code>path</code> - the path to the tree that is being visited</dd>
+<dt>Returns:</dt>
+<dd>true if <code>valueTree</code> is a result expression of the assigned value</dd>
 </dl>
 </section>
 </li>

@@ -2987,8 +2987,11 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="org/checkerframework/javacutil/TypesUtils.html#areSameDeclaredTypes(com.sun.tools.javac.code.Type.ClassType,com.sun.tools.javac.code.Type.ClassType)" class="member-name-link">areSameDeclaredTypes(Type.ClassType, Type.ClassType)</a> - Static method in class org.checkerframework.javacutil.<a href="org/checkerframework/javacutil/TypesUtils.html" title="class in org.checkerframework.javacutil">TypesUtils</a></dt>
 <dd>
-<div class="block">Returns true iff the two arguments represent the same declared type, including type
- arguments.</div>
+<div class="deprecation-block"><span class="deprecated-label">Deprecated.</span>
+<div class="deprecation-comment">This method is unused and will be removed. Comparing strings treats two different
+     type variables with the same name as the same, so <code>List&lt;T&gt;</code> for two different
+     <code>T</code>s compares equal. Use <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.compiler/javax/lang/model/util/Types.html#isSameType(javax.lang.model.type.TypeMirror,javax.lang.model.type.TypeMirror)" title="class or interface in javax.lang.model.util" class="external-link"><code>Types.isSameType(javax.lang.model.type.TypeMirror, javax.lang.model.type.TypeMirror)</code></a>, or <a href="org/checkerframework/javacutil/TypesUtils.html#areSameRawDeclaredType(com.sun.tools.javac.code.Type.ClassType,com.sun.tools.javac.code.Type.ClassType)"><code>TypesUtils.areSameRawDeclaredType(com.sun.tools.javac.code.Type.ClassType, com.sun.tools.javac.code.Type.ClassType)</code></a> if type arguments do not matter.</div>
+</div>
 </dd>
 <dt><a href="org/checkerframework/javacutil/TypesUtils.html#areSamePrimitiveTypes(javax.lang.model.type.TypeMirror,javax.lang.model.type.TypeMirror)" class="member-name-link">areSamePrimitiveTypes(TypeMirror, TypeMirror)</a> - Static method in class org.checkerframework.javacutil.<a href="org/checkerframework/javacutil/TypesUtils.html" title="class in org.checkerframework.javacutil">TypesUtils</a></dt>
 <dd>
@@ -5148,6 +5151,11 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/checkerframework/framework/util/typeinference8/types/CaptureVariable.html" class="type-name-link" title="class in org.checkerframework.framework.util.typeinference8.types">CaptureVariable</a> - Class in <a href="org/checkerframework/framework/util/typeinference8/types/package-summary.html">org.checkerframework.framework.util.typeinference8.types</a></dt>
 <dd>
 <div class="block">Variables created as a part of a capture bound.</div>
+</dd>
+<dt><a href="org/checkerframework/framework/util/typeinference8/types/AbstractType.html#captureWithEnclosingTypes(org.checkerframework.framework.util.typeinference8.util.Java8InferenceContext)" class="member-name-link">captureWithEnclosingTypes(Java8InferenceContext)</a> - Method in class org.checkerframework.framework.util.typeinference8.types.<a href="org/checkerframework/framework/util/typeinference8/types/AbstractType.html" title="class in org.checkerframework.framework.util.typeinference8.types">AbstractType</a></dt>
+<dd>
+<div class="block">Returns a new type that is the capture of this type and of its enclosing types, as javac's
+ <code>Types#capture</code> computes it.</div>
 </dd>
 <dt><a href="org/checkerframework/afu/scenelib/io/ASTPath.html#CASE" class="member-name-link">CASE</a> - Static variable in class org.checkerframework.afu.scenelib.io.<a href="org/checkerframework/afu/scenelib/io/ASTPath.html" title="class in org.checkerframework.afu.scenelib.io">ASTPath</a></dt>
 <dd>&nbsp;</dd>
@@ -9196,7 +9204,7 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Creates a variable declaration for the given expression node, if possible.</div>
 </dd>
-<dt><a href="org/checkerframework/framework/util/typeinference8/types/InferenceFactory.html#createThetaForCapture(com.sun.source.tree.ExpressionTree,org.checkerframework.framework.util.typeinference8.types.AbstractType)" class="member-name-link">createThetaForCapture(ExpressionTree, AbstractType)</a> - Method in class org.checkerframework.framework.util.typeinference8.types.<a href="org/checkerframework/framework/util/typeinference8/types/InferenceFactory.html" title="class in org.checkerframework.framework.util.typeinference8.types">InferenceFactory</a></dt>
+<dt><a href="org/checkerframework/framework/util/typeinference8/types/InferenceFactory.html#createThetaForCapture(com.sun.source.tree.ExpressionTree,org.checkerframework.framework.util.typeinference8.types.AbstractType,java.util.List)" class="member-name-link">createThetaForCapture(ExpressionTree, AbstractType, List&lt;AbstractType&gt;)</a> - Method in class org.checkerframework.framework.util.typeinference8.types.<a href="org/checkerframework/framework/util/typeinference8/types/InferenceFactory.html" title="class in org.checkerframework.framework.util.typeinference8.types">InferenceFactory</a></dt>
 <dd>
 <div class="block">Creates capture variables for variables introduced by a capture bounds.</div>
 </dd>
@@ -13205,6 +13213,11 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Finds the method element for a given name and list of expected parameter types.</div>
 </dd>
+<dt><a href="org/checkerframework/javacutil/Resolver.html#findMethod(java.lang.String,javax.lang.model.type.TypeMirror,com.sun.source.util.TreePath,java.util.List,boolean)" class="member-name-link">findMethod(String, TypeMirror, TreePath, List&lt;TypeMirror&gt;, boolean)</a> - Method in class org.checkerframework.javacutil.<a href="org/checkerframework/javacutil/Resolver.html" title="class in org.checkerframework.javacutil">Resolver</a></dt>
+<dd>
+<div class="block">Finds the method element for a given name and list of expected parameter types, as <a href="org/checkerframework/javacutil/Resolver.html#findMethod(java.lang.String,javax.lang.model.type.TypeMirror,com.sun.source.util.TreePath,java.util.List)"><code>Resolver.findMethod(String, TypeMirror, TreePath, java.util.List)</code></a>, optionally as a variable-arity
+ invocation (JLS 15.12.2.4).</div>
+</dd>
 <dt><a href="org/checkerframework/javacutil/TreePathUtil.html#findNearestEnclosingElement(com.sun.source.util.TreePath)" class="member-name-link">findNearestEnclosingElement(TreePath)</a> - Static method in class org.checkerframework.javacutil.<a href="org/checkerframework/javacutil/TreePathUtil.html" title="class in org.checkerframework.javacutil">TreePathUtil</a></dt>
 <dd>
 <div class="block">Retrieves the nearest enclosing method or class element for the specified path in the AST.</div>
@@ -14718,6 +14731,11 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/checkerframework/framework/type/DefaultAnnotatedTypeFormatter.html#getCaptureConversionId(javax.lang.model.type.TypeVariable)" class="member-name-link">getCaptureConversionId(TypeVariable)</a> - Static method in class org.checkerframework.framework.type.<a href="org/checkerframework/framework/type/DefaultAnnotatedTypeFormatter.html" title="class in org.checkerframework.framework.type">DefaultAnnotatedTypeFormatter</a></dt>
 <dd>
 <div class="block">Returns a deterministic capture conversion ID for the given javac captured type.</div>
+</dd>
+<dt><a href="org/checkerframework/framework/util/typeinference8/types/CaptureVariable.html#getCapturedWildcard()" class="member-name-link">getCapturedWildcard()</a> - Method in class org.checkerframework.framework.util.typeinference8.types.<a href="org/checkerframework/framework/util/typeinference8/types/CaptureVariable.html" title="class in org.checkerframework.framework.util.typeinference8.types">CaptureVariable</a></dt>
+<dd>
+<div class="block">Returns the wildcard that this variable captures, or null if the captured type argument is
+ not a wildcard.</div>
 </dd>
 <dt><a href="org/checkerframework/javacutil/TypesUtils.html#getCapturedWildcard(javax.lang.model.type.TypeVariable)" class="member-name-link">getCapturedWildcard(TypeVariable)</a> - Static method in class org.checkerframework.javacutil.<a href="org/checkerframework/javacutil/TypesUtils.html" title="class in org.checkerframework.javacutil">TypesUtils</a></dt>
 <dd>
@@ -17735,6 +17753,12 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/checkerframework/framework/type/visitor/EquivalentAtmComboScanner.Visited.html#getResult(org.checkerframework.framework.type.AnnotatedTypeMirror,org.checkerframework.framework.type.AnnotatedTypeMirror)" class="member-name-link">getResult(AnnotatedTypeMirror, AnnotatedTypeMirror)</a> - Method in class org.checkerframework.framework.type.visitor.<a href="org/checkerframework/framework/type/visitor/EquivalentAtmComboScanner.Visited.html" title="class in org.checkerframework.framework.type.visitor">EquivalentAtmComboScanner.Visited</a></dt>
 <dd>
 <div class="block">Returns the result recorded for the given pair, or null if none was recorded.</div>
+</dd>
+<dt><a href="org/checkerframework/javacutil/TreeUtils.html#getResultExpressions(com.sun.source.tree.ExpressionTree)" class="member-name-link">getResultExpressions(ExpressionTree)</a> - Static method in class org.checkerframework.javacutil.<a href="org/checkerframework/javacutil/TreeUtils.html" title="class in org.checkerframework.javacutil">TreeUtils</a></dt>
+<dd>
+<div class="block">Returns the result expressions of <code>tree</code> if it is a conditional or switch expression:
+ the second and third operands of a conditional expression, or the expressions that a switch
+ expression yields.</div>
 </dd>
 <dt><a href="org/checkerframework/framework/type/AnnotatedTypeFactory.html#getResultingTypeOfConstructorMemberReference(com.sun.source.tree.MemberReferenceTree,org.checkerframework.framework.type.AnnotatedTypeMirror.AnnotatedExecutableType)" class="member-name-link">getResultingTypeOfConstructorMemberReference(MemberReferenceTree, AnnotatedTypeMirror.AnnotatedExecutableType)</a> - Method in class org.checkerframework.framework.type.<a href="org/checkerframework/framework/type/AnnotatedTypeFactory.html" title="class in org.checkerframework.framework.type">AnnotatedTypeFactory</a></dt>
 <dd>
@@ -23590,7 +23614,8 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="org/checkerframework/javacutil/TreeUtils.html#isLikeDiamondMemberReference(com.sun.source.tree.ExpressionTree)" class="member-name-link">isLikeDiamondMemberReference(ExpressionTree)</a> - Static method in class org.checkerframework.javacutil.<a href="org/checkerframework/javacutil/TreeUtils.html" title="class in org.checkerframework.javacutil">TreeUtils</a></dt>
 <dd>
-<div class="block">Returns true if <code>tree</code> is a method reference with a raw type to the left of <code>::</code>.</div>
+<div class="block">Returns true if <code>tree</code> is an unbound method reference with a raw type to the left of
+ <code>::</code>, such as <code>Class::getName</code>.</div>
 </dd>
 <dt><a href="org/checkerframework/checker/index/upperbound/UBQualifier.html#isLiteral()" class="member-name-link">isLiteral()</a> - Method in class org.checkerframework.checker.index.upperbound.<a href="org/checkerframework/checker/index/upperbound/UBQualifier.html" title="class in org.checkerframework.checker.index.upperbound">UBQualifier</a></dt>
 <dd>
@@ -24110,6 +24135,10 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Returns true if <code>type</code> is raw.</div>
 </dd>
+<dt><a href="org/checkerframework/javacutil/TypesUtils.html#isRawOrMemberOfRaw(javax.lang.model.type.TypeMirror)" class="member-name-link">isRawOrMemberOfRaw(TypeMirror)</a> - Static method in class org.checkerframework.javacutil.<a href="org/checkerframework/javacutil/TypesUtils.html" title="class in org.checkerframework.javacutil">TypesUtils</a></dt>
+<dd>
+<div class="block">Returns true if <code>type</code> or one of its enclosing types is raw.</div>
+</dd>
 <dt><a href="org/checkerframework/afu/scenelib/el/AClass.html#isRecord()" class="member-name-link">isRecord()</a> - Method in class org.checkerframework.afu.scenelib.el.<a href="org/checkerframework/afu/scenelib/el/AClass.html" title="class in org.checkerframework.afu.scenelib.el">AClass</a></dt>
 <dd>
 <div class="block">Returns true if this class is an record.</div>
@@ -24183,6 +24212,11 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/checkerframework/javacutil/ElementUtils.html#isResourceVariable(javax.lang.model.element.Element)" class="member-name-link">isResourceVariable(Element)</a> - Static method in class org.checkerframework.javacutil.<a href="org/checkerframework/javacutil/ElementUtils.html" title="class in org.checkerframework.javacutil">ElementUtils</a></dt>
 <dd>
 <div class="block">Returns true iff the given element is a resource variable.</div>
+</dd>
+<dt><a href="org/checkerframework/checker/index/Subsequence.html#isResultOfAssignedValue(com.sun.source.tree.ExpressionTree,com.sun.source.util.TreePath)" class="member-name-link">isResultOfAssignedValue(ExpressionTree, TreePath)</a> - Static method in class org.checkerframework.checker.index.<a href="org/checkerframework/checker/index/Subsequence.html" title="class in org.checkerframework.checker.index">Subsequence</a></dt>
+<dd>
+<div class="block">Returns true if <code>valueTree</code> is a result expression of the value of the assignment or
+ variable declaration at the leaf of <code>path</code>, rather than the value itself.</div>
 </dd>
 <dt><a href="org/checkerframework/common/basetype/BaseTypeVisitor.OverrideChecker.html#isReturnOverrideValid(org.checkerframework.framework.type.AnnotatedTypeMirror,org.checkerframework.framework.type.AnnotatedTypeMirror)" class="member-name-link">isReturnOverrideValid(AnnotatedTypeMirror, AnnotatedTypeMirror)</a> - Method in class org.checkerframework.common.basetype.<a href="org/checkerframework/common/basetype/BaseTypeVisitor.OverrideChecker.html" title="class in org.checkerframework.common.basetype">BaseTypeVisitor.OverrideChecker</a></dt>
 <dd>

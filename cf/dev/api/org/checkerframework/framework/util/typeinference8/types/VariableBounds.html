@@ -692,7 +692,9 @@ loadScripts(document, 'script');</script>
 <div class="block">Returns the constraints generated when incorporating a capture bound. See JLS 18.3.2.
 
  <p>Unlike JLS 18.3.2, an equal or lower bound that is a captured type variable does not make
- the bound false; see <code>isCapturedTypeVariable(AbstractType)</code>.</div>
+ the bound false, and an upper bound that is a captured type variable implies a constraint
+ only for a wildcard <code>? extends U</code>, where <code>U</code> is an inference variable and the
+ type parameter is bounded by <code>Object</code>; see <code>isCapturedTypeVariable(AbstractType)</code>.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>Ai</code> - the captured type argument</dd>

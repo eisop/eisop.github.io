@@ -161,15 +161,25 @@ loadScripts(document, 'script');</script>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Finds the method element for a given name and list of expected parameter types.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../checker/nullness/qual/Nullable.html" title="annotation interface in org.checkerframework.checker.nullness.qual">@Nullable</a> com.sun.tools.javac.code.Symbol.PackageSymbol</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#findPackage(java.lang.String,com.sun.source.util.TreePath)" class="member-name-link">findPackage</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name,
- <a href="https://docs.oracle.com/en/java/javase/21/docs/api/jdk.compiler/com/sun/source/util/TreePath.html" title="class or interface in com.sun.source.util" class="external-link">TreePath</a>&nbsp;path)</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../checker/nullness/qual/Nullable.html" title="annotation interface in org.checkerframework.checker.nullness.qual">@Nullable</a> <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.compiler/javax/lang/model/element/ExecutableElement.html" title="class or interface in javax.lang.model.element" class="external-link">ExecutableElement</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#findMethod(java.lang.String,javax.lang.model.type.TypeMirror,com.sun.source.util.TreePath,java.util.List,boolean)" class="member-name-link">findMethod</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;methodName,
+ <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.compiler/javax/lang/model/type/TypeMirror.html" title="class or interface in javax.lang.model.type" class="external-link">TypeMirror</a>&nbsp;receiverType,
+ <a href="https://docs.oracle.com/en/java/javase/21/docs/api/jdk.compiler/com/sun/source/util/TreePath.html" title="class or interface in com.sun.source.util" class="external-link">TreePath</a>&nbsp;path,
+ <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.compiler/javax/lang/model/type/TypeMirror.html" title="class or interface in javax.lang.model.type" class="external-link">TypeMirror</a>&gt;&nbsp;argumentTypes,
+ boolean&nbsp;useVarargs)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Finds the method element for a given name and list of expected parameter types, as <a href="#findMethod(java.lang.String,javax.lang.model.type.TypeMirror,com.sun.source.util.TreePath,java.util.List)"><code>findMethod(String, TypeMirror, TreePath, java.util.List)</code></a>, optionally as a variable-arity
+ invocation (JLS 15.12.2.4).</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../checker/nullness/qual/Nullable.html" title="annotation interface in org.checkerframework.checker.nullness.qual">@Nullable</a> com.sun.tools.javac.code.Symbol.PackageSymbol</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#findPackage(java.lang.String,com.sun.source.util.TreePath)" class="member-name-link">findPackage</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;name,
+ <a href="https://docs.oracle.com/en/java/javase/21/docs/api/jdk.compiler/com/sun/source/util/TreePath.html" title="class or interface in com.sun.source.util" class="external-link">TreePath</a>&nbsp;path)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Finds the package with name <code>name</code>.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>com.sun.tools.javac.comp.Env<wbr>&lt;com.sun.tools.javac.comp.AttrContext&gt;</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getEnvForPath(com.sun.source.util.TreePath)" class="member-name-link">getEnvForPath</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/jdk.compiler/com/sun/source/util/TreePath.html" title="class or interface in com.sun.source.util" class="external-link">TreePath</a>&nbsp;path)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>com.sun.tools.javac.comp.Env<wbr>&lt;com.sun.tools.javac.comp.AttrContext&gt;</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getEnvForPath(com.sun.source.util.TreePath)" class="member-name-link">getEnvForPath</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/jdk.compiler/com/sun/source/util/TreePath.html" title="class or interface in com.sun.source.util" class="external-link">TreePath</a>&nbsp;path)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Determine the environment for the given path.</div>
 </div>
 </div>
@@ -339,6 +349,29 @@ loadScripts(document, 'script');</script>
 <dd><code>receiverType</code> - type of the receiver of the method</dd>
 <dd><code>path</code> - tree path</dd>
 <dd><code>argumentTypes</code> - types of arguments passed to the method call</dd>
+<dt>Returns:</dt>
+<dd>the method element (if found)</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="findMethod(java.lang.String,javax.lang.model.type.TypeMirror,com.sun.source.util.TreePath,java.util.List,boolean)">
+<h3>findMethod</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../checker/nullness/qual/Nullable.html" title="annotation interface in org.checkerframework.checker.nullness.qual">@Nullable</a> <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.compiler/javax/lang/model/element/ExecutableElement.html" title="class or interface in javax.lang.model.element" class="external-link">ExecutableElement</a></span>&nbsp;<span class="element-name">findMethod</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;methodName,
+ <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.compiler/javax/lang/model/type/TypeMirror.html" title="class or interface in javax.lang.model.type" class="external-link">TypeMirror</a>&nbsp;receiverType,
+ <a href="https://docs.oracle.com/en/java/javase/21/docs/api/jdk.compiler/com/sun/source/util/TreePath.html" title="class or interface in com.sun.source.util" class="external-link">TreePath</a>&nbsp;path,
+ <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.compiler/javax/lang/model/type/TypeMirror.html" title="class or interface in javax.lang.model.type" class="external-link">TypeMirror</a>&gt;&nbsp;argumentTypes,
+ boolean&nbsp;useVarargs)</span></div>
+<div class="block">Finds the method element for a given name and list of expected parameter types, as <a href="#findMethod(java.lang.String,javax.lang.model.type.TypeMirror,com.sun.source.util.TreePath,java.util.List)"><code>findMethod(String, TypeMirror, TreePath, java.util.List)</code></a>, optionally as a variable-arity
+ invocation (JLS 15.12.2.4).</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>methodName</code> - name of the method to find</dd>
+<dd><code>receiverType</code> - type of the receiver of the method</dd>
+<dd><code>path</code> - tree path</dd>
+<dd><code>argumentTypes</code> - types of arguments passed to the method call</dd>
+<dd><code>useVarargs</code> - whether to find a method that is applicable by variable-arity invocation,
+     which also finds one that is applicable by strict or loose invocation</dd>
 <dt>Returns:</dt>
 <dd>the method element (if found)</dd>
 </dl>
