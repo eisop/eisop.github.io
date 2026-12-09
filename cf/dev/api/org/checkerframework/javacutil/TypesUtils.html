@@ -1704,7 +1704,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">isRawOrMemberOfRaw</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.compiler/javax/lang/model/type/TypeMirror.html" title="class or interface in javax.lang.model.type" class="external-link">TypeMirror</a>&nbsp;type)</span></div>
 <div class="block">Returns true if <code>type</code> or one of its enclosing types is raw. A member type of a raw
  type, such as <code>Outer.Inner</code> for a generic class <code>Outer</code>, is raw (JLS 4.8), also
- if it has no type parameters itself.</div>
+ if it has no type parameters itself. An enclosing type that is a type variable is raw if its
+ upper bound, or the class bound of an intersection upper bound, or a superclass of that bound
+ up to the class that declares the member type, is raw. A type variable is not raw itself, so
+ this returns false if <code>type</code> is a type variable.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>type</code> - the type to check</dd>

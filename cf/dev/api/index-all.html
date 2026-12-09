@@ -6717,6 +6717,12 @@ loadScripts(document, 'script');</script>
 <div class="block">Checks that the receiver and the arguments of one synthetic method invocation satisfy the
  declared type of the method that the conversion calls.</div>
 </dd>
+<dt><a href="org/checkerframework/checker/initialization/InitializationFieldAccessVisitor.html#checkSyntheticMethodInvocations(org.checkerframework.dataflow.cfg.ControlFlowGraph)" class="member-name-link">checkSyntheticMethodInvocations(ControlFlowGraph)</a> - Method in class org.checkerframework.checker.initialization.<a href="org/checkerframework/checker/initialization/InitializationFieldAccessVisitor.html" title="class in org.checkerframework.checker.initialization">InitializationFieldAccessVisitor</a></dt>
+<dd>
+<div class="block">Does nothing: this checker does not type-check the method invocations that the CFG
+ synthesized for conversions, for the same reason that <a href="org/checkerframework/checker/initialization/InitializationFieldAccessVisitor.html#processClassTree(com.sun.source.tree.ClassTree)"><code>InitializationFieldAccessVisitor.processClassTree(com.sun.source.tree.ClassTree)</code></a> does not
+ type-check the members of a class.</div>
+</dd>
 <dt><a href="org/checkerframework/common/basetype/BaseTypeVisitor.html#checkSyntheticMethodInvocations(org.checkerframework.dataflow.cfg.ControlFlowGraph)" class="member-name-link">checkSyntheticMethodInvocations(ControlFlowGraph)</a> - Method in class org.checkerframework.common.basetype.<a href="org/checkerframework/common/basetype/BaseTypeVisitor.html" title="class in org.checkerframework.common.basetype">BaseTypeVisitor</a></dt>
 <dd>
 <div class="block">Checks the method invocations that the CFG synthesized for conversions written in the source,
@@ -33169,8 +33175,6 @@ loadScripts(document, 'script');</script>
 <div class="block">Completely replaces the abstract value for the expression <code>expr</code> (correctly deciding
  where to store the information depending on the type of the expression <code>expr</code>).</div>
 </dd>
-<dt><a href="org/checkerframework/checker/initialization/InitializationFieldAccessSubchecker.html#report(java.lang.Object,org.checkerframework.framework.source.DiagMessage)" class="member-name-link">report(Object, DiagMessage)</a> - Method in class org.checkerframework.checker.initialization.<a href="org/checkerframework/checker/initialization/InitializationFieldAccessSubchecker.html" title="class in org.checkerframework.checker.initialization">InitializationFieldAccessSubchecker</a></dt>
-<dd>&nbsp;</dd>
 <dt><a href="org/checkerframework/framework/source/SourceChecker.html#report(java.lang.Object,org.checkerframework.framework.source.DiagMessage)" class="member-name-link">report(Object, DiagMessage)</a> - Method in class org.checkerframework.framework.source.<a href="org/checkerframework/framework/source/SourceChecker.html" title="class in org.checkerframework.framework.source">SourceChecker</a></dt>
 <dd>
 <div class="block">Reports a diagnostic message.</div>
@@ -33210,8 +33214,6 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Report all instantiations of a class/interface that has this annotation, including any subclass.</div>
 </dd>
-<dt><a href="org/checkerframework/checker/initialization/InitializationFieldAccessSubchecker.html#reportError(java.lang.Object,java.lang.String,java.lang.Object...)" class="member-name-link">reportError(Object, String, Object...)</a> - Method in class org.checkerframework.checker.initialization.<a href="org/checkerframework/checker/initialization/InitializationFieldAccessSubchecker.html" title="class in org.checkerframework.checker.initialization">InitializationFieldAccessSubchecker</a></dt>
-<dd>&nbsp;</dd>
 <dt><a href="org/checkerframework/checker/resourceleak/ResourceLeakChecker.html#reportError(java.lang.Object,java.lang.String,java.lang.Object...)" class="member-name-link">reportError(Object, String, Object...)</a> - Method in class org.checkerframework.checker.resourceleak.<a href="org/checkerframework/checker/resourceleak/ResourceLeakChecker.html" title="class in org.checkerframework.checker.resourceleak">ResourceLeakChecker</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="org/checkerframework/framework/source/SourceChecker.html#reportError(java.lang.Object,java.lang.String,java.lang.Object...)" class="member-name-link">reportError(Object, String, Object...)</a> - Method in class org.checkerframework.framework.source.<a href="org/checkerframework/framework/source/SourceChecker.html" title="class in org.checkerframework.framework.source">SourceChecker</a></dt>
@@ -33316,8 +33318,6 @@ loadScripts(document, 'script');</script>
 <div class="block">Creates a ReportVisitor.</div>
 </dd>
 <dt><a href="org/checkerframework/common/util/report/ReportVisitor.ReportTypeValidator.html" class="type-name-link" title="class in org.checkerframework.common.util.report">ReportVisitor.ReportTypeValidator</a> - Class in <a href="org/checkerframework/common/util/report/package-summary.html">org.checkerframework.common.util.report</a></dt>
-<dd>&nbsp;</dd>
-<dt><a href="org/checkerframework/checker/initialization/InitializationFieldAccessSubchecker.html#reportWarning(java.lang.Object,java.lang.String,java.lang.Object...)" class="member-name-link">reportWarning(Object, String, Object...)</a> - Method in class org.checkerframework.checker.initialization.<a href="org/checkerframework/checker/initialization/InitializationFieldAccessSubchecker.html" title="class in org.checkerframework.checker.initialization">InitializationFieldAccessSubchecker</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="org/checkerframework/framework/source/SourceChecker.html#reportWarning(java.lang.Object,java.lang.String,java.lang.Object...)" class="member-name-link">reportWarning(Object, String, Object...)</a> - Method in class org.checkerframework.framework.source.<a href="org/checkerframework/framework/source/SourceChecker.html" title="class in org.checkerframework.framework.source">SourceChecker</a></dt>
 <dd>
@@ -35741,6 +35741,14 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Returns true if <code>expression</code> should be passed to the new annotation unchanged.</div>
 </dd>
+<dt><a href="org/checkerframework/checker/initialization/InitializationFieldAccessSubchecker.html#shouldReportMessages()" class="member-name-link">shouldReportMessages()</a> - Method in class org.checkerframework.checker.initialization.<a href="org/checkerframework/checker/initialization/InitializationFieldAccessSubchecker.html" title="class in org.checkerframework.checker.initialization">InitializationFieldAccessSubchecker</a></dt>
+<dd>
+<div class="block">Returns false: the Initialization Checker reports the messages of this checker, too.</div>
+</dd>
+<dt><a href="org/checkerframework/framework/source/SourceChecker.html#shouldReportMessages()" class="member-name-link">shouldReportMessages()</a> - Method in class org.checkerframework.framework.source.<a href="org/checkerframework/framework/source/SourceChecker.html" title="class in org.checkerframework.framework.source">SourceChecker</a></dt>
+<dd>
+<div class="block">Returns true if this checker should report its messages.</div>
+</dd>
 <dt><a href="org/checkerframework/common/reflection/ClassValChecker.html#shouldResolveReflection()" class="member-name-link">shouldResolveReflection()</a> - Method in class org.checkerframework.common.reflection.<a href="org/checkerframework/common/reflection/ClassValChecker.html" title="class in org.checkerframework.common.reflection">ClassValChecker</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="org/checkerframework/common/value/ValueChecker.html#shouldResolveReflection()" class="member-name-link">shouldResolveReflection()</a> - Method in class org.checkerframework.common.value.<a href="org/checkerframework/common/value/ValueChecker.html" title="class in org.checkerframework.common.value">ValueChecker</a></dt>
@@ -36228,6 +36236,18 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/checkerframework/framework/testchecker/skipdefs/SkipDefsVisitor.html#%3Cinit%3E(org.checkerframework.common.basetype.BaseTypeChecker)" class="member-name-link">SkipDefsVisitor(BaseTypeChecker)</a> - Constructor for class org.checkerframework.framework.testchecker.skipdefs.<a href="org/checkerframework/framework/testchecker/skipdefs/SkipDefsVisitor.html" title="class in org.checkerframework.framework.testchecker.skipdefs">SkipDefsVisitor</a></dt>
 <dd>
 <div class="block">Creates a new SkipDefsVisitor.</div>
+</dd>
+<dt><a href="org/checkerframework/checker/lock/LockVisitor.html#skipMethodReferenceReceiverSubtypeCheck(com.sun.source.tree.MemberReferenceTree,org.checkerframework.framework.type.AnnotatedTypeMirror,org.checkerframework.framework.type.AnnotatedTypeMirror)" class="member-name-link">skipMethodReferenceReceiverSubtypeCheck(MemberReferenceTree, AnnotatedTypeMirror, AnnotatedTypeMirror)</a> - Method in class org.checkerframework.checker.lock.<a href="org/checkerframework/checker/lock/LockVisitor.html" title="class in org.checkerframework.checker.lock">LockVisitor</a></dt>
+<dd>
+<div class="block">Skips the receiver subtype check of a method reference to a method with a
+ <code>@GuardSatisfied</code> receiver, such as <code>Object::getClass</code>, if the receiver it is
+ invoked with is <code>@GuardedBy({})</code> and the method has no preconditions, such as
+ <code>@Holding</code>.</div>
+</dd>
+<dt><a href="org/checkerframework/common/basetype/BaseTypeVisitor.html#skipMethodReferenceReceiverSubtypeCheck(com.sun.source.tree.MemberReferenceTree,org.checkerframework.framework.type.AnnotatedTypeMirror,org.checkerframework.framework.type.AnnotatedTypeMirror)" class="member-name-link">skipMethodReferenceReceiverSubtypeCheck(MemberReferenceTree, AnnotatedTypeMirror, AnnotatedTypeMirror)</a> - Method in class org.checkerframework.common.basetype.<a href="org/checkerframework/common/basetype/BaseTypeVisitor.html" title="class in org.checkerframework.common.basetype">BaseTypeVisitor</a></dt>
+<dd>
+<div class="block">Returns true if to skip the subtype check of the receiver of the method that a method
+ reference refers to, as <a href="org/checkerframework/common/basetype/BaseTypeVisitor.html#skipReceiverSubtypeCheck(com.sun.source.tree.MethodInvocationTree,org.checkerframework.framework.type.AnnotatedTypeMirror,org.checkerframework.framework.type.AnnotatedTypeMirror)"><code>BaseTypeVisitor.skipReceiverSubtypeCheck(com.sun.source.tree.MethodInvocationTree, org.checkerframework.framework.type.AnnotatedTypeMirror, org.checkerframework.framework.type.AnnotatedTypeMirror)</code></a> does for a method invocation.</div>
 </dd>
 <dt><a href="org/checkerframework/checker/lock/LockVisitor.html#skipReceiverSubtypeCheck(com.sun.source.tree.MethodInvocationTree,org.checkerframework.framework.type.AnnotatedTypeMirror,org.checkerframework.framework.type.AnnotatedTypeMirror)" class="member-name-link">skipReceiverSubtypeCheck(MethodInvocationTree, AnnotatedTypeMirror, AnnotatedTypeMirror)</a> - Method in class org.checkerframework.checker.lock.<a href="org/checkerframework/checker/lock/LockVisitor.html" title="class in org.checkerframework.checker.lock">LockVisitor</a></dt>
 <dd>

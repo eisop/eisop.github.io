@@ -3,7 +3,7 @@
 <!-- markdownlint-disable no-duplicate-heading -->
 <!-- pyml disable no-duplicate-heading -->
 
-## Version 3.55.1-eisop2 (December 7, 2026)
+## Version 3.55.1-eisop2 (December 8, 2026)
 
 ### User-visible changes
 
@@ -196,6 +196,12 @@ method whose inferred type argument contains a captured type variable, as for th
 inferred qualifiers on its type arguments, instead of the default qualifiers. This also removes a
 false KeyFor `return.type.incompatible` error for `stream.map(x -> Collectors.toList())`.
 
+A method reference whose target type is a wildcard-parameterized functional interface, such as the
+`Function<? super T, ? extends R>` of `Stream.map`, no longer loses the qualifiers on the wildcards
+of the inferred type argument. This fixes false `methodref.return.invalid` errors, for example in
+the Fenum Checker for `args.map(Arg::getClass)` and in the Nullness Checker for `elems.map(C::m)`
+if `m` returns `List<? extends @Nullable Elem>`.
+
 Fixed false positives for an invocation that returns a type with a wildcard type argument in the
 body of a lambda expression, when the capture of the wildcard is a bound of a type argument of the
 enclosing generic method, as for a lambda that returns `Collectors.toList()` as an argument for a
@@ -213,6 +219,13 @@ generic class, written with the raw name, as `Outer.Inner::m`. The type argument
 types are now inferred from the receiver, also if they are wildcards, and a member of a raw receiver
 has its erased type also if the inner class has no type parameters of its own.
 
+A method reference whose type before `::` is a raw type or a member type of a raw type, as
+`Box::get` or `Outer.Inner::m`, and that is not compatible with its target type now reports the
+same error as the parameterized form `Box<@Nullable String>::get`, such as
+`methodref.return.invalid`, instead of `type.arguments.not.inferred`. The type arguments of the raw
+type are those of the first parameter of the function type (JLS 15.13.1). This holds if the method
+has no type parameters of its own.
+
 A field or method that a class inherits from a raw supertype, as `pick` in `class Sub extends Box`
 for a `Box<T>` with a method `T pick(T)`, now has its erased type, as a member of a raw type does.
 This fixes a crash of type argument inference for a method reference such as `super::pick` or
@@ -225,6 +238,14 @@ now raw, also if it has no type parameters itself. So the method `V get()` of `I
 erased type through a receiver of type `Outer.Inner` and in a class that extends `Outer.Inner`, and
 so does a constructor of `Inner`, also for an anonymous class.
 
+A member of a raw type is now also erased for a receiver of an intersection type with a raw bound,
+as `u.pick("")` for `<U extends Box & Runnable>`, and for an enclosing instance of a type variable
+type whose bound is raw or a subclass of a raw type, as `u.new Inner().get()` for `<U extends
+Outer>`. The constructor of a qualified superclass constructor invocation `o.super(...)` is now that
+of the superclass, independent of the type of `o`: it is erased if the superclass is a member of a
+raw type, and an `o` with other type arguments than the enclosing type of the superclass is
+reported only as `enclosingexpr.type.incompatible`, not also as `argument.type.incompatible`.
+
 A refinement of a call to a pure method by an `instanceof` with an annotated type, or of the
 receiver of `Optional.ifPresent` in its lambda, now applies to the same call later on also if the
 method has a variable-arity parameter or an argument is boxed or unboxed.
@@ -233,7 +254,40 @@ A Java expression in an annotation, such as `@EnsuresNonNull("get(#1, #2)")`, ca
 variable-arity method with its variable-arity arguments written separately, and a contract with a
 call to a method whose argument is boxed applies to the call.
 
+A method reference to a member of an inner class whose enclosing type has type arguments, such as
+`Outer<@Nullable String>.Inner::m` or `inner::m`, no longer gets a false
+`type.arguments.not.inferred` or `methodref.return.invalid` error when it is an argument of a
+generic method. The type of the referenced method now uses the type arguments of the enclosing type.
+
+A parameter of an implicitly typed lambda, as in `x -> x.length()` or `(var x) -> x.length()`, no
+longer gets a `type.invalid.annotations.on.location` error. A qualifier written on an explicitly
+typed lambda parameter is still checked.
+
+Type argument inference takes a result expression of a conditional or switch expression argument
+that is a standalone expression, such as a variable, into account when another result expression is
+an implicitly typed lambda or an inexact method reference, as in `app(b ? f : x -> "b", "a")` for a
+`Function<@Nullable String, String> f` and a parameter of type `Function<T, R>`. The type argument
+was inferred from the other arguments alone, as `@NonNull String`, which led to a false
+`argument.type.incompatible` error. The same holds for the result expressions of an explicitly typed
+lambda argument, as in `sup(() -> b ? f : x -> "b", "a")`. A result expression that needs type
+argument inference itself, as `id(f)`, a parameter type whose wildcard type argument mentions the
+type variable, as `Predicate<? extends T>` or `Supplier<? extends Function<T, R>>`, and a parameter
+type that is a type variable are not handled yet.
+
+The Lock Checker accepts the receiver of a method reference to a method with a `@GuardSatisfied`
+receiver, such as `Object::getClass` or `Object::toString`, if the receiver is guarded by no lock
+and the method does not require a lock to be held, as with `@Holding`.
+
+Parentheses around an expression, such as a receiver, an argument, an array, an index, or a lock
+expression, no longer prevent a flow refinement, a contract, or a dependent type annotation from
+applying to it. For example, `use((a), i)` is accepted for a parameter `@IndexFor("#1") int i`,
+`needs((lock))` satisfies a `@Holding("#1")` precondition, and a refinement of `m((a))` by an
+`instanceof` with an annotated type applies to `m(a)`.
+
 ### Implementation details
+
+`BaseTypeVisitor#skipMethodReferenceReceiverSubtypeCheck` is the counterpart of
+`skipReceiverSubtypeCheck` for the receiver of a method reference.
 
 `Resolver#findMethod` has an overload that can also find a method that is applicable by
 variable-arity invocation.
@@ -265,12 +319,17 @@ use `Types#isSameType`, or `TypesUtils.areSameRawDeclaredType` if type arguments
 New method `TreeUtils.getResultExpressions`, which returns the result expressions of a
 conditional or switch expression.
 
+New method `SourceChecker#shouldReportMessages`: a checker that returns false drops the messages
+that it reports through `reportError`, `reportWarning`, or `report`.
+`InitializationFieldAccessSubchecker` uses it instead of overriding these three methods.
+
 ### Closed issues
 
 eisop#2390 eisop#2392 eisop#2393 eisop#2395 eisop#2396 eisop#2397 eisop#2398 eisop#2446 eisop#2555
 eisop#2691 eisop#2692 eisop#2693 eisop#2695 eisop#2720 eisop#2721 eisop#2730 eisop#2733 eisop#2735
-eisop#2736 eisop#2737 eisop#2738 eisop#2743 eisop#2748 eisop#2749 eisop#2751 eisop#2756 eisop#2758
-eisop#2771 eisop#2772 eisop#2775 eisop#2776
+eisop#2736 eisop#2737 eisop#2738 eisop#2743 eisop#2748 eisop#2749 eisop#2751 eisop#2755 eisop#2756
+eisop#2757 eisop#2758 eisop#2762 eisop#2765 eisop#2768 eisop#2771 eisop#2772 eisop#2775 eisop#2776
+eisop#2789 eisop#2790 eisop#2791
 
 ## Version 3.55.1-eisop1 (November 24, 2026)
 

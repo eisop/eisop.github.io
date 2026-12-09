@@ -676,7 +676,9 @@ P&gt;&nbsp;R</code></div>
 <div class="block">Converts a javac <a href="https://docs.oracle.com/en/java/javase/21/docs/api/jdk.compiler/com/sun/source/tree/ExpressionTree.html" title="class or interface in com.sun.source.tree" class="external-link"><code>ExpressionTree</code></a> to a CF JavaExpression. The result might contain
  <a href="Unknown.html" title="class in org.checkerframework.dataflow.expression"><code>Unknown</code></a>.
 
- <p>We ignore operations such as widening and narrowing when computing the JavaExpression.</div>
+ <p>We ignore operations such as widening and narrowing when computing the JavaExpression. A
+ parenthesized expression has the JavaExpression of the expression inside the parentheses, as
+ the CFG has no node for parentheses.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>tree</code> - a javac tree</dd>
