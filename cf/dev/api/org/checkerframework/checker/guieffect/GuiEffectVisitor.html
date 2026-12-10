@@ -119,7 +119,9 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color"><code>protected class&nbsp;</code></div>
 <div class="col-second even-row-color"><code><a href="GuiEffectVisitor.GuiEffectOverrideChecker.html" class="type-name-link" title="class in org.checkerframework.checker.guieffect">GuiEffectVisitor.GuiEffectOverrideChecker</a></code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">An override checker that permits a safe override of a method of a safe instantiation.</div>
+</div>
 </div>
 <div class="inherited-list">
 <h2 id="nested-classes-inherited-from-class-org.checkerframework.common.basetype.BaseTypeVisitor">Nested classes/interfaces inherited from class&nbsp;org.checkerframework.common.basetype.<a href="../../common/basetype/BaseTypeVisitor.html" title="class in org.checkerframework.common.basetype">BaseTypeVisitor</a></h2>
@@ -137,7 +139,9 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-last">Description</div>
 <div class="col-first even-row-color"><code>protected final <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/ArrayDeque.html" title="class or interface in java.util" class="external-link">ArrayDeque</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/21/docs/api/jdk.compiler/com/sun/source/tree/MethodTree.html" title="class or interface in com.sun.source.tree" class="external-link">MethodTree</a>&gt;</code></div>
 <div class="col-second even-row-color"><code><a href="#currentMethods" class="member-name-link">currentMethods</a></code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">The enclosing method declarations, innermost first.</div>
+</div>
 <div class="col-first odd-row-color"><code>protected final boolean</code></div>
 <div class="col-second odd-row-color"><code><a href="#debugSpew" class="member-name-link">debugSpew</a></code></div>
 <div class="col-last odd-row-color">
@@ -145,7 +149,9 @@ loadScripts(document, 'script');</script>
 </div>
 <div class="col-first even-row-color"><code>protected final <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/ArrayDeque.html" title="class or interface in java.util" class="external-link">ArrayDeque</a><wbr>&lt;<a href="Effect.html" title="class in org.checkerframework.checker.guieffect">Effect</a>&gt;</code></div>
 <div class="col-second even-row-color"><code><a href="#effStack" class="member-name-link">effStack</a></code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">The effects of the enclosing method declarations, innermost first.</div>
+</div>
 </div>
 <div class="inherited-list">
 <h3 id="fields-inherited-from-class-org.checkerframework.common.basetype.BaseTypeVisitor">Fields inherited from class&nbsp;org.checkerframework.common.basetype.<a href="../../common/basetype/BaseTypeVisitor.html" title="class in org.checkerframework.common.basetype">BaseTypeVisitor</a></h3>
@@ -164,7 +170,9 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-first">Constructor</div>
 <div class="table-header col-last">Description</div>
 <div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(org.checkerframework.common.basetype.BaseTypeChecker)" class="member-name-link">GuiEffectVisitor</a><wbr>(<a href="../../common/basetype/BaseTypeChecker.html" title="class in org.checkerframework.common.basetype">BaseTypeChecker</a>&nbsp;checker)</code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">Creates a GuiEffectVisitor.</div>
+</div>
 </div>
 </section>
 </li>
@@ -302,12 +310,14 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="effStack">
 <h3>effStack</h3>
 <div class="member-signature"><span class="modifiers">protected final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/ArrayDeque.html" title="class or interface in java.util" class="external-link">ArrayDeque</a>&lt;<a href="Effect.html" title="class in org.checkerframework.checker.guieffect">Effect</a>&gt;</span>&nbsp;<span class="element-name">effStack</span></div>
+<div class="block">The effects of the enclosing method declarations, innermost first.</div>
 </section>
 </li>
 <li>
 <section class="detail" id="currentMethods">
 <h3>currentMethods</h3>
 <div class="member-signature"><span class="modifiers">protected final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/ArrayDeque.html" title="class or interface in java.util" class="external-link">ArrayDeque</a>&lt;<a href="https://docs.oracle.com/en/java/javase/21/docs/api/jdk.compiler/com/sun/source/tree/MethodTree.html" title="class or interface in com.sun.source.tree" class="external-link">MethodTree</a>&gt;</span>&nbsp;<span class="element-name">currentMethods</span></div>
+<div class="block">The enclosing method declarations, innermost first.</div>
 </section>
 </li>
 </ul>
@@ -322,6 +332,11 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="&lt;init&gt;(org.checkerframework.common.basetype.BaseTypeChecker)">
 <h3>GuiEffectVisitor</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">GuiEffectVisitor</span><wbr><span class="parameters">(<a href="../../common/basetype/BaseTypeChecker.html" title="class in org.checkerframework.common.basetype">BaseTypeChecker</a>&nbsp;checker)</span></div>
+<div class="block">Creates a GuiEffectVisitor.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>checker</code> - the checker that uses this visitor</dd>
+</dl>
 </section>
 </li>
 </ul>

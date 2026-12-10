@@ -234,8 +234,7 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">isResultOfAssignedValue</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/jdk.compiler/com/sun/source/tree/ExpressionTree.html" title="class or interface in com.sun.source.tree" class="external-link">ExpressionTree</a>&nbsp;valueTree,
  <a href="https://docs.oracle.com/en/java/javase/21/docs/api/jdk.compiler/com/sun/source/util/TreePath.html" title="class or interface in com.sun.source.util" class="external-link">TreePath</a>&nbsp;path)</span></div>
 <div class="block">Returns true if <code>valueTree</code> is a result expression of the value of the assignment or
- variable declaration at the leaf of <code>path</code>, rather than the value itself. <code>
- BaseTypeVisitor#commonAssignmentCheck(Tree, ExpressionTree, String, Object[])</code> checks each
+ variable declaration at the leaf of <code>path</code>, rather than the value itself. <a href="../../common/basetype/BaseTypeVisitor.html#commonAssignmentCheck(com.sun.source.tree.Tree,com.sun.source.tree.ExpressionTree,java.lang.String,java.lang.Object...)"><code>BaseTypeVisitor.commonAssignmentCheck(Tree, ExpressionTree, String, Object[])</code></a> checks each
  result expression of an assigned conditional or switch expression with another call, but the
  <a href="qual/HasSubsequence.html" title="annotation interface in org.checkerframework.checker.index.qual"><code>HasSubsequence</code></a> checks depend only on the variable, so they are made once, for the
  whole value.</div>

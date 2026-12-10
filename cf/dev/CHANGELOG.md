@@ -3,7 +3,7 @@
 <!-- markdownlint-disable no-duplicate-heading -->
 <!-- pyml disable no-duplicate-heading -->
 
-## Version 3.55.1-eisop2 (December 8, 2026)
+## Version 3.55.1-eisop2 (December 9, 2026)
 
 ### User-visible changes
 
@@ -284,6 +284,70 @@ applying to it. For example, `use((a), i)` is accepted for a parameter `@IndexFo
 `needs((lock))` satisfies a `@Holding("#1")` precondition, and a refinement of `m((a))` by an
 `instanceof` with an annotated type applies to `m(a)`.
 
+The Nullness Checker reports a possibly-null `Boolean` result expression of a switch expression,
+or operand of a conditional expression whose other operand is a `boolean`, that is a condition as
+`condition.nullable` instead of `unboxing.of.nullable`, as it already did for `c ? b : t` with two
+`Boolean` operands. A `@SuppressWarnings("nullness:unboxing.of.nullable")` for such a condition
+must be changed to `nullness:condition.nullable`.
+
+The GUI Effect Checker reports an anonymous inner class or lambda expression that is inferred to
+be `@UI` also if it is a result expression of a conditional or switch expression, or
+parenthesized, that is returned or passed as an argument. It also reports one that is passed to a
+constructor or that is the body of an expression lambda, and reports each such value once. It no
+longer crashes when one is passed as a variable-arity argument or created in an instance
+initializer block.
+
+Fixed a crash for an implicitly typed lambda parameter, or one declared with `var`, whose type is a
+member class inherited from a generic superclass, as `x` in `app(i, x -> x.t())` for a
+`Sub<Integer, String>.Inner i`, where `Inner` is declared in the superclass `Super<T>` of `Sub<A, B>`.
+
+Fixed two crashes for a variable whose declared type names a member class through a class that
+inherits it: for `Outer<String>.Sub<String>.Inner i`, where `Inner` is declared in the superclass
+`Super<B>` of the inner class `Outer<X>.Sub<B>`, and for the assignment of a `Super<String>.Inner`
+to a `Flat<String>.Inner`, where `Flat<B>` extends `Super<B>`. The enclosing type of such a type is
+now a parameterization of the class that declares the member class, `Super<String>`. The type
+arguments that are written in the type are checked against the bounds of the classes that the type
+names, now also in a method return type. In a field, a parameter, a method return type, a record
+component, or a type-parameter bound, annotations on the type arguments of such a type are now read
+from the source code: they were misplaced or dropped, as `javac` records their positions within the
+written type. This does not yet hold for a declaration in a class file, or in a class that `javac`
+has finished processing before the class that uses the declaration, see eisop#2850. A qualifier
+written on a type variable that is a type argument of an enclosing type, as `@Nullable T` in
+`Super<@Nullable T>.Inner`, is no longer lost, which also removes false errors for local variables
+of such a type.
+
+Fixed a crash of type argument inference for an unbound method reference whose type is a wildcard
+parameterization, as `FB<?>::top` for an F-bounded `class FB<T extends Comparable<T>>`. The first
+parameter of the function type is now a subtype of the type as written, `FB<?>`, rather than of its
+non-wildcard parameterization. This also removes false `type.arguments.not.inferred` errors, as for
+`app(listOfInteger, Collection<?>::iterator)` or `Comparator.comparing(Map.Entry<String, ?>::getKey)`.
+
+Type argument inference no longer crashes with "StructuralEqualityComparer: unexpected
+combination", or reports false errors, when it infers the least upper bound of two parameterized
+types such as `List<? extends Elem>` and `List<? super Elem>` and the type variable is annotated in
+one of the parameter types, as in `<R> R pick(Supplier<? extends R> s, @Nullable R r)`. The Must
+Call and Resource Leak Checkers crashed this way even without an annotation, as for
+`pick(C::extendsElem, su)` with `<R> R pick(Supplier<? extends R> s, R r)` and a
+`List<? super Elem> su`, as they treat a non-owning parameter as `@MustCallUnknown`. An argument
+whose type arguments do not match those of another argument for such a parameter, as
+`List<@Tainted String>` and `List<@Untainted String>`, is now reported as
+`type.arguments.not.inferred` instead of `argument.type.incompatible`, as for an unannotated type
+variable.
+
+A captured type variable that `javac` considers a subtype of another captured type variable, such
+as the capture of `? extends @Nullable B` for the captured type variable `B`, is now compared with
+it by the ordinary subtyping rules rather than as if they were the same type. This fixes a missed
+`methodref.return.invalid` error for a method reference that returns a `Box<? extends @Nullable B>`
+where a `Box<? extends B>` is expected.
+
+Type argument inference no longer crashes with `False bound` for an unbound method reference to a
+method of an array type, as `int[]::clone` or `String[]::clone` in `app(arr, String[]::clone)` for
+`<X, R> R app(X x, Function<X, R> f)`. The first parameter of the function type is now a subtype of
+the array type as written rather than of `javac`'s synthetic class `Array`. Likewise, for a type
+variable before `::`, it is a subtype of the type variable rather than of the class that declares
+the method: for `U extends @Nullable Object`, `app(u, U::toString)` is reported as
+`methodref.receiver.invalid` instead of `type.arguments.not.inferred`.
+
 ### Implementation details
 
 `BaseTypeVisitor#skipMethodReferenceReceiverSubtypeCheck` is the counterpart of
@@ -312,6 +376,9 @@ New method `TreePathUtil.pathToSwitchExpressionOfResult`.
 
 New method `TreeUtils.getOutermostAnnotatedTypeTree`.
 
+New methods `TreeUtils.containsInnerClassNamedThroughSubclass` and
+`ElementAnnotationApplier.containsInnerClassNamedThroughSubclass`.
+
 Deprecated `TypesUtils.areSameDeclaredTypes`, which the framework no longer uses and which compares
 the strings of the types, so that two different type variables with the same name compare equal;
 use `Types#isSameType`, or `TypesUtils.areSameRawDeclaredType` if type arguments do not matter.
@@ -329,7 +396,7 @@ eisop#2390 eisop#2392 eisop#2393 eisop#2395 eisop#2396 eisop#2397 eisop#2398 eis
 eisop#2691 eisop#2692 eisop#2693 eisop#2695 eisop#2720 eisop#2721 eisop#2730 eisop#2733 eisop#2735
 eisop#2736 eisop#2737 eisop#2738 eisop#2743 eisop#2748 eisop#2749 eisop#2751 eisop#2755 eisop#2756
 eisop#2757 eisop#2758 eisop#2762 eisop#2765 eisop#2768 eisop#2771 eisop#2772 eisop#2775 eisop#2776
-eisop#2789 eisop#2790 eisop#2791
+eisop#2789 eisop#2790 eisop#2791 eisop#2804 eisop#2805 eisop#2806 eisop#2820 eisop#2823
 
 ## Version 3.55.1-eisop1 (November 24, 2026)
 

@@ -7976,6 +7976,18 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Helper class for determining if a type contains an inference variable.</div>
 </dd>
+<dt><a href="org/checkerframework/javacutil/TreeUtils.html#containsInnerClassNamedThroughSubclass(com.sun.source.tree.Tree)" class="member-name-link">containsInnerClassNamedThroughSubclass(Tree)</a> - Static method in class org.checkerframework.javacutil.<a href="org/checkerframework/javacutil/TreeUtils.html" title="class in org.checkerframework.javacutil">TreeUtils</a></dt>
+<dd>
+<div class="block">Returns true if <code>typeTree</code> names an inner member class through a subclass of the class
+ that declares it, anywhere in the tree, as <code>Outer&lt;String&gt;.Sub&lt;String&gt;.Inner</code> for an
+ <code>Inner</code> that is declared in a superclass <code>Super&lt;B&gt;</code> of <code>Outer&lt;X&gt;.Sub&lt;B&gt;</code>.</div>
+</dd>
+<dt><a href="org/checkerframework/framework/type/ElementAnnotationApplier.html#containsInnerClassNamedThroughSubclass(javax.lang.model.element.Element,org.checkerframework.framework.type.AnnotatedTypeFactory)" class="member-name-link">containsInnerClassNamedThroughSubclass(Element, AnnotatedTypeFactory)</a> - Static method in class org.checkerframework.framework.type.<a href="org/checkerframework/framework/type/ElementAnnotationApplier.html" title="class in org.checkerframework.framework.type">ElementAnnotationApplier</a></dt>
+<dd>
+<div class="block">Returns true if <code>element</code> is declared in source code with a type that names a member
+ class through a subclass of the class that declares it: for a method, its return type; for a
+ parameter, its type; for a type parameter, one of its bounds.</div>
+</dd>
 <dt><a href="org/checkerframework/afu/scenelib/util/coll/WrapperMap.html#containsKey(java.lang.Object)" class="member-name-link">containsKey(Object)</a> - Method in class org.checkerframework.afu.scenelib.util.coll.<a href="org/checkerframework/afu/scenelib/util/coll/WrapperMap.html" title="class in org.checkerframework.afu.scenelib.util.coll">WrapperMap</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="org/checkerframework/framework/flow/CopyOnWriteMap.html#containsKey(java.lang.Object)" class="member-name-link">containsKey(Object)</a> - Method in class org.checkerframework.framework.flow.<a href="org/checkerframework/framework/flow/CopyOnWriteMap.html" title="class in org.checkerframework.framework.flow">CopyOnWriteMap</a></dt>
@@ -9562,7 +9574,9 @@ loadScripts(document, 'script');</script>
 <div class="block">True if the visitor is currently printing a raw type.</div>
 </dd>
 <dt><a href="org/checkerframework/checker/guieffect/GuiEffectVisitor.html#currentMethods" class="member-name-link">currentMethods</a> - Variable in class org.checkerframework.checker.guieffect.<a href="org/checkerframework/checker/guieffect/GuiEffectVisitor.html" title="class in org.checkerframework.checker.guieffect">GuiEffectVisitor</a></dt>
-<dd>&nbsp;</dd>
+<dd>
+<div class="block">The enclosing method declarations, innermost first.</div>
+</dd>
 <dt><a href="org/checkerframework/dataflow/analysis/AbstractAnalysis.html#currentNode" class="member-name-link">currentNode</a> - Variable in class org.checkerframework.dataflow.analysis.<a href="org/checkerframework/dataflow/analysis/AbstractAnalysis.html" title="class in org.checkerframework.dataflow.analysis">AbstractAnalysis</a></dt>
 <dd>
 <div class="block">The node that is currently handled in the analysis (if it is running).</div>
@@ -10836,7 +10850,9 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/checkerframework/checker/guieffect/Effect.EffectRange.html#%3Cinit%3E(org.checkerframework.checker.guieffect.Effect,org.checkerframework.checker.guieffect.Effect)" class="member-name-link">EffectRange(Effect, Effect)</a> - Constructor for class org.checkerframework.checker.guieffect.<a href="org/checkerframework/checker/guieffect/Effect.EffectRange.html" title="class in org.checkerframework.checker.guieffect">Effect.EffectRange</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="org/checkerframework/checker/guieffect/GuiEffectVisitor.html#effStack" class="member-name-link">effStack</a> - Variable in class org.checkerframework.checker.guieffect.<a href="org/checkerframework/checker/guieffect/GuiEffectVisitor.html" title="class in org.checkerframework.checker.guieffect">GuiEffectVisitor</a></dt>
-<dd>&nbsp;</dd>
+<dd>
+<div class="block">The effects of the enclosing method declarations, innermost first.</div>
+</dd>
 <dt><a href="org/checkerframework/dataflow/cfg/node/ClassNameNode.html#element" class="member-name-link">element</a> - Variable in class org.checkerframework.dataflow.cfg.node.<a href="org/checkerframework/dataflow/cfg/node/ClassNameNode.html" title="class in org.checkerframework.dataflow.cfg.node">ClassNameNode</a></dt>
 <dd>
 <div class="block">The class named by this node.</div>
@@ -19812,9 +19828,13 @@ loadScripts(document, 'script');</script>
 <div class="block">Require that only UI code invokes code with the UI effect.</div>
 </dd>
 <dt><a href="org/checkerframework/checker/guieffect/GuiEffectVisitor.html#%3Cinit%3E(org.checkerframework.common.basetype.BaseTypeChecker)" class="member-name-link">GuiEffectVisitor(BaseTypeChecker)</a> - Constructor for class org.checkerframework.checker.guieffect.<a href="org/checkerframework/checker/guieffect/GuiEffectVisitor.html" title="class in org.checkerframework.checker.guieffect">GuiEffectVisitor</a></dt>
-<dd>&nbsp;</dd>
+<dd>
+<div class="block">Creates a GuiEffectVisitor.</div>
+</dd>
 <dt><a href="org/checkerframework/checker/guieffect/GuiEffectVisitor.GuiEffectOverrideChecker.html" class="type-name-link" title="class in org.checkerframework.checker.guieffect">GuiEffectVisitor.GuiEffectOverrideChecker</a> - Class in <a href="org/checkerframework/checker/guieffect/package-summary.html">org.checkerframework.checker.guieffect</a></dt>
-<dd>&nbsp;</dd>
+<dd>
+<div class="block">An override checker that permits a safe override of a method of a safe instantiation.</div>
+</dd>
 </dl>
 <h2 class="title" id="I:H">H</h2>
 <dl class="index">
