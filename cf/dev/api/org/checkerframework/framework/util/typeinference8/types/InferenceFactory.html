@@ -286,11 +286,18 @@ loadScripts(document, 'script');</script>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the least upper bounds of <code>properTypes</code>.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.compiler/javax/lang/model/type/TypeMirror.html" title="class or interface in javax.lang.model.type" class="external-link">TypeMirror</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#lub(javax.annotation.processing.ProcessingEnvironment,javax.lang.model.type.TypeMirror,javax.lang.model.type.TypeMirror)" class="member-name-link">lub</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.compiler/javax/annotation/processing/ProcessingEnvironment.html" title="class or interface in javax.annotation.processing" class="external-link">ProcessingEnvironment</a>&nbsp;processingEnv,
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="ProperType.html" title="class in org.checkerframework.framework.util.typeinference8.types">ProperType</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#lub(java.util.Set,javax.lang.model.type.TypeMirror)" class="member-name-link">lub</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Set.html" title="class or interface in java.util" class="external-link">Set</a>&lt;<a href="ProperType.html" title="class in org.checkerframework.framework.util.typeinference8.types">ProperType</a>&gt;&nbsp;properTypes,
+ <a href="../../../../checker/nullness/qual/Nullable.html" title="annotation interface in org.checkerframework.checker.nullness.qual">@Nullable</a> <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.compiler/javax/lang/model/type/TypeMirror.html" title="class or interface in javax.lang.model.type" class="external-link">TypeMirror</a>&nbsp;javaLub)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns the least upper bounds of <code>properTypes</code>, whose Java type is <code>javaLub</code> if
+ it is not null.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.compiler/javax/lang/model/type/TypeMirror.html" title="class or interface in javax.lang.model.type" class="external-link">TypeMirror</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#lub(javax.annotation.processing.ProcessingEnvironment,javax.lang.model.type.TypeMirror,javax.lang.model.type.TypeMirror)" class="member-name-link">lub</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.compiler/javax/annotation/processing/ProcessingEnvironment.html" title="class or interface in javax.annotation.processing" class="external-link">ProcessingEnvironment</a>&nbsp;processingEnv,
  <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.compiler/javax/lang/model/type/TypeMirror.html" title="class or interface in javax.lang.model.type" class="external-link">TypeMirror</a>&nbsp;tm1,
  <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.compiler/javax/lang/model/type/TypeMirror.html" title="class or interface in javax.lang.model.type" class="external-link">TypeMirror</a>&nbsp;tm2)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Returns the least upper bound of <code>tm1</code> and <code>tm2</code>.</div>
 </div>
 </div>
@@ -717,6 +724,23 @@ loadScripts(document, 'script');</script>
 </section>
 </li>
 <li>
+<section class="detail" id="lub(java.util.Set,javax.lang.model.type.TypeMirror)">
+<h3>lub</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="ProperType.html" title="class in org.checkerframework.framework.util.typeinference8.types">ProperType</a></span>&nbsp;<span class="element-name">lub</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Set.html" title="class or interface in java.util" class="external-link">Set</a>&lt;<a href="ProperType.html" title="class in org.checkerframework.framework.util.typeinference8.types">ProperType</a>&gt;&nbsp;properTypes,
+ <a href="../../../../checker/nullness/qual/Nullable.html" title="annotation interface in org.checkerframework.checker.nullness.qual">@Nullable</a> <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.compiler/javax/lang/model/type/TypeMirror.html" title="class or interface in javax.lang.model.type" class="external-link">TypeMirror</a>&nbsp;javaLub)</span></div>
+<div class="block">Returns the least upper bounds of <code>properTypes</code>, whose Java type is <code>javaLub</code> if
+ it is not null.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>properTypes</code> - types to lub</dd>
+<dd><code>javaLub</code> - the Java type of the least upper bound, or null to compute it with javac's
+     least upper bound</dd>
+<dt>Returns:</dt>
+<dd>the least upper bounds of <code>properTypes</code></dd>
+</dl>
+</section>
+</li>
+<li>
 <section class="detail" id="glb(java.util.Set)">
 <h3>glb</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="AbstractType.html" title="class in org.checkerframework.framework.util.typeinference8.types">AbstractType</a></span>&nbsp;<span class="element-name">glb</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Set.html" title="class or interface in java.util" class="external-link">Set</a>&lt;<a href="AbstractType.html" title="class in org.checkerframework.framework.util.typeinference8.types">AbstractType</a>&gt;&nbsp;abstractTypes)</span></div>
@@ -734,7 +758,14 @@ loadScripts(document, 'script');</script>
 <h3>glb</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="AbstractType.html" title="class in org.checkerframework.framework.util.typeinference8.types">AbstractType</a></span>&nbsp;<span class="element-name">glb</span><wbr><span class="parameters">(<a href="AbstractType.html" title="class in org.checkerframework.framework.util.typeinference8.types">AbstractType</a>&nbsp;a,
  <a href="AbstractType.html" title="class in org.checkerframework.framework.util.typeinference8.types">AbstractType</a>&nbsp;b)</span></div>
-<div class="block">Returns the greatest lower bound of <code>a</code> and <code>b</code>.</div>
+<div class="block">Returns the greatest lower bound of <code>a</code> and <code>b</code>.
+
+ <p>javac's greatest lower bound (<code>Types#glbFlattened</code>) can drop a captured type
+ variable with a lower bound, such as the capture of <code>? super T</code>: if the other type is a
+ subtype of the captured type variable, or if there is no intersection of the two types, as
+ for two types that are not interfaces. Then the result is the greatest lower bound with the
+ lower bound of the captured type variable instead, whose annotations a subtype of the
+ captured type variable must have.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>a</code> - type to glb</dd>

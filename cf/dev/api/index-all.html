@@ -22578,6 +22578,10 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">True if the JVM is version 18 or lower.</div>
 </dd>
+<dt><a href="org/checkerframework/framework/test/TestUtilities.html#IS_AT_MOST_25_JVM" class="member-name-link">IS_AT_MOST_25_JVM</a> - Static variable in class org.checkerframework.framework.test.<a href="org/checkerframework/framework/test/TestUtilities.html" title="class in org.checkerframework.framework.test">TestUtilities</a></dt>
+<dd>
+<div class="block">True if the JVM is version 25 or lower.</div>
+</dd>
 <dt><a href="org/checkerframework/framework/util/element/ClassTypeParamApplier.html#isAccepted()" class="member-name-link">isAccepted()</a> - Method in class org.checkerframework.framework.util.element.<a href="org/checkerframework/framework/util/element/ClassTypeParamApplier.html" title="class in org.checkerframework.framework.util.element">ClassTypeParamApplier</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="org/checkerframework/framework/util/element/MethodApplier.html#isAccepted()" class="member-name-link">isAccepted()</a> - Method in class org.checkerframework.framework.util.element.<a href="org/checkerframework/framework/util/element/MethodApplier.html" title="class in org.checkerframework.framework.util.element">MethodApplier</a></dt>
@@ -26674,6 +26678,11 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Returns the least upper bounds of <code>properTypes</code>.</div>
 </dd>
+<dt><a href="org/checkerframework/framework/util/typeinference8/types/InferenceFactory.html#lub(java.util.Set,javax.lang.model.type.TypeMirror)" class="member-name-link">lub(Set&lt;ProperType&gt;, TypeMirror)</a> - Method in class org.checkerframework.framework.util.typeinference8.types.<a href="org/checkerframework/framework/util/typeinference8/types/InferenceFactory.html" title="class in org.checkerframework.framework.util.typeinference8.types">InferenceFactory</a></dt>
+<dd>
+<div class="block">Returns the least upper bounds of <code>properTypes</code>, whose Java type is <code>javaLub</code> if
+ it is not null.</div>
+</dd>
 <dt><a href="org/checkerframework/framework/util/typeinference8/types/InferenceFactory.html#lub(javax.annotation.processing.ProcessingEnvironment,javax.lang.model.type.TypeMirror,javax.lang.model.type.TypeMirror)" class="member-name-link">lub(ProcessingEnvironment, TypeMirror, TypeMirror)</a> - Static method in class org.checkerframework.framework.util.typeinference8.types.<a href="org/checkerframework/framework/util/typeinference8/types/InferenceFactory.html" title="class in org.checkerframework.framework.util.typeinference8.types">InferenceFactory</a></dt>
 <dd>
 <div class="block">Returns the least upper bound of <code>tm1</code> and <code>tm2</code>.</div>
@@ -27114,6 +27123,10 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/checkerframework/framework/stub/BinaryStubData.html#matchesSource(byte%5B%5D)" class="member-name-link">matchesSource(byte[])</a> - Method in class org.checkerframework.framework.stub.<a href="org/checkerframework/framework/stub/BinaryStubData.html" title="class in org.checkerframework.framework.stub">BinaryStubData</a></dt>
 <dd>
 <div class="block">Returns true if this binary was generated from source bytes identical to <code>sourceBytes</code>.</div>
+</dd>
+<dt><a href="org/checkerframework/dataflow/cfg/builder/CFGTranslationPhaseOne.html#matchExceptionType" class="member-name-link">matchExceptionType</a> - Variable in class org.checkerframework.dataflow.cfg.builder.<a href="org/checkerframework/dataflow/cfg/builder/CFGTranslationPhaseOne.html" title="class in org.checkerframework.dataflow.cfg.builder">CFGTranslationPhaseOne</a></dt>
+<dd>
+<div class="block">The MatchException type, or null before JDK 21, which has no case guards.</div>
 </dd>
 <dt><a href="org/checkerframework/framework/util/Heuristics.html#matchParents(com.sun.source.util.TreePath,com.sun.source.tree.Tree.Kind...)" class="member-name-link">matchParents(TreePath, Tree.Kind...)</a> - Static method in class org.checkerframework.framework.util.<a href="org/checkerframework/framework/util/Heuristics.html" title="class in org.checkerframework.framework.util">Heuristics</a></dt>
 <dd>
@@ -35239,6 +35252,10 @@ loadScripts(document, 'script');</script>
 <dd>&nbsp;</dd>
 <dt><a href="org/checkerframework/afu/annotator/find/AnnotationInsertion.html#setGenerateExtends(boolean)" class="member-name-link">setGenerateExtends(boolean)</a> - Method in class org.checkerframework.afu.annotator.find.<a href="org/checkerframework/afu/annotator/find/AnnotationInsertion.html" title="class in org.checkerframework.afu.annotator.find">AnnotationInsertion</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="org/checkerframework/dataflow/cfg/node/CaseNode.html#setGuard(org.checkerframework.dataflow.cfg.node.Node)" class="member-name-link">setGuard(Node)</a> - Method in class org.checkerframework.dataflow.cfg.node.<a href="org/checkerframework/dataflow/cfg/node/CaseNode.html" title="class in org.checkerframework.dataflow.cfg.node">CaseNode</a></dt>
+<dd>
+<div class="block">Sets the node for the guard (the expression in the <code>when</code> clause).</div>
+</dd>
 <dt><a href="org/checkerframework/framework/stub/AnnotationFileParser.RecordComponentStub.html#setHasAccessorInStubs()" class="member-name-link">setHasAccessorInStubs()</a> - Method in class org.checkerframework.framework.stub.<a href="org/checkerframework/framework/stub/AnnotationFileParser.RecordComponentStub.html" title="class in org.checkerframework.framework.stub">AnnotationFileParser.RecordComponentStub</a></dt>
 <dd>
 <div class="block">Marks this record component as having an explicit accessor in a stub file: an accessor
@@ -36263,6 +36280,12 @@ loadScripts(document, 'script');</script>
  <code>@GuardSatisfied</code> receiver, such as <code>Object::getClass</code>, if the receiver it is
  invoked with is <code>@GuardedBy({})</code> and the method has no preconditions, such as
  <code>@Holding</code>.</div>
+</dd>
+<dt><a href="org/checkerframework/checker/mustcall/MustCallVisitor.html#skipMethodReferenceReceiverSubtypeCheck(com.sun.source.tree.MemberReferenceTree,org.checkerframework.framework.type.AnnotatedTypeMirror,org.checkerframework.framework.type.AnnotatedTypeMirror)" class="member-name-link">skipMethodReferenceReceiverSubtypeCheck(MemberReferenceTree, AnnotatedTypeMirror, AnnotatedTypeMirror)</a> - Method in class org.checkerframework.checker.mustcall.<a href="org/checkerframework/checker/mustcall/MustCallVisitor.html" title="class in org.checkerframework.checker.mustcall">MustCallVisitor</a></dt>
+<dd>
+<div class="block">Skips the receiver subtype check of a method reference, as <a href="org/checkerframework/checker/mustcall/MustCallVisitor.html#skipReceiverSubtypeCheck(com.sun.source.tree.MethodInvocationTree,org.checkerframework.framework.type.AnnotatedTypeMirror,org.checkerframework.framework.type.AnnotatedTypeMirror)"><code>MustCallVisitor.skipReceiverSubtypeCheck(MethodInvocationTree, AnnotatedTypeMirror, AnnotatedTypeMirror)</code></a>
+ does for a method invocation: the referenced method cannot take ownership of its receiver, so
+ the must-call obligations that it declares for its receiver do not matter.</div>
 </dd>
 <dt><a href="org/checkerframework/common/basetype/BaseTypeVisitor.html#skipMethodReferenceReceiverSubtypeCheck(com.sun.source.tree.MemberReferenceTree,org.checkerframework.framework.type.AnnotatedTypeMirror,org.checkerframework.framework.type.AnnotatedTypeMirror)" class="member-name-link">skipMethodReferenceReceiverSubtypeCheck(MemberReferenceTree, AnnotatedTypeMirror, AnnotatedTypeMirror)</a> - Method in class org.checkerframework.common.basetype.<a href="org/checkerframework/common/basetype/BaseTypeVisitor.html" title="class in org.checkerframework.common.basetype">BaseTypeVisitor</a></dt>
 <dd>

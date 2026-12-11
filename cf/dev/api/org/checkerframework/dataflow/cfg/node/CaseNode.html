@@ -122,7 +122,7 @@ loadScripts(document, 'script');</script>
 <div class="block">The case expressions to match the switch expression against: the operands of (possibly
  multiple) case labels.</div>
 </div>
-<div class="col-first odd-row-color"><code>protected final <a href="../../../checker/nullness/qual/Nullable.html" title="annotation interface in org.checkerframework.checker.nullness.qual">@Nullable</a> <a href="Node.html" title="class in org.checkerframework.dataflow.cfg.node">Node</a></code></div>
+<div class="col-first odd-row-color"><code>protected <a href="../../../checker/nullness/qual/Nullable.html" title="annotation interface in org.checkerframework.checker.nullness.qual">@Nullable</a> <a href="Node.html" title="class in org.checkerframework.dataflow.cfg.node">Node</a></code></div>
 <div class="col-second odd-row-color"><code><a href="#guard" class="member-name-link">guard</a></code></div>
 <div class="col-last odd-row-color">
 <div class="block">The guard (the expression in the <code>when</code> clause) for this case.</div>
@@ -212,9 +212,14 @@ P&gt;&nbsp;R</code></div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>int</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#hashCode()" class="member-name-link">hashCode</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toString()" class="member-name-link">toString</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setGuard(org.checkerframework.dataflow.cfg.node.Node)" class="member-name-link">setGuard</a><wbr>(<a href="Node.html" title="class in org.checkerframework.dataflow.cfg.node">Node</a>&nbsp;guard)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Sets the node for the guard (the expression in the <code>when</code> clause).</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toString()" class="member-name-link">toString</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 </div>
 </div>
 </div>
@@ -263,8 +268,9 @@ P&gt;&nbsp;R</code></div>
 <li>
 <section class="detail" id="guard">
 <h3>guard</h3>
-<div class="member-signature"><span class="modifiers">protected final</span>&nbsp;<span class="return-type"><a href="../../../checker/nullness/qual/Nullable.html" title="annotation interface in org.checkerframework.checker.nullness.qual">@Nullable</a> <a href="Node.html" title="class in org.checkerframework.dataflow.cfg.node">Node</a></span>&nbsp;<span class="element-name">guard</span></div>
-<div class="block">The guard (the expression in the <code>when</code> clause) for this case.</div>
+<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type"><a href="../../../checker/nullness/qual/Nullable.html" title="annotation interface in org.checkerframework.checker.nullness.qual">@Nullable</a> <a href="Node.html" title="class in org.checkerframework.dataflow.cfg.node">Node</a></span>&nbsp;<span class="element-name">guard</span></div>
+<div class="block">The guard (the expression in the <code>when</code> clause) for this case. It is evaluated after
+ this node, only if the case labels match, and it is not an operand of this node.</div>
 </section>
 </li>
 </ul>
@@ -290,7 +296,8 @@ P&gt;&nbsp;R</code></div>
 <dd><code>selectorExprAssignment</code> - the Node for the assignment of the switch selector expression
      to a synthetic local variable</dd>
 <dd><code>caseExprs</code> - the case expression(s) to match the switch expression against</dd>
-<dd><code>guard</code> - the guard expression or null</dd>
+<dd><code>guard</code> - the guard expression or null; the CFG builder passes null and sets the guard
+     with <a href="#setGuard(org.checkerframework.dataflow.cfg.node.Node)"><code>setGuard(org.checkerframework.dataflow.cfg.node.Node)</code></a> after building it</dd>
 <dd><code>types</code> - a factory of utility methods for operating on types</dd>
 </dl>
 </section>
@@ -331,10 +338,25 @@ P&gt;&nbsp;R</code></div>
 <section class="detail" id="getGuard()">
 <h3>getGuard</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../../checker/nullness/qual/Nullable.html" title="annotation interface in org.checkerframework.checker.nullness.qual">@Nullable</a> <a href="Node.html" title="class in org.checkerframework.dataflow.cfg.node">Node</a></span>&nbsp;<span class="element-name">getGuard</span>()</div>
-<div class="block">Gets the node for the guard (the expression in the <code>when</code> clause).</div>
+<div class="block">Gets the node for the guard (the expression in the <code>when</code> clause). The guard is
+ evaluated after this node, only if the case labels match, so it is not an operand of this
+ node and its value is not available to a transfer function for this node. For a guard of type
+ <code>Boolean</code>, it is the node that unboxes the guard.</div>
 <dl class="notes">
 <dt>Returns:</dt>
-<dd>the node for the guard</dd>
+<dd>the node for the guard, or null if the case has no guard</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="setGuard(org.checkerframework.dataflow.cfg.node.Node)">
+<h3>setGuard</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">setGuard</span><wbr><span class="parameters">(<a href="Node.html" title="class in org.checkerframework.dataflow.cfg.node">Node</a>&nbsp;guard)</span></div>
+<div class="block">Sets the node for the guard (the expression in the <code>when</code> clause). The CFG builder
+ builds the guard after this node, as it is evaluated only if the case labels match.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>guard</code> - the node for the guard</dd>
 </dl>
 </section>
 </li>
