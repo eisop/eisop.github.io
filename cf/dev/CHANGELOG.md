@@ -3,7 +3,7 @@
 <!-- markdownlint-disable no-duplicate-heading -->
 <!-- pyml disable no-duplicate-heading -->
 
-## Version 3.55.1-eisop2 (December 10, 2026)
+## Version 3.55.1-eisop2 (December 12, 2026)
 
 ### User-visible changes
 
@@ -86,6 +86,10 @@ the lower bound, as a boxed value is. So `l.add(u)` for a `List<? super @Signed 
 `@Unsigned int u` is reported. In a checker whose explicit wildcard lower bounds default to the
 bottom qualifier, as the Tainting Checker, `l.add(1)` for a `List<? super Integer>` is now reported
 like `l.add(i)` for an `Integer i` already was.
+
+For a captured type variable `CAP`, a `Box<@Nullable CAP>` is no longer accepted as a `Box<CAP>`,
+nor a `List<? super CAP>` as a `List<? super @Nullable CAP>`, as for any other type variable. Both
+were accepted for method references and lambdas, as in `store(widen(ci)).apply(c -> nullBox(c))`.
 
 A generic method call or diamond on the right of a compound assignment, such as `s += List.of()`,
 no longer makes type argument inference crash. Its type arguments are inferred without a target
@@ -272,6 +276,12 @@ of the superclass, independent of the type of `o`: it is erased if the superclas
 raw type, and an `o` with other type arguments than the enclosing type of the superclass is
 reported only as `enclosingexpr.type.incompatible`, not also as `argument.type.incompatible`.
 
+A bound method reference to a generic method whose receiver has a raw type, or a member type of a
+raw type, as `raw::id` for a `Box raw` and a method `<U> U id(U)` of `Box<T>`, now has the erased
+type of the method when it is an argument of a generic method, as the invocation `raw.id(x)` and a
+method reference through a receiver whose class extends the raw type have. This fixes a false
+`methodref.return.invalid` error for `stream.map(raw::id)`.
+
 A refinement of a call to a pure method by an `instanceof` with an annotated type, or of the
 receiver of `Optional.ifPresent` in its lambda, now applies to the same call later on also if the
 method has a variable-arity parameter or an argument is boxed or unboxed.
@@ -309,6 +319,13 @@ reference, as it already did not check the receiver of a method invocation: a me
 ownership of its receiver. `Object::hashCode` used as a function of an `InputStream`, and
 `in::hashCode` and `this::hashCode` for a receiver with a must-call obligation, no longer get a
 false `methodref.receiver.invalid` or `methodref.receiver.bound.invalid` error.
+
+The Lock Checker reports `contracts.precondition.not.satisfied` for a method reference to a method
+that requires a lock to be held, as with `@Holding`, as it does for the corresponding lambda
+expression. It reports the new error `guardsatisfied.capture.disallowed` if a lambda expression, a
+method reference, or a local or anonymous class captures a `@GuardSatisfied` reference: a local
+variable, a formal parameter, or the receiver of the enclosing method, as in `this::m` or
+`() -> this.m()`. The function can be invoked when the locks are no longer held.
 
 Parentheses around an expression, such as a receiver, an argument, an array, an index, or a lock
 expression, no longer prevent a flow refinement, a contract, or a dependent type annotation from
@@ -459,6 +476,35 @@ This fixes a missed `methodref.return.invalid` error for a method reference that
 `@Nullable B` where `B` is expected, as for `Cell::nullValue` with a
 `Function<Cell<B>, B>` where `B` is the capture of `?` or of `? extends @Nullable Number`.
 
+Type arguments in an array component type, a wildcard bound, or an intersection cast, and on an
+enclosing type of an annotated simple name, are now checked against their bounds, as in
+`Gen<@Nullable String>[]` or `Outer<@Nullable String>.@Nullable Inner`.
+
+A method reference to a method of an array type, such as `String[]::clone`, is now checked like
+the lambda `a -> a.clone()`. This reports missed errors, as for
+`Function<String @Nullable [], Object> f = String[]::clone`, and removes a false
+`type.arguments.not.inferred` for `app(elts, String[]::clone)` with a `@Nullable String[] elts`.
+
+Type argument inference no longer reports a false `type.arguments.not.inferred` when the upper
+bounds of a type argument are a type variable and an annotated use of it or of a type variable that
+it bounds, as for `plain(t, u)` with a `Consumer<T> t` and a `Consumer<@Nullable U> u`.
+
+The least upper bound of two types whose type arguments are the same captured type variable with
+different qualifiers, as `Box<CAP>` and `Box<@Nullable CAP>`, is now computed as for any other type
+variable. A conditional expression such as `f ? box(x) : nullBox(x)` was accepted as a `Box<CAP>`.
+
+A constructor reference to a generic class without type arguments, such as `NullBoxImpl::new`, is
+now checked with its inferred type arguments, as a diamond is. Its result was the raw type, so
+`Function<Cell<Integer>, Box<Integer>> f = NullBoxImpl::new` was accepted for a
+`class NullBoxImpl<T> implements Box<@Nullable T>`.
+
+The Checker Framework no longer crashes on invocations such as `id(new Box(m))`,
+`id(rawBox.gm(m))`, and `rawBox.new Inner(id(m))`, where `Box` is raw and its constructor, `gm`, and
+the constructor of its inner class `Inner` are generic.
+
+The SameLen Checker no longer crashes on `==` between a value of a type variable and another value,
+such as `t == "a"` where `t` has type `T extends String`.
+
 ### Implementation details
 
 In the control flow graph, the guard of a `case` follows the `CaseNode`, which tests only the
@@ -490,6 +536,9 @@ assignment.
 
 New method `TreePathUtil.pathToSwitchExpressionOfResult`.
 
+New method `AnnotatedTypeFactory#getFrozenAnnotatedType(Element)` returns the annotated type of an
+element frozen and, when it is cached, without the deep copy that `getAnnotatedType(Element)` makes.
+
 New method `TreeUtils.getOutermostAnnotatedTypeTree`.
 
 New methods `TreeUtils.containsInnerClassNamedThroughSubclass` and
@@ -506,14 +555,22 @@ New method `SourceChecker#shouldReportMessages`: a checker that returns false dr
 that it reports through `reportError`, `reportWarning`, or `report`.
 `InitializationFieldAccessSubchecker` uses it instead of overriding these three methods.
 
+The test harness accepts `@below-javaN-jdk-skip-test` and `@above-javaN-jdk-skip-test` markers for
+every JDK version N, not just for a fixed list of versions.
+
+Removed the `TestUtilities` constants `IS_AT_LEAST_N_JVM` and `IS_AT_MOST_N_JVM`; compare
+`SystemUtil.jreVersion` with N instead.
+
 ### Closed issues
 
 eisop#2390 eisop#2392 eisop#2393 eisop#2395 eisop#2396 eisop#2397 eisop#2398 eisop#2446 eisop#2555
 eisop#2691 eisop#2692 eisop#2693 eisop#2695 eisop#2720 eisop#2721 eisop#2730 eisop#2733 eisop#2735
 eisop#2736 eisop#2737 eisop#2738 eisop#2743 eisop#2748 eisop#2749 eisop#2751 eisop#2755 eisop#2756
 eisop#2757 eisop#2758 eisop#2762 eisop#2765 eisop#2768 eisop#2771 eisop#2772 eisop#2775 eisop#2776
-eisop#2789 eisop#2790 eisop#2791 eisop#2804 eisop#2805 eisop#2806 eisop#2813 eisop#2815 eisop#2817
-eisop#2818 eisop#2820 eisop#2822 eisop#2823 eisop#2827 eisop#2833 eisop#2837 eisop#2852
+eisop#2789 eisop#2790 eisop#2791 eisop#2804 eisop#2805 eisop#2806 eisop#2807 eisop#2813 eisop#2814
+eisop#2815 eisop#2816 eisop#2817 eisop#2818 eisop#2820 eisop#2822 eisop#2823 eisop#2826 eisop#2827
+eisop#2828 eisop#2830 eisop#2833 eisop#2837 eisop#2849 eisop#2852 eisop#2853 eisop#2871 eisop#2873
+eisop#2874
 
 ## Version 3.55.1-eisop1 (November 24, 2026)
 

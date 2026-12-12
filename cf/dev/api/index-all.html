@@ -75,6 +75,10 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">ABlock has local variables in scope.</div>
 </dd>
+<dt><a href="org/checkerframework/framework/test/test/junit/JdkSkipMarkerTest.html#above()" class="member-name-link">above()</a> - Method in class org.checkerframework.framework.test.test.junit.<a href="org/checkerframework/framework/test/test/junit/JdkSkipMarkerTest.html" title="class in org.checkerframework.framework.test.test.junit">JdkSkipMarkerTest</a></dt>
+<dd>
+<div class="block">Tests that an above marker skips only when the JDK version is strictly higher.</div>
+</dd>
 <dt><a href="org/checkerframework/framework/util/TreePathCacherTest.html#absentTreeIsNull()" class="member-name-link">absentTreeIsNull()</a> - Method in class org.checkerframework.framework.util.<a href="org/checkerframework/framework/util/TreePathCacherTest.html" title="class in org.checkerframework.framework.util">TreePathCacherTest</a></dt>
 <dd>
 <div class="block">Checks that a tree from a different compilation unit is reported (and cached) as not present.</div>
@@ -3921,6 +3925,15 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/checkerframework/afu/scenelib/AnnotationBuilder.html#beginArrayField(java.lang.String,org.checkerframework.afu.scenelib.field.ArrayAFT)" class="member-name-link">beginArrayField(String, ArrayAFT)</a> - Method in class org.checkerframework.afu.scenelib.<a href="org/checkerframework/afu/scenelib/AnnotationBuilder.html" title="class in org.checkerframework.afu.scenelib">AnnotationBuilder</a></dt>
 <dd>
 <div class="block">Begins supplying an array field of the given name and type.</div>
+</dd>
+<dt><a href="org/checkerframework/framework/test/test/junit/JdkSkipMarkerTest.html#below()" class="member-name-link">below()</a> - Method in class org.checkerframework.framework.test.test.junit.<a href="org/checkerframework/framework/test/test/junit/JdkSkipMarkerTest.html" title="class in org.checkerframework.framework.test.test.junit">JdkSkipMarkerTest</a></dt>
+<dd>
+<div class="block">Tests that a below marker skips only when the JDK version is strictly lower.</div>
+</dd>
+<dt><a href="org/checkerframework/framework/test/test/junit/JdkSkipMarkerTest.html#belowUnlistedVersion()" class="member-name-link">belowUnlistedVersion()</a> - Method in class org.checkerframework.framework.test.test.junit.<a href="org/checkerframework/framework/test/test/junit/JdkSkipMarkerTest.html" title="class in org.checkerframework.framework.test.test.junit">JdkSkipMarkerTest</a></dt>
+<dd>
+<div class="block">Tests a below marker for a version above the running JDK that the test harness did not use to
+ recognize.</div>
 </dd>
 <dt><a href="org/checkerframework/framework/stub/BinaryStubData.html#BIN_SUFFIX" class="member-name-link">BIN_SUFFIX</a> - Static variable in class org.checkerframework.framework.stub.<a href="org/checkerframework/framework/stub/BinaryStubData.html" title="class in org.checkerframework.framework.stub">BinaryStubData</a></dt>
 <dd>
@@ -8199,6 +8212,10 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="org/checkerframework/dataflow/cfg/ControlFlowGraph.html#%3Cinit%3E(org.checkerframework.dataflow.cfg.block.SpecialBlock,org.checkerframework.dataflow.cfg.block.SpecialBlockImpl,org.checkerframework.dataflow.cfg.block.SpecialBlockImpl,org.checkerframework.dataflow.cfg.UnderlyingAST,java.util.IdentityHashMap,java.util.IdentityHashMap,java.util.IdentityHashMap,java.util.List,java.util.List,java.util.List)" class="member-name-link">ControlFlowGraph(SpecialBlock, SpecialBlockImpl, SpecialBlockImpl, UnderlyingAST, IdentityHashMap&lt;Tree, Set&lt;Node&gt;&gt;, IdentityHashMap&lt;Tree, Set&lt;Node&gt;&gt;, IdentityHashMap&lt;UnaryTree, BinaryTree&gt;, List&lt;ReturnNode&gt;, List&lt;ClassTree&gt;, List&lt;LambdaExpressionTree&gt;)</a> - Constructor for class org.checkerframework.dataflow.cfg.<a href="org/checkerframework/dataflow/cfg/ControlFlowGraph.html" title="class in org.checkerframework.dataflow.cfg">ControlFlowGraph</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="org/checkerframework/framework/test/test/junit/JdkSkipMarkerTest.html#controls()" class="member-name-link">controls()</a> - Method in class org.checkerframework.framework.test.test.junit.<a href="org/checkerframework/framework/test/test/junit/JdkSkipMarkerTest.html" title="class in org.checkerframework.framework.test.test.junit">JdkSkipMarkerTest</a></dt>
+<dd>
+<div class="block">Tests files without a version marker.</div>
+</dd>
 <dt><a href="org/checkerframework/checker/formatter/qual/ConversionCategory.html" class="type-name-link" title="enum class in org.checkerframework.checker.formatter.qual">ConversionCategory</a> - Enum Class in <a href="org/checkerframework/checker/formatter/qual/package-summary.html">org.checkerframework.checker.formatter.qual</a></dt>
 <dd>
 <div class="block">Elements of this enumeration are used in a <a href="org/checkerframework/checker/formatter/qual/Format.html" title="annotation interface in org.checkerframework.checker.formatter.qual"><code>Format</code></a> annotation to indicate the valid
@@ -15990,6 +16007,19 @@ loadScripts(document, 'script');</script>
 <div class="block">Finds the appropriate value for the <code>from</code> value of an annotated type mirror containing
  an <code>IntRange</code> annotation.</div>
 </dd>
+<dt><a href="org/checkerframework/framework/type/AnnotatedTypeFactory.html#getFrozenAnnotatedType(javax.lang.model.element.Element)" class="member-name-link">getFrozenAnnotatedType(Element)</a> - Method in class org.checkerframework.framework.type.<a href="org/checkerframework/framework/type/AnnotatedTypeFactory.html" title="class in org.checkerframework.framework.type">AnnotatedTypeFactory</a></dt>
+<dd>
+<div class="block">Returns the annotated type of <code>elt</code>, as <a href="org/checkerframework/framework/type/AnnotatedTypeFactory.html#getAnnotatedType(javax.lang.model.element.Element)"><code>AnnotatedTypeFactory.getAnnotatedType(Element)</code></a> does, but
+ <a href="org/checkerframework/framework/type/AnnotatedTypeMirror.html#freeze()">frozen</a>.</div>
+</dd>
+<dt><a href="org/checkerframework/framework/type/AnnotatedTypeFactory.html#getFrozenAnnotatedType(javax.lang.model.element.ExecutableElement)" class="member-name-link">getFrozenAnnotatedType(ExecutableElement)</a> - Method in class org.checkerframework.framework.type.<a href="org/checkerframework/framework/type/AnnotatedTypeFactory.html" title="class in org.checkerframework.framework.type">AnnotatedTypeFactory</a></dt>
+<dd>
+<div class="block">See <a href="org/checkerframework/framework/type/AnnotatedTypeFactory.html#getFrozenAnnotatedType(javax.lang.model.element.Element)"><code>AnnotatedTypeFactory.getFrozenAnnotatedType(Element)</code></a>.</div>
+</dd>
+<dt><a href="org/checkerframework/framework/type/AnnotatedTypeFactory.html#getFrozenAnnotatedType(javax.lang.model.element.TypeElement)" class="member-name-link">getFrozenAnnotatedType(TypeElement)</a> - Method in class org.checkerframework.framework.type.<a href="org/checkerframework/framework/type/AnnotatedTypeFactory.html" title="class in org.checkerframework.framework.type">AnnotatedTypeFactory</a></dt>
+<dd>
+<div class="block">See <a href="org/checkerframework/framework/type/AnnotatedTypeFactory.html#getFrozenAnnotatedType(javax.lang.model.element.Element)"><code>AnnotatedTypeFactory.getFrozenAnnotatedType(Element)</code></a>.</div>
+</dd>
 <dt><a href="org/checkerframework/framework/test/junit/ReflectionTest.html#getFullPath(java.io.File,java.lang.String)" class="member-name-link">getFullPath(File, String)</a> - Method in class org.checkerframework.framework.test.junit.<a href="org/checkerframework/framework/test/junit/ReflectionTest.html" title="class in org.checkerframework.framework.test.junit">ReflectionTest</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="org/checkerframework/framework/util/JavaParserUtil.html#getFullyQualifiedName(com.github.javaparser.ast.body.TypeDeclaration,com.github.javaparser.ast.CompilationUnit)" class="member-name-link">getFullyQualifiedName(TypeDeclaration&lt;?&gt;, CompilationUnit)</a> - Static method in class org.checkerframework.framework.util.<a href="org/checkerframework/framework/util/JavaParserUtil.html" title="class in org.checkerframework.framework.util">JavaParserUtil</a></dt>
@@ -19200,6 +19230,12 @@ loadScripts(document, 'script');</script>
 <div class="block">Returns every <a href="org/checkerframework/framework/qual/UnannotatedFor.html" title="annotation interface in org.checkerframework.framework.qual"><code>UnannotatedFor</code></a> annotation on <code>elt</code>: each one written on it (there
  may be more than one, since <code>@UnannotatedFor</code> is <code>@Repeatable</code>), together with
  one for each of its declaration annotations that is an alias for <a href="org/checkerframework/framework/qual/UnannotatedFor.html" title="annotation interface in org.checkerframework.framework.qual"><code>UnannotatedFor</code></a>.</div>
+</dd>
+<dt><a href="org/checkerframework/framework/util/typeinference8/types/InvocationType.html#getUnboundArrayReceiverBound()" class="member-name-link">getUnboundArrayReceiverBound()</a> - Method in class org.checkerframework.framework.util.typeinference8.types.<a href="org/checkerframework/framework/util/typeinference8/types/InvocationType.html" title="class in org.checkerframework.framework.util.typeinference8.types">InvocationType</a></dt>
+<dd>
+<div class="block">Returns <code>Object</code> with the primary qualifiers of the array type before <code>::</code>, if
+ this method is the compile-time declaration of an unbound method reference whose type before
+ <code>::</code> is an array type, such as <code>String[]::hashCode</code>.</div>
 </dd>
 <dt><a href="org/checkerframework/checker/interning/InterningAnnotatedTypeFactory.html#getUnboxedType(org.checkerframework.framework.type.AnnotatedTypeMirror.AnnotatedDeclaredType)" class="member-name-link">getUnboxedType(AnnotatedTypeMirror.AnnotatedDeclaredType)</a> - Method in class org.checkerframework.checker.interning.<a href="org/checkerframework/checker/interning/InterningAnnotatedTypeFactory.html" title="class in org.checkerframework.checker.interning">InterningAnnotatedTypeFactory</a></dt>
 <dd>
@@ -22518,70 +22554,6 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Creates an "is" criterion: that a program element has the specified kind and name.</div>
 </dd>
-<dt><a href="org/checkerframework/framework/test/TestUtilities.html#IS_AT_LEAST_10_JVM" class="member-name-link">IS_AT_LEAST_10_JVM</a> - Static variable in class org.checkerframework.framework.test.<a href="org/checkerframework/framework/test/TestUtilities.html" title="class in org.checkerframework.framework.test">TestUtilities</a></dt>
-<dd>
-<div class="block">True if the JVM is version 10 or above.</div>
-</dd>
-<dt><a href="org/checkerframework/framework/test/TestUtilities.html#IS_AT_LEAST_11_JVM" class="member-name-link">IS_AT_LEAST_11_JVM</a> - Static variable in class org.checkerframework.framework.test.<a href="org/checkerframework/framework/test/TestUtilities.html" title="class in org.checkerframework.framework.test">TestUtilities</a></dt>
-<dd>
-<div class="block">True if the JVM is version 11 or above.</div>
-</dd>
-<dt><a href="org/checkerframework/framework/test/TestUtilities.html#IS_AT_LEAST_14_JVM" class="member-name-link">IS_AT_LEAST_14_JVM</a> - Static variable in class org.checkerframework.framework.test.<a href="org/checkerframework/framework/test/TestUtilities.html" title="class in org.checkerframework.framework.test">TestUtilities</a></dt>
-<dd>
-<div class="block">True if the JVM is version 14 or above.</div>
-</dd>
-<dt><a href="org/checkerframework/framework/test/TestUtilities.html#IS_AT_LEAST_16_JVM" class="member-name-link">IS_AT_LEAST_16_JVM</a> - Static variable in class org.checkerframework.framework.test.<a href="org/checkerframework/framework/test/TestUtilities.html" title="class in org.checkerframework.framework.test">TestUtilities</a></dt>
-<dd>
-<div class="block">True if the JVM is version 16 or above.</div>
-</dd>
-<dt><a href="org/checkerframework/framework/test/TestUtilities.html#IS_AT_LEAST_17_JVM" class="member-name-link">IS_AT_LEAST_17_JVM</a> - Static variable in class org.checkerframework.framework.test.<a href="org/checkerframework/framework/test/TestUtilities.html" title="class in org.checkerframework.framework.test">TestUtilities</a></dt>
-<dd>
-<div class="block">True if the JVM is version 17 or above.</div>
-</dd>
-<dt><a href="org/checkerframework/framework/test/TestUtilities.html#IS_AT_LEAST_18_JVM" class="member-name-link">IS_AT_LEAST_18_JVM</a> - Static variable in class org.checkerframework.framework.test.<a href="org/checkerframework/framework/test/TestUtilities.html" title="class in org.checkerframework.framework.test">TestUtilities</a></dt>
-<dd>
-<div class="block">True if the JVM is version 18 or above.</div>
-</dd>
-<dt><a href="org/checkerframework/framework/test/TestUtilities.html#IS_AT_LEAST_21_JVM" class="member-name-link">IS_AT_LEAST_21_JVM</a> - Static variable in class org.checkerframework.framework.test.<a href="org/checkerframework/framework/test/TestUtilities.html" title="class in org.checkerframework.framework.test">TestUtilities</a></dt>
-<dd>
-<div class="block">True if the JVM is version 21 or above.</div>
-</dd>
-<dt><a href="org/checkerframework/framework/test/TestUtilities.html#IS_AT_LEAST_22_JVM" class="member-name-link">IS_AT_LEAST_22_JVM</a> - Static variable in class org.checkerframework.framework.test.<a href="org/checkerframework/framework/test/TestUtilities.html" title="class in org.checkerframework.framework.test">TestUtilities</a></dt>
-<dd>
-<div class="block">True if the JVM is version 22 or above.</div>
-</dd>
-<dt><a href="org/checkerframework/framework/test/TestUtilities.html#IS_AT_LEAST_25_JVM" class="member-name-link">IS_AT_LEAST_25_JVM</a> - Static variable in class org.checkerframework.framework.test.<a href="org/checkerframework/framework/test/TestUtilities.html" title="class in org.checkerframework.framework.test">TestUtilities</a></dt>
-<dd>
-<div class="block">True if the JVM is version 25 or above.</div>
-</dd>
-<dt><a href="org/checkerframework/framework/test/TestUtilities.html#IS_AT_LEAST_9_JVM" class="member-name-link">IS_AT_LEAST_9_JVM</a> - Static variable in class org.checkerframework.framework.test.<a href="org/checkerframework/framework/test/TestUtilities.html" title="class in org.checkerframework.framework.test">TestUtilities</a></dt>
-<dd>
-<div class="block">True if the JVM is version 9 or above.</div>
-</dd>
-<dt><a href="org/checkerframework/framework/test/TestUtilities.html#IS_AT_MOST_11_JVM" class="member-name-link">IS_AT_MOST_11_JVM</a> - Static variable in class org.checkerframework.framework.test.<a href="org/checkerframework/framework/test/TestUtilities.html" title="class in org.checkerframework.framework.test">TestUtilities</a></dt>
-<dd>
-<div class="block">True if the JVM is version 11 or lower.</div>
-</dd>
-<dt><a href="org/checkerframework/framework/test/TestUtilities.html#IS_AT_MOST_14_JVM" class="member-name-link">IS_AT_MOST_14_JVM</a> - Static variable in class org.checkerframework.framework.test.<a href="org/checkerframework/framework/test/TestUtilities.html" title="class in org.checkerframework.framework.test">TestUtilities</a></dt>
-<dd>
-<div class="block">True if the JVM is version 14 or lower.</div>
-</dd>
-<dt><a href="org/checkerframework/framework/test/TestUtilities.html#IS_AT_MOST_16_JVM" class="member-name-link">IS_AT_MOST_16_JVM</a> - Static variable in class org.checkerframework.framework.test.<a href="org/checkerframework/framework/test/TestUtilities.html" title="class in org.checkerframework.framework.test">TestUtilities</a></dt>
-<dd>
-<div class="block">True if the JVM is version 16 or lower.</div>
-</dd>
-<dt><a href="org/checkerframework/framework/test/TestUtilities.html#IS_AT_MOST_17_JVM" class="member-name-link">IS_AT_MOST_17_JVM</a> - Static variable in class org.checkerframework.framework.test.<a href="org/checkerframework/framework/test/TestUtilities.html" title="class in org.checkerframework.framework.test">TestUtilities</a></dt>
-<dd>
-<div class="block">True if the JVM is version 17 or lower.</div>
-</dd>
-<dt><a href="org/checkerframework/framework/test/TestUtilities.html#IS_AT_MOST_18_JVM" class="member-name-link">IS_AT_MOST_18_JVM</a> - Static variable in class org.checkerframework.framework.test.<a href="org/checkerframework/framework/test/TestUtilities.html" title="class in org.checkerframework.framework.test">TestUtilities</a></dt>
-<dd>
-<div class="block">True if the JVM is version 18 or lower.</div>
-</dd>
-<dt><a href="org/checkerframework/framework/test/TestUtilities.html#IS_AT_MOST_25_JVM" class="member-name-link">IS_AT_MOST_25_JVM</a> - Static variable in class org.checkerframework.framework.test.<a href="org/checkerframework/framework/test/TestUtilities.html" title="class in org.checkerframework.framework.test">TestUtilities</a></dt>
-<dd>
-<div class="block">True if the JVM is version 25 or lower.</div>
-</dd>
 <dt><a href="org/checkerframework/framework/util/element/ClassTypeParamApplier.html#isAccepted()" class="member-name-link">isAccepted()</a> - Method in class org.checkerframework.framework.util.element.<a href="org/checkerframework/framework/util/element/ClassTypeParamApplier.html" title="class in org.checkerframework.framework.util.element">ClassTypeParamApplier</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="org/checkerframework/framework/util/element/MethodApplier.html#isAccepted()" class="member-name-link">isAccepted()</a> - Method in class org.checkerframework.framework.util.element.<a href="org/checkerframework/framework/util/element/MethodApplier.html" title="class in org.checkerframework.framework.util.element">MethodApplier</a></dt>
@@ -24884,6 +24856,12 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">True if this kind is unbound.</div>
 </dd>
+<dt><a href="org/checkerframework/framework/util/typeinference8/types/InvocationType.html#isUnboundArrayClone()" class="member-name-link">isUnboundArrayClone()</a> - Method in class org.checkerframework.framework.util.typeinference8.types.<a href="org/checkerframework/framework/util/typeinference8/types/InvocationType.html" title="class in org.checkerframework.framework.util.typeinference8.types">InvocationType</a></dt>
+<dd>
+<div class="block">Returns true if this method is <code>clone</code>, as the compile-time declaration of an unbound
+ method reference whose type before <code>::</code> is an array type, such as <code>
+ String[]::clone</code>.</div>
+</dd>
 <dt><a href="org/checkerframework/javacutil/TypesUtils.html#isUnboundedOrExtendsBounded(javax.lang.model.type.WildcardType)" class="member-name-link">isUnboundedOrExtendsBounded(WildcardType)</a> - Static method in class org.checkerframework.javacutil.<a href="org/checkerframework/javacutil/TypesUtils.html" title="class in org.checkerframework.javacutil">TypesUtils</a></dt>
 <dd>
 <div class="block">Returns true if this type is extends bounded or unbounded.</div>
@@ -25369,6 +25347,13 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Stub file in the annotated JDK.</div>
 </dd>
+<dt><a href="org/checkerframework/framework/test/test/junit/JdkSkipMarkerTest.html" class="type-name-link" title="class in org.checkerframework.framework.test.test.junit">JdkSkipMarkerTest</a> - Class in <a href="org/checkerframework/framework/test/test/junit/package-summary.html">org.checkerframework.framework.test.test.junit</a></dt>
+<dd>
+<div class="block">Tests that <a href="org/checkerframework/framework/test/TestUtilities.html#isJavaTestFile(java.io.File)"><code>TestUtilities.isJavaTestFile(java.io.File)</code></a> skips a test file according to its
+ <code>@below-javaN-jdk-skip-test</code> and <code>@above-javaN-jdk-skip-test</code> markers.</div>
+</dd>
+<dt><a href="org/checkerframework/framework/test/test/junit/JdkSkipMarkerTest.html#%3Cinit%3E()" class="member-name-link">JdkSkipMarkerTest()</a> - Constructor for class org.checkerframework.framework.test.test.junit.<a href="org/checkerframework/framework/test/test/junit/JdkSkipMarkerTest.html" title="class in org.checkerframework.framework.test.test.junit">JdkSkipMarkerTest</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="org/checkerframework/framework/stubifier/BinaryStubWriterTest.html#jdkWriterDemotesUnannotatedMethodRecords()" class="member-name-link">jdkWriterDemotesUnannotatedMethodRecords()</a> - Method in class org.checkerframework.framework.stubifier.<a href="org/checkerframework/framework/stubifier/BinaryStubWriterTest.html" title="class in org.checkerframework.framework.stubifier">BinaryStubWriterTest</a></dt>
 <dd>
 <div class="block">The annotated-JDK writer omits field records carrying no annotations and demotes unannotated
@@ -35099,6 +35084,10 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Returns the result of <code>treeMaker.Select(base, name)</code>.</div>
 </dd>
+<dt><a href="org/checkerframework/framework/test/test/junit/JdkSkipMarkerTest.html#selectFilesOfDirectory()" class="member-name-link">selectFilesOfDirectory()</a> - Method in class org.checkerframework.framework.test.test.junit.<a href="org/checkerframework/framework/test/test/junit/JdkSkipMarkerTest.html" title="class in org.checkerframework.framework.test.test.junit">JdkSkipMarkerTest</a></dt>
+<dd>
+<div class="block">Tests that the files of a directory are selected according to their markers.</div>
+</dd>
 <dt><a href="org/checkerframework/dataflow/cfg/node/CaseNode.html#selectorExprAssignment" class="member-name-link">selectorExprAssignment</a> - Variable in class org.checkerframework.dataflow.cfg.node.<a href="org/checkerframework/dataflow/cfg/node/CaseNode.html" title="class in org.checkerframework.dataflow.cfg.node">CaseNode</a></dt>
 <dd>
 <div class="block">The Node for the assignment of the switch selector expression to a synthetic local variable.</div>
@@ -35598,6 +35587,10 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/checkerframework/framework/type/AnnotatedTypeFactory.html#setVisitorTreePath(com.sun.source.util.TreePath)" class="member-name-link">setVisitorTreePath(TreePath)</a> - Method in class org.checkerframework.framework.type.<a href="org/checkerframework/framework/type/AnnotatedTypeFactory.html" title="class in org.checkerframework.framework.type">AnnotatedTypeFactory</a></dt>
 <dd>
 <div class="block">Sets the path to the tree that an external "visitor" is visiting.</div>
+</dd>
+<dt><a href="org/checkerframework/framework/test/test/junit/JdkSkipMarkerTest.html#severalMarkersOnOneLine()" class="member-name-link">severalMarkersOnOneLine()</a> - Method in class org.checkerframework.framework.test.test.junit.<a href="org/checkerframework/framework/test/test/junit/JdkSkipMarkerTest.html" title="class in org.checkerframework.framework.test.test.junit">JdkSkipMarkerTest</a></dt>
+<dd>
+<div class="block">Tests that every marker on a line counts, not just the first.</div>
 </dd>
 <dt><a href="org/checkerframework/framework/stubifier/BinaryStubWriter.html#sha256(byte%5B%5D)" class="member-name-link">sha256(byte[])</a> - Static method in class org.checkerframework.framework.stubifier.<a href="org/checkerframework/framework/stubifier/BinaryStubWriter.html" title="class in org.checkerframework.framework.stubifier">BinaryStubWriter</a></dt>
 <dd>
@@ -36278,8 +36271,7 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Skips the receiver subtype check of a method reference to a method with a
  <code>@GuardSatisfied</code> receiver, such as <code>Object::getClass</code>, if the receiver it is
- invoked with is <code>@GuardedBy({})</code> and the method has no preconditions, such as
- <code>@Holding</code>.</div>
+ invoked with is <code>@GuardedBy({})</code>.</div>
 </dd>
 <dt><a href="org/checkerframework/checker/mustcall/MustCallVisitor.html#skipMethodReferenceReceiverSubtypeCheck(com.sun.source.tree.MemberReferenceTree,org.checkerframework.framework.type.AnnotatedTypeMirror,org.checkerframework.framework.type.AnnotatedTypeMirror)" class="member-name-link">skipMethodReferenceReceiverSubtypeCheck(MemberReferenceTree, AnnotatedTypeMirror, AnnotatedTypeMirror)</a> - Method in class org.checkerframework.checker.mustcall.<a href="org/checkerframework/checker/mustcall/MustCallVisitor.html" title="class in org.checkerframework.checker.mustcall">MustCallVisitor</a></dt>
 <dd>
@@ -38204,6 +38196,10 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="org/checkerframework/afu/scenelib/el/AElement.html#tlAnnotationsHereFormatted(java.lang.StringBuilder)" class="member-name-link">tlAnnotationsHereFormatted(StringBuilder)</a> - Method in class org.checkerframework.afu.scenelib.el.<a href="org/checkerframework/afu/scenelib/el/AElement.html" title="class in org.checkerframework.afu.scenelib.el">AElement</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="org/checkerframework/framework/test/test/junit/JdkSkipMarkerTest.html#tmp" class="member-name-link">tmp</a> - Variable in class org.checkerframework.framework.test.test.junit.<a href="org/checkerframework/framework/test/test/junit/JdkSkipMarkerTest.html" title="class in org.checkerframework.framework.test.test.junit">JdkSkipMarkerTest</a></dt>
+<dd>
+<div class="block">The directory that holds the test files.</div>
+</dd>
 <dt><a href="org/checkerframework/checker/index/Subsequence.html#to" class="member-name-link">to</a> - Variable in class org.checkerframework.checker.index.<a href="org/checkerframework/checker/index/Subsequence.html" title="class in org.checkerframework.checker.index">Subsequence</a></dt>
 <dd>
 <div class="block">Last index of the subsequence in the backing sequence.</div>
@@ -44088,6 +44084,8 @@ the order they are declared.</div>
 <dd>&nbsp;</dd>
 <dt><a href="org/checkerframework/dataflow/cfg/node/NodeVisitor.html#visitIntegerRemainder(org.checkerframework.dataflow.cfg.node.IntegerRemainderNode,P)" class="member-name-link">visitIntegerRemainder(IntegerRemainderNode, P)</a> - Method in interface org.checkerframework.dataflow.cfg.node.<a href="org/checkerframework/dataflow/cfg/node/NodeVisitor.html" title="interface in org.checkerframework.dataflow.cfg.node">NodeVisitor</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="org/checkerframework/common/basetype/BaseTypeValidator.html#visitIntersection(org.checkerframework.framework.type.AnnotatedTypeMirror.AnnotatedIntersectionType,com.sun.source.tree.Tree)" class="member-name-link">visitIntersection(AnnotatedTypeMirror.AnnotatedIntersectionType, Tree)</a> - Method in class org.checkerframework.common.basetype.<a href="org/checkerframework/common/basetype/BaseTypeValidator.html" title="class in org.checkerframework.common.basetype">BaseTypeValidator</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="org/checkerframework/framework/type/AnnotatedTypeCopier.html#visitIntersection(org.checkerframework.framework.type.AnnotatedTypeMirror.AnnotatedIntersectionType,java.util.IdentityHashMap)" class="member-name-link">visitIntersection(AnnotatedTypeMirror.AnnotatedIntersectionType, IdentityHashMap&lt;AnnotatedTypeMirror, AnnotatedTypeMirror&gt;)</a> - Method in class org.checkerframework.framework.type.<a href="org/checkerframework/framework/type/AnnotatedTypeCopier.html" title="class in org.checkerframework.framework.type">AnnotatedTypeCopier</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="org/checkerframework/framework/type/DefaultAnnotatedTypeFormatter.FormattingVisitor.html#visitIntersection(org.checkerframework.framework.type.AnnotatedTypeMirror.AnnotatedIntersectionType,java.util.Set)" class="member-name-link">visitIntersection(AnnotatedTypeMirror.AnnotatedIntersectionType, Set&lt;AnnotatedTypeMirror&gt;)</a> - Method in class org.checkerframework.framework.type.<a href="org/checkerframework/framework/type/DefaultAnnotatedTypeFormatter.FormattingVisitor.html" title="class in org.checkerframework.framework.type">DefaultAnnotatedTypeFormatter.FormattingVisitor</a></dt>
@@ -44298,6 +44296,11 @@ the order they are declared.</div>
 <dd>&nbsp;</dd>
 <dt><a href="org/checkerframework/afu/annotator/scanner/MemberReferenceScanner.html#visitMemberReference(com.sun.source.tree.MemberReferenceTree,java.lang.Void)" class="member-name-link">visitMemberReference(MemberReferenceTree, Void)</a> - Method in class org.checkerframework.afu.annotator.scanner.<a href="org/checkerframework/afu/annotator/scanner/MemberReferenceScanner.html" title="class in org.checkerframework.afu.annotator.scanner">MemberReferenceScanner</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="org/checkerframework/checker/lock/LockVisitor.html#visitMemberReference(com.sun.source.tree.MemberReferenceTree,java.lang.Void)" class="member-name-link">visitMemberReference(MemberReferenceTree, Void)</a> - Method in class org.checkerframework.checker.lock.<a href="org/checkerframework/checker/lock/LockVisitor.html" title="class in org.checkerframework.checker.lock">LockVisitor</a></dt>
+<dd>
+<div class="block">Checks the two ways in which a method reference can defer an operation to a time when it is
+ not known which locks are held.</div>
+</dd>
 <dt><a href="org/checkerframework/checker/nullness/NullnessNoInitVisitor.html#visitMemberReference(com.sun.source.tree.MemberReferenceTree,java.lang.Void)" class="member-name-link">visitMemberReference(MemberReferenceTree, Void)</a> - Method in class org.checkerframework.checker.nullness.<a href="org/checkerframework/checker/nullness/NullnessNoInitVisitor.html" title="class in org.checkerframework.checker.nullness">NullnessNoInitVisitor</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="org/checkerframework/checker/optional/OptionalImplVisitor.html#visitMemberReference(com.sun.source.tree.MemberReferenceTree,java.lang.Void)" class="member-name-link">visitMemberReference(MemberReferenceTree, Void)</a> - Method in class org.checkerframework.checker.optional.<a href="org/checkerframework/checker/optional/OptionalImplVisitor.html" title="class in org.checkerframework.checker.optional">OptionalImplVisitor</a></dt>

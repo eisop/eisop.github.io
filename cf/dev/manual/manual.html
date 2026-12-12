@@ -80,7 +80,7 @@ Custom pluggable types for Java
 <!--CUT STYLE book--><!--CUT DEF chapter 1 --><div class="center">
 <img src="CFLogo.png">
 </div><table class="title"><tr><td style="padding:1ex"><h1 class="titlemain">The Checker Framework Manual: <br>
-Custom pluggable types for Java</h1><h3 class="titlerest"><a href="https://eisop.github.io/"><span style="font-family:monospace">https://eisop.github.io/</span></a></h3><h3 class="titlerest">Version 3.55.1-eisop2 (10 Dec 2026)</h3></td></tr>
+Custom pluggable types for Java</h1><h3 class="titlerest"><a href="https://eisop.github.io/"><span style="font-family:monospace">https://eisop.github.io/</span></a></h3><h3 class="titlerest">Version 3.55.1-eisop2 (12 Dec 2026)</h3></td></tr>
 </table><p><span style="font-weight:bold">For the impatient:</span>
 Section <a href="#installation">1.3</a>
 describes how to <span style="font-weight:bold">install and use</span> pluggable type-checkers.</p><p>This manual is also available in <a href="https://eisop.github.io/cf/manual/checker-framework-manual.pdf">PDF</a>.</p><!--TOC chapter id="sec1" Contents-->
@@ -4704,7 +4704,10 @@ method itself rather than to some particular type.</p>
 <!--TOC paragraph id="lock-method-pre-post-conditions" Method pre-conditions and post-conditions-->
 <h5 id="lock-method-pre-post-conditions" class="paragraph">Method pre-conditions and post-conditions <a href="#lock-method-pre-post-conditions"><img src="chainlink.svg" width="10" height="10"></a></h5><!--SEC END --><dl class="description"><dt class="dt-description"><a href="../api/org/checkerframework/checker/lock/qual/Holding.html"><span style="font-weight:bold"><span style="font-family:monospace">@Holding</span></span></a><span style="font-weight:bold"><span style="font-size:small">(String[] locks)</span></span></dt><dd class="dd-description">
 All the given lock expressions
-are held at the method call site.</dd><dt class="dt-description"><a href="../api/org/checkerframework/checker/lock/qual/EnsuresLockHeld.html"><span style="font-weight:bold"><span style="font-family:monospace">@EnsuresLockHeld</span></span></a><span style="font-weight:bold"><span style="font-size:small">(String[] locks)</span></span></dt><dd class="dd-description">
+are held at the method call site.
+A method reference to such a method is an error, because the resulting
+function may be invoked when the locks are not held. Write a lambda
+expression that acquires the locks and calls the method instead.</dd><dt class="dt-description"><a href="../api/org/checkerframework/checker/lock/qual/EnsuresLockHeld.html"><span style="font-weight:bold"><span style="font-family:monospace">@EnsuresLockHeld</span></span></a><span style="font-weight:bold"><span style="font-size:small">(String[] locks)</span></span></dt><dd class="dd-description">
 The given lock
 expressions are
 locked upon method return if the method
@@ -4757,7 +4760,13 @@ identical <span style="font-family:monospace">@GuardSatisfied(</span><span style
 annotated with <span style="font-family:monospace">@GuardSatisfied</span> without an index, then that formal parameter
 type is unrelated to every other type in the <span style="font-family:monospace">@GuardedBy</span> hierarchy,
 including other occurrences of <span style="font-family:monospace">@GuardSatisfied</span> without an index.</p><p><span style="font-family:monospace">@GuardSatisfied</span> may not be used on formal parameters, receivers, or
-return types of a method annotated with <span style="font-family:monospace">@MayReleaseLocks</span>.
+return types of a method annotated with <span style="font-family:monospace">@MayReleaseLocks</span>.</p><p>A lambda expression, a method reference, and a local or anonymous class
+may not capture a <span style="font-family:monospace">@GuardSatisfied</span> reference: a local variable, a
+formal parameter, or the receiver of the enclosing method (for
+example, <span style="font-family:monospace">this::m</span> or <span style="font-family:monospace">() -</span> this.m()&gt; in a method whose receiver is
+<span style="font-family:monospace">@GuardSatisfied</span>). The function may be invoked after the method
+returns, when the locks that guard the value are no longer held. The
+Lock Checker reports a <span style="font-family:monospace">guardsatisfied.capture.disallowed</span> error.
 </p></dd></dl>
 <!--TOC subsection id="lock-type-checking-rules-dereferences" Dereferences-->
 <h3 id="lock-type-checking-rules-dereferences" class="subsection">10.3.2 Dereferences <a href="#lock-type-checking-rules-dereferences"><img src="chainlink.svg" width="10" height="10"></a></h3><!--SEC END --><dl class="description"><dt class="dt-description"><span style="font-weight:bold"><span style="font-family:monospace">@GuardedBy</span></span></dt><dd class="dd-description">

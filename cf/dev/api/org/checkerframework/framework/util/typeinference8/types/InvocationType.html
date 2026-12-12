@@ -172,10 +172,24 @@ loadScripts(document, 'script');</script>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the type variables.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#hasTypeVariables()" class="member-name-link">hasTypeVariables</a>()</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../../../checker/nullness/qual/Nullable.html" title="annotation interface in org.checkerframework.checker.nullness.qual">@Nullable</a> <a href="ProperType.html" title="class in org.checkerframework.framework.util.typeinference8.types">ProperType</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getUnboundArrayReceiverBound()" class="member-name-link">getUnboundArrayReceiverBound</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns <code>Object</code> with the primary qualifiers of the array type before <code>::</code>, if
+ this method is the compile-time declaration of an unbound method reference whose type before
+ <code>::</code> is an array type, such as <code>String[]::hashCode</code>.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#hasTypeVariables()" class="member-name-link">hasTypeVariables</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns true if this method has type variables.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isUnboundArrayClone()" class="member-name-link">isUnboundArrayClone</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns true if this method is <code>clone</code>, as the compile-time declaration of an unbound
+ method reference whose type before <code>::</code> is an array type, such as <code>
+ String[]::clone</code>.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isVoid()" class="member-name-link">isVoid</a>()</code></div>
@@ -278,7 +292,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="AbstractType.html" title="class in org.checkerframework.framework.util.typeinference8.types">AbstractType</a>&gt;</span>&nbsp;<span class="element-name">getParameterTypes</span><wbr><span class="parameters">(<a href="../util/Theta.html" title="class in org.checkerframework.framework.util.typeinference8.util">Theta</a>&nbsp;map,
  int&nbsp;size)</span></div>
 <div class="block">Returns a list of the parameter types of <code>InvocationType</code> where the vararg parameter
- has been modified to match the arguments in <code>expression</code>.</div>
+ has been modified to match the arguments in <code>expression</code>.
+
+ <p>For an unbound method reference, the first type is the type of the receiver. If that is an
+ array type, as for <code>String[]::clone</code>, its qualifiers are ignored; see <a href="#getUnboundArrayReceiverBound()"><code>getUnboundArrayReceiverBound()</code></a>.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>map</code> - a mapping from type variable to inference variable</dd>
@@ -286,6 +303,39 @@ loadScripts(document, 'script');</script>
 <dt>Returns:</dt>
 <dd>a list of the parameter types of <code>InvocationType</code> where the vararg parameter
      has been modified to match the arguments in <code>expression</code></dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="getUnboundArrayReceiverBound()">
+<h3>getUnboundArrayReceiverBound</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../../../checker/nullness/qual/Nullable.html" title="annotation interface in org.checkerframework.checker.nullness.qual">@Nullable</a> <a href="ProperType.html" title="class in org.checkerframework.framework.util.typeinference8.types">ProperType</a></span>&nbsp;<span class="element-name">getUnboundArrayReceiverBound</span>()</div>
+<div class="block">Returns <code>Object</code> with the primary qualifiers of the array type before <code>::</code>, if
+ this method is the compile-time declaration of an unbound method reference whose type before
+ <code>::</code> is an array type, such as <code>String[]::hashCode</code>. It is a supertype of the
+ first parameter of the function type, which is the array that this method is invoked on. The
+ first of <a href="#getParameterTypes(org.checkerframework.framework.util.typeinference8.util.Theta,int)"><code>getParameterTypes(org.checkerframework.framework.util.typeinference8.util.Theta, int)</code></a> is the array type as written, whose qualifiers are
+ ignored, because the qualifiers of its components cannot be written before <code>::</code>.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd><code>Object</code> with the primary qualifiers of the array type before <code>::</code>, or
+     null if this method is not the compile-time declaration of an unbound array method
+     reference</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="isUnboundArrayClone()">
+<h3>isUnboundArrayClone</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">isUnboundArrayClone</span>()</div>
+<div class="block">Returns true if this method is <code>clone</code>, as the compile-time declaration of an unbound
+ method reference whose type before <code>::</code> is an array type, such as <code>
+ String[]::clone</code>. Its result has the type of the array that it is invoked on, which is the
+ first parameter of the function type. <a href="#getReturnType(org.checkerframework.framework.util.typeinference8.util.Theta)"><code>getReturnType(org.checkerframework.framework.util.typeinference8.util.Theta)</code></a> is the array type as written,
+ whose qualifiers are not those of that array.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>true if this method is <code>clone</code> of an unbound array method reference</dd>
 </dl>
 </section>
 </li>
