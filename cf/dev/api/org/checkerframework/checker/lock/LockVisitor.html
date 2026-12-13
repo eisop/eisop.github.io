@@ -278,8 +278,9 @@ loadScripts(document, 'script');</script>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#visitMemberReference(com.sun.source.tree.MemberReferenceTree,java.lang.Void)" class="member-name-link">visitMemberReference</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/jdk.compiler/com/sun/source/tree/MemberReferenceTree.html" title="class or interface in com.sun.source.tree" class="external-link">MemberReferenceTree</a>&nbsp;tree,
  <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Void.html" title="class or interface in java.lang" class="external-link">Void</a>&nbsp;p)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Checks the two ways in which a method reference can defer an operation to a time when it is
- not known which locks are held.</div>
+<div class="block">Checks that the receiver that a method reference binds, as in <code>expr::m</code>, is not
+ <code>@GuardSatisfied</code>, because the function can be invoked after the locks that guard the
+ receiver are released.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Void.html" title="class or interface in java.lang" class="external-link">Void</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#visitMemberSelect(com.sun.source.tree.MemberSelectTree,java.lang.Void)" class="member-name-link">visitMemberSelect</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/jdk.compiler/com/sun/source/tree/MemberSelectTree.html" title="class or interface in com.sun.source.tree" class="external-link">MemberSelectTree</a>&nbsp;tree,
@@ -470,11 +471,11 @@ loadScripts(document, 'script');</script>
 <h3>visitMemberReference</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Void.html" title="class or interface in java.lang" class="external-link">Void</a></span>&nbsp;<span class="element-name">visitMemberReference</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/jdk.compiler/com/sun/source/tree/MemberReferenceTree.html" title="class or interface in com.sun.source.tree" class="external-link">MemberReferenceTree</a>&nbsp;tree,
  <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Void.html" title="class or interface in java.lang" class="external-link">Void</a>&nbsp;p)</span></div>
-<div class="block">Checks the two ways in which a method reference can defer an operation to a time when it is
- not known which locks are held. The referenced method must not have a precondition, such as
- <code>@Holding</code>, because the function can be invoked when the lock is not held. The receiver
- that a method reference binds, as in <code>expr::m</code>, must not be <code>@GuardSatisfied</code>,
- because the function can be invoked after the locks that guard the receiver are released.</div>
+<div class="block">Checks that the receiver that a method reference binds, as in <code>expr::m</code>, is not
+ <code>@GuardSatisfied</code>, because the function can be invoked after the locks that guard the
+ receiver are released. That the referenced method has no precondition, such as
+ <code>@Holding</code>, is checked by <a href="../../common/basetype/BaseTypeVisitor.html" title="class in org.checkerframework.common.basetype"><code>BaseTypeVisitor</code></a>, because the function can be invoked
+ when the lock is not held.</div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/jdk.compiler/com/sun/source/tree/TreeVisitor.html#visitMemberReference(com.sun.source.tree.MemberReferenceTree,P)" title="class or interface in com.sun.source.tree" class="external-link">visitMemberReference</a></code>&nbsp;in interface&nbsp;<code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/jdk.compiler/com/sun/source/tree/TreeVisitor.html" title="class or interface in com.sun.source.tree" class="external-link">TreeVisitor</a>&lt;<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Void.html" title="class or interface in java.lang" class="external-link">Void</a>,<wbr><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Void.html" title="class or interface in java.lang" class="external-link">Void</a>&gt;</code></dd>

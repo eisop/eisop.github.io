@@ -498,12 +498,36 @@ now checked with its inferred type arguments, as a diamond is. Its result was th
 `Function<Cell<Integer>, Box<Integer>> f = NullBoxImpl::new` was accepted for a
 `class NullBoxImpl<T> implements Box<@Nullable T>`.
 
-The Checker Framework no longer crashes on invocations such as `id(new Box(m))`,
-`id(rawBox.gm(m))`, and `rawBox.new Inner(id(m))`, where `Box` is raw and its constructor, `gm`, and
-the constructor of its inner class `Inner` are generic.
+Type argument inference no longer crashes for `id(new Box(m))`, `id(rawBox.gm(m))`, and
+`rawBox.new Inner(id(m))`, where the constructors and the method `gm` of the raw type `Box` and its
+inner class `Inner` are generic. It also no longer crashes for a diamond creation of an inner class
+with an explicit enclosing instance as an argument, as `just(this.new Inner<>())`.
+
+The least upper bound of a conditional expression no longer crashes when javac considers its
+operands members of a raw type but their type arguments are known, as for
+`c ? u.new One() : u.new One().self()` with `<U extends Outer<Number>>` and an inner class `One`.
 
 The SameLen Checker no longer crashes on `==` between a value of a type variable and another value,
 such as `t == "a"` where `t` has type `T extends String`.
+
+Capture conversion annotates the capture for a type parameter after the capture for the type
+parameter that is its declared bound, as the capture for `X` before that for `Y` for
+`Pair<? extends B, ? extends B>` with `Pair<X, Y extends X>`, also when the bounds are otherwise
+cyclic. In the other order the bound of the capture for `Y` was unannotated, and the Checker
+Framework crashed with a `NullPointerException` when it compared such types. Type argument
+inference no longer crashes for such captures over the capture of a `? super` wildcard.
+
+Type argument inference no longer crashes or reports a false `type.arguments.not.inferred` for a
+lambda or method reference that returns a nested upper-bounded wildcard, as
+`Box<? extends Box<? extends B>>`, when `B` is inferred as the capture of a `? super` wildcard. Type
+variables inside such a lambda are inferred as that capture, as javac does.
+
+A method reference to a method with a precondition, such as `@RequiresNonNull`, is now
+conservatively reported as `contracts.precondition.methodref.invalid`, because the precondition
+need not hold when the function is invoked. Every such method reference is reported, also where
+the analysis of the equivalent lambda establishes the precondition, or where the functional
+interface method has a precondition that implies it. The Lock Checker reports a method reference to
+a `@Holding` method with this key, too, instead of `contracts.precondition.not.satisfied`.
 
 ### Implementation details
 
@@ -561,16 +585,18 @@ every JDK version N, not just for a fixed list of versions.
 Removed the `TestUtilities` constants `IS_AT_LEAST_N_JVM` and `IS_AT_MOST_N_JVM`; compare
 `SystemUtil.jreVersion` with N instead.
 
+Removed `AnnotatedTypeFactory#order`, which capture conversion no longer uses.
+
 ### Closed issues
 
 eisop#2390 eisop#2392 eisop#2393 eisop#2395 eisop#2396 eisop#2397 eisop#2398 eisop#2446 eisop#2555
 eisop#2691 eisop#2692 eisop#2693 eisop#2695 eisop#2720 eisop#2721 eisop#2730 eisop#2733 eisop#2735
-eisop#2736 eisop#2737 eisop#2738 eisop#2743 eisop#2748 eisop#2749 eisop#2751 eisop#2755 eisop#2756
-eisop#2757 eisop#2758 eisop#2762 eisop#2765 eisop#2768 eisop#2771 eisop#2772 eisop#2775 eisop#2776
-eisop#2789 eisop#2790 eisop#2791 eisop#2804 eisop#2805 eisop#2806 eisop#2807 eisop#2813 eisop#2814
-eisop#2815 eisop#2816 eisop#2817 eisop#2818 eisop#2820 eisop#2822 eisop#2823 eisop#2826 eisop#2827
-eisop#2828 eisop#2830 eisop#2833 eisop#2837 eisop#2849 eisop#2852 eisop#2853 eisop#2871 eisop#2873
-eisop#2874
+eisop#2736 eisop#2737 eisop#2738 eisop#2743 eisop#2748 eisop#2749 eisop#2751 eisop#2754 eisop#2755
+eisop#2756 eisop#2757 eisop#2758 eisop#2762 eisop#2765 eisop#2768 eisop#2771 eisop#2772 eisop#2775
+eisop#2776 eisop#2789 eisop#2790 eisop#2791 eisop#2804 eisop#2805 eisop#2806 eisop#2807 eisop#2813
+eisop#2814 eisop#2815 eisop#2816 eisop#2817 eisop#2818 eisop#2820 eisop#2822 eisop#2823 eisop#2826
+eisop#2827 eisop#2828 eisop#2830 eisop#2833 eisop#2837 eisop#2849 eisop#2852 eisop#2853 eisop#2864
+eisop#2870 eisop#2871 eisop#2873 eisop#2874 eisop#2875 eisop#2896
 
 ## Version 3.55.1-eisop1 (November 24, 2026)
 
