@@ -154,21 +154,28 @@ loadScripts(document, 'script');</script>
 <div class="block">Given a mapping from type variable to its type argument, replace each instance of a type
  variable with a copy of type argument.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected <a href="AnnotatedTypeMirror.html" title="class in org.checkerframework.framework.type">AnnotatedTypeMirror</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#substituteTypeVariable(org.checkerframework.framework.type.AnnotatedTypeMirror,org.checkerframework.framework.type.AnnotatedTypeMirror.AnnotatedTypeVariable,boolean)" class="member-name-link">substituteTypeVariable</a><wbr>(<a href="AnnotatedTypeMirror.html" title="class in org.checkerframework.framework.type">AnnotatedTypeMirror</a>&nbsp;argument,
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#substituteInBoundsWithoutCopyingTypeArguments(java.util.Map,java.util.List)" class="member-name-link">substituteInBoundsWithoutCopyingTypeArguments</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.compiler/javax/lang/model/type/TypeVariable.html" title="class or interface in javax.lang.model.type" class="external-link">TypeVariable</a>,<wbr><a href="AnnotatedTypeMirror.html" title="class in org.checkerframework.framework.type">AnnotatedTypeMirror</a>&gt;&nbsp;typeVarToTypeArgument,
+ <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;? extends <a href="AnnotatedTypeMirror.html" title="class in org.checkerframework.framework.type">AnnotatedTypeMirror</a>&gt;&nbsp;types)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Replaces, in place, the bounds of each of <code>types</code> that is a type variable or wildcard
+ with those bounds with the type variables substituted as by <a href="#substituteWithoutCopyingTypeArguments(java.util.Map,org.checkerframework.framework.type.AnnotatedTypeMirror)"><code>substituteWithoutCopyingTypeArguments(java.util.Map&lt;javax.lang.model.type.TypeVariable, org.checkerframework.framework.type.AnnotatedTypeMirror&gt;, org.checkerframework.framework.type.AnnotatedTypeMirror)</code></a>.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected <a href="AnnotatedTypeMirror.html" title="class in org.checkerframework.framework.type">AnnotatedTypeMirror</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#substituteTypeVariable(org.checkerframework.framework.type.AnnotatedTypeMirror,org.checkerframework.framework.type.AnnotatedTypeMirror.AnnotatedTypeVariable,boolean)" class="member-name-link">substituteTypeVariable</a><wbr>(<a href="AnnotatedTypeMirror.html" title="class in org.checkerframework.framework.type">AnnotatedTypeMirror</a>&nbsp;argument,
  <a href="AnnotatedTypeMirror.AnnotatedTypeVariable.html" title="class in org.checkerframework.framework.type">AnnotatedTypeMirror.AnnotatedTypeVariable</a>&nbsp;use,
  boolean&nbsp;argumentIsInferred)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Given the types of a type parameter declaration, the argument to that type parameter
  declaration, and a given use of that declaration, return a substitute for the use with the
  correct annotations.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="AnnotatedTypeMirror.html" title="class in org.checkerframework.framework.type">AnnotatedTypeMirror</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#substituteWithoutCopyingTypeArguments(java.util.Map,org.checkerframework.framework.type.AnnotatedTypeMirror)" class="member-name-link">substituteWithoutCopyingTypeArguments</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.compiler/javax/lang/model/type/TypeVariable.html" title="class or interface in javax.lang.model.type" class="external-link">TypeVariable</a>,<wbr><a href="AnnotatedTypeMirror.html" title="class in org.checkerframework.framework.type">AnnotatedTypeMirror</a>&gt;&nbsp;typeVarToTypeArgument,
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="AnnotatedTypeMirror.html" title="class in org.checkerframework.framework.type">AnnotatedTypeMirror</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#substituteWithoutCopyingTypeArguments(java.util.Map,org.checkerframework.framework.type.AnnotatedTypeMirror)" class="member-name-link">substituteWithoutCopyingTypeArguments</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.compiler/javax/lang/model/type/TypeVariable.html" title="class or interface in javax.lang.model.type" class="external-link">TypeVariable</a>,<wbr><a href="AnnotatedTypeMirror.html" title="class in org.checkerframework.framework.type">AnnotatedTypeMirror</a>&gt;&nbsp;typeVarToTypeArgument,
  <a href="AnnotatedTypeMirror.html" title="class in org.checkerframework.framework.type">AnnotatedTypeMirror</a>&nbsp;type)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Given a mapping from type variable to its type argument, replace each instance of a type
- variable with the given type argument.</div>
+ variable with the given type argument itself, not a copy.</div>
 </div>
 </div>
 </div>
@@ -263,7 +270,16 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="AnnotatedTypeMirror.html" title="class in org.checkerframework.framework.type">AnnotatedTypeMirror</a></span>&nbsp;<span class="element-name">substituteWithoutCopyingTypeArguments</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.compiler/javax/lang/model/type/TypeVariable.html" title="class or interface in javax.lang.model.type" class="external-link">TypeVariable</a>,<wbr><a href="AnnotatedTypeMirror.html" title="class in org.checkerframework.framework.type">AnnotatedTypeMirror</a>&gt;&nbsp;typeVarToTypeArgument,
  <a href="AnnotatedTypeMirror.html" title="class in org.checkerframework.framework.type">AnnotatedTypeMirror</a>&nbsp;type)</span></div>
 <div class="block">Given a mapping from type variable to its type argument, replace each instance of a type
- variable with the given type argument.</div>
+ variable with the given type argument itself, not a copy.
+
+ <p>A use with a primary annotation, as <code>@Nullable T</code>, is replaced with a qualified copy
+ of the type argument that has the annotation of the use. Only the parts of the type argument
+ that a primary annotation is propagated to are copied: a type variable or wildcard and,
+ transitively, the bounds of those, and the alternatives of a union or intersection. The
+ components of a declared or array type, such as type arguments, are shared with the type
+ argument, as the type argument itself is shared by an unannotated use. So the type argument
+ is not changed, uses with different annotations get distinct copies, and uses with the same
+ annotations share one copy.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>typeVarToTypeArgument</code> - a mapping from type variable to its type argument</dd>
@@ -276,6 +292,27 @@ loadScripts(document, 'script');</script>
 <li><a href="#substituteTypeVariable(org.checkerframework.framework.type.AnnotatedTypeMirror,org.checkerframework.framework.type.AnnotatedTypeMirror.AnnotatedTypeVariable,boolean)"><code>substituteTypeVariable(AnnotatedTypeMirror, org.checkerframework.framework.type.AnnotatedTypeMirror.AnnotatedTypeVariable, boolean)</code></a></li>
 </ul>
 </dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="substituteInBoundsWithoutCopyingTypeArguments(java.util.Map,java.util.List)">
+<h3>substituteInBoundsWithoutCopyingTypeArguments</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">substituteInBoundsWithoutCopyingTypeArguments</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Map.html" title="class or interface in java.util" class="external-link">Map</a>&lt;<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.compiler/javax/lang/model/type/TypeVariable.html" title="class or interface in javax.lang.model.type" class="external-link">TypeVariable</a>,<wbr><a href="AnnotatedTypeMirror.html" title="class in org.checkerframework.framework.type">AnnotatedTypeMirror</a>&gt;&nbsp;typeVarToTypeArgument,
+ <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;? extends <a href="AnnotatedTypeMirror.html" title="class in org.checkerframework.framework.type">AnnotatedTypeMirror</a>&gt;&nbsp;types)</span></div>
+<div class="block">Replaces, in place, the bounds of each of <code>types</code> that is a type variable or wildcard
+ with those bounds with the type variables substituted as by <a href="#substituteWithoutCopyingTypeArguments(java.util.Map,org.checkerframework.framework.type.AnnotatedTypeMirror)"><code>substituteWithoutCopyingTypeArguments(java.util.Map&lt;javax.lang.model.type.TypeVariable, org.checkerframework.framework.type.AnnotatedTypeMirror&gt;, org.checkerframework.framework.type.AnnotatedTypeMirror)</code></a>. Other types in <code>types</code> are not changed.
+
+ <p>Use this method, rather than <a href="#substituteWithoutCopyingTypeArguments(java.util.Map,org.checkerframework.framework.type.AnnotatedTypeMirror)"><code>substituteWithoutCopyingTypeArguments(java.util.Map&lt;javax.lang.model.type.TypeVariable, org.checkerframework.framework.type.AnnotatedTypeMirror&gt;, org.checkerframework.framework.type.AnnotatedTypeMirror)</code></a> for each
+ bound, when the type arguments in <code>typeVarToTypeArgument</code> are among <code>types</code>, as
+ for the type variables of a declaration or fresh type variables in inference: the qualified
+ copy of such a type argument for an annotated use gets the bounds of the type argument only
+ after all of the bounds are substituted and set, so it does not depend on the order of <code>
+ types</code>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>typeVarToTypeArgument</code> - a mapping from type variable to its type argument</dd>
+<dd><code>types</code> - the types whose bounds to substitute</dd>
 </dl>
 </section>
 </li>

@@ -220,7 +220,7 @@ loadScripts(document, 'script');</script>
  parameter, its type; for a type parameter, one of its bounds. javac writes the positions of
  the type annotations of such a declaration within the written type, which the type of the
  element does not have, so the appliers do not apply them. Such a type is taken from its tree
- instead, by <code>TypeFromMemberVisitor</code> and by <a href="#apply(org.checkerframework.framework.type.AnnotatedTypeMirror,javax.lang.model.element.Element,org.checkerframework.framework.type.AnnotatedTypeFactory)"><code>apply(org.checkerframework.framework.type.AnnotatedTypeMirror, javax.lang.model.element.Element, org.checkerframework.framework.type.AnnotatedTypeFactory)</code></a>. See <a href="../../javacutil/TreeUtils.html#containsInnerClassNamedThroughSubclass(com.sun.source.tree.Tree)"><code>TreeUtils.containsInnerClassNamedThroughSubclass(com.sun.source.tree.Tree)</code></a>.</div>
+ instead, by <code>TypeFromMemberVisitor</code> and by <a href="#apply(org.checkerframework.framework.type.AnnotatedTypeMirror,javax.lang.model.element.Element,org.checkerframework.framework.type.AnnotatedTypeFactory)"><code>apply(org.checkerframework.framework.type.AnnotatedTypeMirror, javax.lang.model.element.Element, org.checkerframework.framework.type.AnnotatedTypeFactory)</code></a>. See <a href="../../javacutil/TreeUtils.html#containsInnerClassNamedThroughSubclass(com.sun.source.tree.Tree,javax.lang.model.element.TypeElement)"><code>TreeUtils.containsInnerClassNamedThroughSubclass(com.sun.source.tree.Tree, javax.lang.model.element.TypeElement)</code></a>.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>element</code> - a method, parameter, or type parameter</dd>

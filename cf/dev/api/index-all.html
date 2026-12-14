@@ -6533,6 +6533,10 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Check that the <a href="org/checkerframework/framework/test/TypecheckResult.html" title="class in org.checkerframework.framework.test"><code>TypecheckResult</code></a> did not fail.</div>
 </dd>
+<dt><a href="org/checkerframework/checker/test/junit/PolyResolverTest.html#checkResult(org.checkerframework.framework.test.TypecheckResult)" class="member-name-link">checkResult(TypecheckResult)</a> - Method in class org.checkerframework.checker.test.junit.<a href="org/checkerframework/checker/test/junit/PolyResolverTest.html" title="class in org.checkerframework.checker.test.junit">PolyResolverTest</a></dt>
+<dd>
+<div class="block">Check that the <a href="org/checkerframework/framework/test/TypecheckResult.html" title="class in org.checkerframework.framework.test"><code>TypecheckResult</code></a> did not fail.</div>
+</dd>
 <dt><a href="org/checkerframework/framework/test/junit/PuritySuggestionsTest.html#checkResult(org.checkerframework.framework.test.TypecheckResult)" class="member-name-link">checkResult(TypecheckResult)</a> - Method in class org.checkerframework.framework.test.junit.<a href="org/checkerframework/framework/test/junit/PuritySuggestionsTest.html" title="class in org.checkerframework.framework.test.junit">PuritySuggestionsTest</a></dt>
 <dd>
 <div class="block">Check that the <a href="org/checkerframework/framework/test/TypecheckResult.html" title="class in org.checkerframework.framework.test"><code>TypecheckResult</code></a> did not fail.</div>
@@ -7989,7 +7993,7 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Helper class for determining if a type contains an inference variable.</div>
 </dd>
-<dt><a href="org/checkerframework/javacutil/TreeUtils.html#containsInnerClassNamedThroughSubclass(com.sun.source.tree.Tree)" class="member-name-link">containsInnerClassNamedThroughSubclass(Tree)</a> - Static method in class org.checkerframework.javacutil.<a href="org/checkerframework/javacutil/TreeUtils.html" title="class in org.checkerframework.javacutil">TreeUtils</a></dt>
+<dt><a href="org/checkerframework/javacutil/TreeUtils.html#containsInnerClassNamedThroughSubclass(com.sun.source.tree.Tree,javax.lang.model.element.TypeElement)" class="member-name-link">containsInnerClassNamedThroughSubclass(Tree, TypeElement)</a> - Static method in class org.checkerframework.javacutil.<a href="org/checkerframework/javacutil/TreeUtils.html" title="class in org.checkerframework.javacutil">TreeUtils</a></dt>
 <dd>
 <div class="block">Returns true if <code>typeTree</code> names an inner member class through a subclass of the class
  that declares it, anywhere in the tree, as <code>Outer&lt;String&gt;.Sub&lt;String&gt;.Inner</code> for an
@@ -8743,6 +8747,11 @@ loadScripts(document, 'script');</script>
 <div class="block">Creates a <a href="org/checkerframework/dataflow/expression/JavaExpression.html" title="class in org.checkerframework.dataflow.expression"><code>JavaExpression</code></a> representing the exception thrown when parsing <code>
  expression</code>.</div>
 </dd>
+<dt><a href="org/checkerframework/framework/type/TypeVariableUseSubstitutionTest.html#createFactory()" class="member-name-link">createFactory()</a> - Static method in class org.checkerframework.framework.type.<a href="org/checkerframework/framework/type/TypeVariableUseSubstitutionTest.html" title="class in org.checkerframework.framework.type">TypeVariableUseSubstitutionTest</a></dt>
+<dd>
+<div class="block">Runs a checker on <code>TypeVariableUseSubstitutionTest.source()</code> so that its type factory can create the types of those
+ classes.</div>
+</dd>
 <dt><a href="org/checkerframework/framework/type/visitor/EquivalentAtmComboScannerVisitedTest.html#createFactory()" class="member-name-link">createFactory()</a> - Static method in class org.checkerframework.framework.type.visitor.<a href="org/checkerframework/framework/type/visitor/EquivalentAtmComboScannerVisitedTest.html" title="class in org.checkerframework.framework.type.visitor">EquivalentAtmComboScannerVisitedTest</a></dt>
 <dd>
 <div class="block">Runs a checker on a trivial class so that its type factory can create annotated types.</div>
@@ -8994,6 +9003,8 @@ loadScripts(document, 'script');</script>
 <dd>&nbsp;</dd>
 <dt><a href="org/checkerframework/checker/signedness/SignednessAnnotatedTypeFactory.html#createQualifierPolymorphism()" class="member-name-link">createQualifierPolymorphism()</a> - Method in class org.checkerframework.checker.signedness.<a href="org/checkerframework/checker/signedness/SignednessAnnotatedTypeFactory.html" title="class in org.checkerframework.checker.signedness">SignednessAnnotatedTypeFactory</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="org/checkerframework/checker/testchecker/polyresolver/PolyResolverAnnotatedTypeFactory.html#createQualifierPolymorphism()" class="member-name-link">createQualifierPolymorphism()</a> - Method in class org.checkerframework.checker.testchecker.polyresolver.<a href="org/checkerframework/checker/testchecker/polyresolver/PolyResolverAnnotatedTypeFactory.html" title="class in org.checkerframework.checker.testchecker.polyresolver">PolyResolverAnnotatedTypeFactory</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="org/checkerframework/framework/type/GenericAnnotatedTypeFactory.html#createQualifierPolymorphism()" class="member-name-link">createQualifierPolymorphism()</a> - Method in class org.checkerframework.framework.type.<a href="org/checkerframework/framework/type/GenericAnnotatedTypeFactory.html" title="class in org.checkerframework.framework.type">GenericAnnotatedTypeFactory</a></dt>
 <dd>
 <div class="block">Creates the <a href="org/checkerframework/framework/type/poly/QualifierPolymorphism.html" title="interface in org.checkerframework.framework.type.poly"><code>QualifierPolymorphism</code></a> instance which supports the QualifierPolymorphism
@@ -9176,6 +9187,8 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/checkerframework/checker/testchecker/ainfer/AinferTestAnnotatedTypeFactory.html#createSupportedTypeQualifiers()" class="member-name-link">createSupportedTypeQualifiers()</a> - Method in class org.checkerframework.checker.testchecker.ainfer.<a href="org/checkerframework/checker/testchecker/ainfer/AinferTestAnnotatedTypeFactory.html" title="class in org.checkerframework.checker.testchecker.ainfer">AinferTestAnnotatedTypeFactory</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="org/checkerframework/checker/testchecker/disbaruse/DisbarUseTypeFactory.html#createSupportedTypeQualifiers()" class="member-name-link">createSupportedTypeQualifiers()</a> - Method in class org.checkerframework.checker.testchecker.disbaruse.<a href="org/checkerframework/checker/testchecker/disbaruse/DisbarUseTypeFactory.html" title="class in org.checkerframework.checker.testchecker.disbaruse">DisbarUseTypeFactory</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="org/checkerframework/checker/testchecker/polyresolver/PolyResolverAnnotatedTypeFactory.html#createSupportedTypeQualifiers()" class="member-name-link">createSupportedTypeQualifiers()</a> - Method in class org.checkerframework.checker.testchecker.polyresolver.<a href="org/checkerframework/checker/testchecker/polyresolver/PolyResolverAnnotatedTypeFactory.html" title="class in org.checkerframework.checker.testchecker.polyresolver">PolyResolverAnnotatedTypeFactory</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="org/checkerframework/checker/units/UnitsAnnotatedTypeFactory.html#createSupportedTypeQualifiers()" class="member-name-link">createSupportedTypeQualifiers()</a> - Method in class org.checkerframework.checker.units.<a href="org/checkerframework/checker/units/UnitsAnnotatedTypeFactory.html" title="class in org.checkerframework.checker.units">UnitsAnnotatedTypeFactory</a></dt>
 <dd>&nbsp;</dd>
@@ -13112,6 +13125,13 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Finds the class with name <code>name</code> in a given package.</div>
 </dd>
+<dt><a href="org/checkerframework/javacutil/ElementUtils.html#findClassWithMember(javax.lang.model.element.TypeElement,javax.lang.model.element.TypeElement)" class="member-name-link">findClassWithMember(TypeElement, TypeElement)</a> - Static method in class org.checkerframework.javacutil.<a href="org/checkerframework/javacutil/ElementUtils.html" title="class in org.checkerframework.javacutil">ElementUtils</a></dt>
+<dd>
+<div class="block">Returns the class in which a simple name of the member class <code>memberClass</code>, used in the
+ body of <code>scope</code>, is found, as javac determines it: the innermost class among <code>
+ scope</code> and its lexically enclosing classes that is the class that declares <code>
+ memberClass</code> or a subclass of it.</div>
+</dd>
 <dt><a href="org/checkerframework/framework/test/TestUtilities.html#findComparisonFile(java.io.File)" class="member-name-link">findComparisonFile(File)</a> - Static method in class org.checkerframework.framework.test.<a href="org/checkerframework/framework/test/TestUtilities.html" title="class in org.checkerframework.framework.test">TestUtilities</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="org/checkerframework/javacutil/TypesUtils.html#findConcreteUpperBound(javax.lang.model.type.TypeMirror)" class="member-name-link">findConcreteUpperBound(TypeMirror)</a> - Static method in class org.checkerframework.javacutil.<a href="org/checkerframework/javacutil/TypesUtils.html" title="class in org.checkerframework.javacutil">TypesUtils</a></dt>
@@ -13800,6 +13820,12 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">If <code>typeMirror</code> is a wildcard, returns a fresh type variable that will be used as a
  captured type variable for it.</div>
+</dd>
+<dt><a href="org/checkerframework/framework/type/TypeVariableUseSubstitutionTest.html#freshTypeVariablesInEitherOrder()" class="member-name-link">freshTypeVariablesInEitherOrder()</a> - Method in class org.checkerframework.framework.type.<a href="org/checkerframework/framework/type/TypeVariableUseSubstitutionTest.html" title="class in org.checkerframework.framework.type">TypeVariableUseSubstitutionTest</a></dt>
+<dd>
+<div class="block">Substituting in the bounds of type variables that stand in for fresh type variables, as
+ inference does, gives the same result in either order: the qualified copy for <code>@H1S1 A</code>
+ in the bound of <code>B</code> refers to the fresh type variable for <code>B</code>, not to <code>B</code>.</div>
 </dd>
 <dt><a href="org/checkerframework/afu/scenelib/toys/FancyAnnotation.html#friends()" class="member-name-link">friends()</a> - Element in annotation interface org.checkerframework.afu.scenelib.toys.<a href="org/checkerframework/afu/scenelib/toys/FancyAnnotation.html" title="annotation interface in org.checkerframework.afu.scenelib.toys">FancyAnnotation</a></dt>
 <dd>&nbsp;</dd>
@@ -15791,6 +15817,11 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/checkerframework/javacutil/TreeUtils.html#getExplicitAnnotationTrees(java.util.List,com.sun.source.tree.Tree)" class="member-name-link">getExplicitAnnotationTrees(List&lt;? extends AnnotationTree&gt;, Tree)</a> - Static method in class org.checkerframework.javacutil.<a href="org/checkerframework/javacutil/TreeUtils.html" title="class in org.checkerframework.javacutil">TreeUtils</a></dt>
 <dd>
 <div class="block">Returns the annotations explicitly written on the given type.</div>
+</dd>
+<dt><a href="org/checkerframework/framework/type/AnnotatedTypeFactory.html#getExplicitConstructorReferenceAnnos(com.sun.source.tree.MemberReferenceTree)" class="member-name-link">getExplicitConstructorReferenceAnnos(MemberReferenceTree)</a> - Method in class org.checkerframework.framework.type.<a href="org/checkerframework/framework/type/AnnotatedTypeFactory.html" title="class in org.checkerframework.framework.type">AnnotatedTypeFactory</a></dt>
+<dd>
+<div class="block">Returns the annotations written on the constructed type of the constructor reference <code>
+ memberReferenceTree</code>, as <code>@A</code> in <code>@A C::new</code>, without defaults.</div>
 </dd>
 <dt><a href="org/checkerframework/framework/type/AnnotatedTypeFactory.html#getExplicitNewClassAnnos(com.sun.source.tree.NewClassTree)" class="member-name-link">getExplicitNewClassAnnos(NewClassTree)</a> - Method in class org.checkerframework.framework.type.<a href="org/checkerframework/framework/type/AnnotatedTypeFactory.html" title="class in org.checkerframework.framework.type">AnnotatedTypeFactory</a></dt>
 <dd>
@@ -18543,6 +18574,10 @@ loadScripts(document, 'script');</script>
 <dd>&nbsp;</dd>
 <dt><a href="org/checkerframework/checker/test/junit/ParseAllJdkTest.html#getTestDirs()" class="member-name-link">getTestDirs()</a> - Static method in class org.checkerframework.checker.test.junit.<a href="org/checkerframework/checker/test/junit/ParseAllJdkTest.html" title="class in org.checkerframework.checker.test.junit">ParseAllJdkTest</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="org/checkerframework/checker/test/junit/PolyResolverTest.html#getTestDirs()" class="member-name-link">getTestDirs()</a> - Static method in class org.checkerframework.checker.test.junit.<a href="org/checkerframework/checker/test/junit/PolyResolverTest.html" title="class in org.checkerframework.checker.test.junit">PolyResolverTest</a></dt>
+<dd>
+<div class="block">Returns the directories of the test files.</div>
+</dd>
 <dt><a href="org/checkerframework/checker/test/junit/RegexTest.html#getTestDirs()" class="member-name-link">getTestDirs()</a> - Static method in class org.checkerframework.checker.test.junit.<a href="org/checkerframework/checker/test/junit/RegexTest.html" title="class in org.checkerframework.checker.test.junit">RegexTest</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="org/checkerframework/checker/test/junit/ResourceLeakCustomIgnoredExceptionsTest.html#getTestDirs()" class="member-name-link">getTestDirs()</a> - Static method in class org.checkerframework.checker.test.junit.<a href="org/checkerframework/checker/test/junit/ResourceLeakCustomIgnoredExceptionsTest.html" title="class in org.checkerframework.checker.test.junit">ResourceLeakCustomIgnoredExceptionsTest</a></dt>
@@ -27906,6 +27941,11 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Creates a new MustCallVisitor.</div>
 </dd>
+<dt><a href="org/checkerframework/framework/type/TypeVariableUseSubstitutionTest.html#mutuallyRecursiveAnnotatedBounds()" class="member-name-link">mutuallyRecursiveAnnotatedBounds()</a> - Method in class org.checkerframework.framework.type.<a href="org/checkerframework/framework/type/TypeVariableUseSubstitutionTest.html" title="class in org.checkerframework.framework.type">TypeVariableUseSubstitutionTest</a></dt>
+<dd>
+<div class="block">The type of a class whose type parameters have mutually recursive, annotated bounds grows
+ linearly with the number of type parameters, and the annotated uses keep their annotations.</div>
+</dd>
 <dt><a href="org/checkerframework/afu/scenelib/toys/SimplerInterface.html#myField" class="member-name-link">myField</a> - Static variable in interface org.checkerframework.afu.scenelib.toys.<a href="org/checkerframework/afu/scenelib/toys/SimplerInterface.html" title="interface in org.checkerframework.afu.scenelib.toys">SimplerInterface</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="org/checkerframework/afu/scenelib/toys/FancyAnnotation.html#myInt()" class="member-name-link">myInt()</a> - Element in annotation interface org.checkerframework.afu.scenelib.toys.<a href="org/checkerframework/afu/scenelib/toys/FancyAnnotation.html" title="annotation interface in org.checkerframework.afu.scenelib.toys">FancyAnnotation</a></dt>
@@ -29546,6 +29586,8 @@ loadScripts(document, 'script');</script>
 <dd>&nbsp;</dd>
 <dt><a href="org/checkerframework/checker/testchecker/lubglb/package-summary.html">org.checkerframework.checker.testchecker.lubglb</a> - package org.checkerframework.checker.testchecker.lubglb</dt>
 <dd>&nbsp;</dd>
+<dt><a href="org/checkerframework/checker/testchecker/polyresolver/package-summary.html">org.checkerframework.checker.testchecker.polyresolver</a> - package org.checkerframework.checker.testchecker.polyresolver</dt>
+<dd>&nbsp;</dd>
 <dt><a href="org/checkerframework/checker/units/package-summary.html">org.checkerframework.checker.units</a> - package org.checkerframework.checker.units</dt>
 <dd>&nbsp;</dd>
 <dt><a href="org/checkerframework/checker/units/qual/package-summary.html">org.checkerframework.checker.units.qual</a> - package org.checkerframework.checker.units.qual</dt>
@@ -30639,6 +30681,32 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/checkerframework/checker/regex/RegexAnnotatedTypeFactory.html#POLYREGEX" class="member-name-link">POLYREGEX</a> - Variable in class org.checkerframework.checker.regex.<a href="org/checkerframework/checker/regex/RegexAnnotatedTypeFactory.html" title="class in org.checkerframework.checker.regex">RegexAnnotatedTypeFactory</a></dt>
 <dd>
 <div class="block">The @<a href="org/checkerframework/checker/regex/qual/PolyRegex.html" title="annotation interface in org.checkerframework.checker.regex.qual"><code>PolyRegex</code></a> annotation.</div>
+</dd>
+<dt><a href="org/checkerframework/checker/testchecker/polyresolver/PolyResolverAnnotatedTypeFactory.html" class="type-name-link" title="class in org.checkerframework.checker.testchecker.polyresolver">PolyResolverAnnotatedTypeFactory</a> - Class in <a href="org/checkerframework/checker/testchecker/polyresolver/package-summary.html">org.checkerframework.checker.testchecker.polyresolver</a></dt>
+<dd>
+<div class="block">The type factory of <a href="org/checkerframework/checker/testchecker/polyresolver/PolyResolverChecker.html" title="class in org.checkerframework.checker.testchecker.polyresolver"><code>PolyResolverChecker</code></a>.</div>
+</dd>
+<dt><a href="org/checkerframework/checker/testchecker/polyresolver/PolyResolverAnnotatedTypeFactory.html#%3Cinit%3E(org.checkerframework.common.basetype.BaseTypeChecker)" class="member-name-link">PolyResolverAnnotatedTypeFactory(BaseTypeChecker)</a> - Constructor for class org.checkerframework.checker.testchecker.polyresolver.<a href="org/checkerframework/checker/testchecker/polyresolver/PolyResolverAnnotatedTypeFactory.html" title="class in org.checkerframework.checker.testchecker.polyresolver">PolyResolverAnnotatedTypeFactory</a></dt>
+<dd>
+<div class="block">Creates a PolyResolverAnnotatedTypeFactory.</div>
+</dd>
+<dt><a href="org/checkerframework/checker/testchecker/polyresolver/PolyResolverChecker.html" class="type-name-link" title="class in org.checkerframework.checker.testchecker.polyresolver">PolyResolverChecker</a> - Class in <a href="org/checkerframework/checker/testchecker/polyresolver/package-summary.html">org.checkerframework.checker.testchecker.polyresolver</a></dt>
+<dd>
+<div class="block">A Tainting Checker whose qualifier polymorphism overrides only <code>
+ QualifierPolymorphism#resolve(AnnotatedExecutableType, AnnotatedExecutableType)</code>, to test that
+ such an override still runs for member references.</div>
+</dd>
+<dt><a href="org/checkerframework/checker/testchecker/polyresolver/PolyResolverChecker.html#%3Cinit%3E()" class="member-name-link">PolyResolverChecker()</a> - Constructor for class org.checkerframework.checker.testchecker.polyresolver.<a href="org/checkerframework/checker/testchecker/polyresolver/PolyResolverChecker.html" title="class in org.checkerframework.checker.testchecker.polyresolver">PolyResolverChecker</a></dt>
+<dd>
+<div class="block">Creates a PolyResolverChecker.</div>
+</dd>
+<dt><a href="org/checkerframework/checker/test/junit/PolyResolverTest.html" class="type-name-link" title="class in org.checkerframework.checker.test.junit">PolyResolverTest</a> - Class in <a href="org/checkerframework/checker/test/junit/package-summary.html">org.checkerframework.checker.test.junit</a></dt>
+<dd>
+<div class="block">Tests that an override of the two-argument resolve of qualifier polymorphism still runs.</div>
+</dd>
+<dt><a href="org/checkerframework/checker/test/junit/PolyResolverTest.html#%3Cinit%3E(java.util.List)" class="member-name-link">PolyResolverTest(List&lt;File&gt;)</a> - Constructor for class org.checkerframework.checker.test.junit.<a href="org/checkerframework/checker/test/junit/PolyResolverTest.html" title="class in org.checkerframework.checker.test.junit">PolyResolverTest</a></dt>
+<dd>
+<div class="block">Create a PolyResolverTest.</div>
 </dd>
 <dt><a href="org/checkerframework/checker/index/qual/PolySameLen.html" class="type-name-link" title="annotation interface in org.checkerframework.checker.index.qual">PolySameLen</a> - Annotation Interface in <a href="org/checkerframework/checker/index/qual/package-summary.html">org.checkerframework.checker.index.qual</a></dt>
 <dd>
@@ -33439,6 +33507,12 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Resolve all inference variables mentioned in any bound.</div>
 </dd>
+<dt><a href="org/checkerframework/framework/type/poly/AbstractQualifierPolymorphism.html#resolve(com.sun.source.tree.MemberReferenceTree,org.checkerframework.framework.type.AnnotatedTypeMirror.AnnotatedExecutableType,org.checkerframework.framework.type.AnnotatedTypeMirror.AnnotatedExecutableType)" class="member-name-link">resolve(MemberReferenceTree, AnnotatedTypeMirror.AnnotatedExecutableType, AnnotatedTypeMirror.AnnotatedExecutableType)</a> - Method in class org.checkerframework.framework.type.poly.<a href="org/checkerframework/framework/type/poly/AbstractQualifierPolymorphism.html" title="class in org.checkerframework.framework.type.poly">AbstractQualifierPolymorphism</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="org/checkerframework/framework/type/poly/QualifierPolymorphism.html#resolve(com.sun.source.tree.MemberReferenceTree,org.checkerframework.framework.type.AnnotatedTypeMirror.AnnotatedExecutableType,org.checkerframework.framework.type.AnnotatedTypeMirror.AnnotatedExecutableType)" class="member-name-link">resolve(MemberReferenceTree, AnnotatedTypeMirror.AnnotatedExecutableType, AnnotatedTypeMirror.AnnotatedExecutableType)</a> - Method in interface org.checkerframework.framework.type.poly.<a href="org/checkerframework/framework/type/poly/QualifierPolymorphism.html" title="interface in org.checkerframework.framework.type.poly">QualifierPolymorphism</a></dt>
+<dd>
+<div class="block">Resolves polymorphism annotations for the given type of the member reference <code>tree</code>.</div>
+</dd>
 <dt><a href="org/checkerframework/framework/type/poly/AbstractQualifierPolymorphism.html#resolve(com.sun.source.tree.MethodInvocationTree,org.checkerframework.framework.type.AnnotatedTypeMirror.AnnotatedExecutableType)" class="member-name-link">resolve(MethodInvocationTree, AnnotatedTypeMirror.AnnotatedExecutableType)</a> - Method in class org.checkerframework.framework.type.poly.<a href="org/checkerframework/framework/type/poly/AbstractQualifierPolymorphism.html" title="class in org.checkerframework.framework.type.poly">AbstractQualifierPolymorphism</a></dt>
 <dd>
 <div class="block">Resolves polymorphism annotations for the given type.</div>
@@ -34106,6 +34180,11 @@ loadScripts(document, 'script');</script>
  falls back to the default of <code>currentDir/tests</code>.</div>
 </dd>
 <dt><a href="org/checkerframework/checker/test/junit/ParseAllJdkTest.html#resolveTestDirectory()" class="member-name-link">resolveTestDirectory()</a> - Method in class org.checkerframework.checker.test.junit.<a href="org/checkerframework/checker/test/junit/ParseAllJdkTest.html" title="class in org.checkerframework.checker.test.junit">ParseAllJdkTest</a></dt>
+<dd>
+<div class="block">Resolves the test root directory from the optional <a href="org/checkerframework/framework/test/TestRootDirectory.html" title="annotation interface in org.checkerframework.framework.test"><code>TestRootDirectory</code></a> annotation or
+ falls back to the default of <code>currentDir/tests</code>.</div>
+</dd>
+<dt><a href="org/checkerframework/checker/test/junit/PolyResolverTest.html#resolveTestDirectory()" class="member-name-link">resolveTestDirectory()</a> - Method in class org.checkerframework.checker.test.junit.<a href="org/checkerframework/checker/test/junit/PolyResolverTest.html" title="class in org.checkerframework.checker.test.junit">PolyResolverTest</a></dt>
 <dd>
 <div class="block">Resolves the test root directory from the optional <a href="org/checkerframework/framework/test/TestRootDirectory.html" title="annotation interface in org.checkerframework.framework.test"><code>TestRootDirectory</code></a> annotation or
  falls back to the default of <code>currentDir/tests</code>.</div>
@@ -36963,6 +37042,11 @@ loadScripts(document, 'script');</script>
 <div class="block">Substitutes <code>freshTypeVariables</code> for <code>typeVariables</code> in the bounds of each type
  variable in <code>freshTypeVariables</code>, by side effect.</div>
 </dd>
+<dt><a href="org/checkerframework/framework/type/TypeVariableSubstitutor.html#substituteInBoundsWithoutCopyingTypeArguments(java.util.Map,java.util.List)" class="member-name-link">substituteInBoundsWithoutCopyingTypeArguments(Map&lt;TypeVariable, AnnotatedTypeMirror&gt;, List&lt;? extends AnnotatedTypeMirror&gt;)</a> - Method in class org.checkerframework.framework.type.<a href="org/checkerframework/framework/type/TypeVariableSubstitutor.html" title="class in org.checkerframework.framework.type">TypeVariableSubstitutor</a></dt>
+<dd>
+<div class="block">Replaces, in place, the bounds of each of <code>types</code> that is a type variable or wildcard
+ with those bounds with the type variables substituted as by <a href="org/checkerframework/framework/type/TypeVariableSubstitutor.html#substituteWithoutCopyingTypeArguments(java.util.Map,org.checkerframework.framework.type.AnnotatedTypeMirror)"><code>TypeVariableSubstitutor.substituteWithoutCopyingTypeArguments(java.util.Map&lt;javax.lang.model.type.TypeVariable, org.checkerframework.framework.type.AnnotatedTypeMirror&gt;, org.checkerframework.framework.type.AnnotatedTypeMirror)</code></a>.</div>
+</dd>
 <dt><a href="org/checkerframework/javacutil/TypesUtils.html#substituteMethodReturnType(javax.lang.model.element.Element,javax.lang.model.type.TypeMirror,javax.annotation.processing.ProcessingEnvironment)" class="member-name-link">substituteMethodReturnType(Element, TypeMirror, ProcessingEnvironment)</a> - Static method in class org.checkerframework.javacutil.<a href="org/checkerframework/javacutil/TypesUtils.html" title="class in org.checkerframework.javacutil">TypesUtils</a></dt>
 <dd>
 <div class="block">Returns the return type of a method, given the receiver of the method call.</div>
@@ -36976,7 +37060,7 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/checkerframework/framework/type/TypeVariableSubstitutor.html#substituteWithoutCopyingTypeArguments(java.util.Map,org.checkerframework.framework.type.AnnotatedTypeMirror)" class="member-name-link">substituteWithoutCopyingTypeArguments(Map&lt;TypeVariable, AnnotatedTypeMirror&gt;, AnnotatedTypeMirror)</a> - Method in class org.checkerframework.framework.type.<a href="org/checkerframework/framework/type/TypeVariableSubstitutor.html" title="class in org.checkerframework.framework.type">TypeVariableSubstitutor</a></dt>
 <dd>
 <div class="block">Given a mapping from type variable to its type argument, replace each instance of a type
- variable with the given type argument.</div>
+ variable with the given type argument itself, not a copy.</div>
 </dd>
 <dt><a href="org/checkerframework/afu/annotator/Source.html#substring(int,int)" class="member-name-link">substring(int, int)</a> - Method in class org.checkerframework.afu.annotator.<a href="org/checkerframework/afu/annotator/Source.html" title="class in org.checkerframework.afu.annotator">Source</a></dt>
 <dd>&nbsp;</dd>
@@ -40093,6 +40177,12 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Type variable for which the instantiation of this variable is a type argument,</div>
 </dd>
+<dt><a href="org/checkerframework/framework/type/TypeVariableUseSubstitutionTest.html#typeVariableArgument()" class="member-name-link">typeVariableArgument()</a> - Method in class org.checkerframework.framework.type.<a href="org/checkerframework/framework/type/TypeVariableUseSubstitutionTest.html" title="class in org.checkerframework.framework.type">TypeVariableUseSubstitutionTest</a></dt>
+<dd>
+<div class="block">Substituting a type variable argument for differently annotated uses leaves the argument
+ unchanged and gives each use a distinct copy with its annotation, which shares the components
+ of the argument.</div>
+</dd>
 <dt><a href="org/checkerframework/framework/util/typeinference8/types/Variable.html#typeVariableJava" class="member-name-link">typeVariableJava</a> - Variable in class org.checkerframework.framework.util.typeinference8.types.<a href="org/checkerframework/framework/util/typeinference8/types/Variable.html" title="class in org.checkerframework.framework.util.typeinference8.types">Variable</a></dt>
 <dd>
 <div class="block">Type variable for which the instantiation of this variable is a type argument,</div>
@@ -40115,6 +40205,15 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Visitor that makes the substitution.</div>
 </dd>
+<dt><a href="org/checkerframework/framework/type/TypeVariableUseSubstitutionTest.html" class="type-name-link" title="class in org.checkerframework.framework.type">TypeVariableUseSubstitutionTest</a> - Class in <a href="org/checkerframework/framework/type/package-summary.html">org.checkerframework.framework.type</a></dt>
+<dd>
+<div class="block">Tests the substitution of annotated type variable uses by <a href="org/checkerframework/framework/type/TypeVariableSubstitutor.html#substituteWithoutCopyingTypeArguments(java.util.Map,org.checkerframework.framework.type.AnnotatedTypeMirror)"><code>TypeVariableSubstitutor.substituteWithoutCopyingTypeArguments(java.util.Map&lt;javax.lang.model.type.TypeVariable, org.checkerframework.framework.type.AnnotatedTypeMirror&gt;, org.checkerframework.framework.type.AnnotatedTypeMirror)</code></a> and <a href="org/checkerframework/framework/type/AnnotatedTypeMirror.AnnotatedDeclaredType.html#asUse()"><code>AnnotatedTypeMirror.AnnotatedDeclaredType.asUse()</code></a>: an annotated use keeps its annotations, the type argument and
+ differently annotated uses are not changed, and the components of the type argument are shared,
+ so the size of the type of a class whose type parameters have mutually recursive, annotated
+ bounds grows linearly with the number of type parameters.</div>
+</dd>
+<dt><a href="org/checkerframework/framework/type/TypeVariableUseSubstitutionTest.html#%3Cinit%3E()" class="member-name-link">TypeVariableUseSubstitutionTest()</a> - Constructor for class org.checkerframework.framework.type.<a href="org/checkerframework/framework/type/TypeVariableUseSubstitutionTest.html" title="class in org.checkerframework.framework.type">TypeVariableUseSubstitutionTest</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="org/checkerframework/framework/type/AnnotatedTypeFactory.html#typeVarSubstitutor" class="member-name-link">typeVarSubstitutor</a> - Variable in class org.checkerframework.framework.type.<a href="org/checkerframework/framework/type/AnnotatedTypeFactory.html" title="class in org.checkerframework.framework.type">AnnotatedTypeFactory</a></dt>
 <dd>
 <div class="block">Provides utility method to substitute arguments for their type variables.</div>
@@ -46150,6 +46249,11 @@ the order they are declared.</div>
 </dd>
 <dt><a href="org/checkerframework/framework/util/AtmCombo.html#WILDCARD_WILDCARD" class="member-name-link">WILDCARD_WILDCARD</a> - Enum constant in enum class org.checkerframework.framework.util.<a href="org/checkerframework/framework/util/AtmCombo.html" title="enum class in org.checkerframework.framework.util">AtmCombo</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="org/checkerframework/framework/type/TypeVariableUseSubstitutionTest.html#wildcardArgument()" class="member-name-link">wildcardArgument()</a> - Method in class org.checkerframework.framework.type.<a href="org/checkerframework/framework/type/TypeVariableUseSubstitutionTest.html" title="class in org.checkerframework.framework.type">TypeVariableUseSubstitutionTest</a></dt>
+<dd>
+<div class="block">Substituting a wildcard argument for an annotated use leaves the argument unchanged and gives
+ the use a copy with its annotation.</div>
+</dd>
 <dt><a href="org/checkerframework/javacutil/TypesUtils.html#wildcardToTypeParam(com.sun.tools.javac.code.Type.WildcardType)" class="member-name-link">wildcardToTypeParam(Type.WildcardType)</a> - Static method in class org.checkerframework.javacutil.<a href="org/checkerframework/javacutil/TypesUtils.html" title="class in org.checkerframework.javacutil">TypesUtils</a></dt>
 <dd>
 <div class="block">Returns the type parameter for this wildcard from the underlying type's bound field.</div>

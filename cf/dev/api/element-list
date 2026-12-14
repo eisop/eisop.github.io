@@ -84,6 +84,7 @@ org.checkerframework.checker.testchecker.ainfer.qual
 org.checkerframework.checker.testchecker.disbaruse
 org.checkerframework.checker.testchecker.disbaruse.qual
 org.checkerframework.checker.testchecker.lubglb
+org.checkerframework.checker.testchecker.polyresolver
 org.checkerframework.checker.units
 org.checkerframework.checker.units.qual
 org.checkerframework.checker.units.util

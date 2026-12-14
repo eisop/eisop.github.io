@@ -335,8 +335,15 @@ loadScripts(document, 'script');</script>
 <div class="col-last even-row-color class-summary class-summary-tab2">
 <div class="block">TypeVariableSubstitutor replaces type variables from a declaration with arguments to its use.</div>
 </div>
-<div class="col-first odd-row-color class-summary class-summary-tab1"><a href="ViewpointAdapter.html" title="interface in org.checkerframework.framework.type">ViewpointAdapter</a></div>
-<div class="col-last odd-row-color class-summary class-summary-tab1">
+<div class="col-first odd-row-color class-summary class-summary-tab2"><a href="TypeVariableUseSubstitutionTest.html" title="class in org.checkerframework.framework.type">TypeVariableUseSubstitutionTest</a></div>
+<div class="col-last odd-row-color class-summary class-summary-tab2">
+<div class="block">Tests the substitution of annotated type variable uses by <a href="TypeVariableSubstitutor.html#substituteWithoutCopyingTypeArguments(java.util.Map,org.checkerframework.framework.type.AnnotatedTypeMirror)"><code>TypeVariableSubstitutor.substituteWithoutCopyingTypeArguments(java.util.Map&lt;javax.lang.model.type.TypeVariable, org.checkerframework.framework.type.AnnotatedTypeMirror&gt;, org.checkerframework.framework.type.AnnotatedTypeMirror)</code></a> and <a href="AnnotatedTypeMirror.AnnotatedDeclaredType.html#asUse()"><code>AnnotatedTypeMirror.AnnotatedDeclaredType.asUse()</code></a>: an annotated use keeps its annotations, the type argument and
+ differently annotated uses are not changed, and the components of the type argument are shared,
+ so the size of the type of a class whose type parameters have mutually recursive, annotated
+ bounds grows linearly with the number of type parameters.</div>
+</div>
+<div class="col-first even-row-color class-summary class-summary-tab1"><a href="ViewpointAdapter.html" title="interface in org.checkerframework.framework.type">ViewpointAdapter</a></div>
+<div class="col-last even-row-color class-summary class-summary-tab1">
 <div class="block">An interface for viewpoint adaptation.</div>
 </div>
 </div>

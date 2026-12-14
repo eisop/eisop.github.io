@@ -203,7 +203,8 @@ loadScripts(document, 'script');</script>
 <div class="block">Returns the set of kinds that represent classes.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static boolean</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#containsInnerClassNamedThroughSubclass(com.sun.source.tree.Tree)" class="member-name-link">containsInnerClassNamedThroughSubclass</a><wbr>(<a href="../checker/nullness/qual/Nullable.html" title="annotation interface in org.checkerframework.checker.nullness.qual">@Nullable</a> <a href="https://docs.oracle.com/en/java/javase/21/docs/api/jdk.compiler/com/sun/source/tree/Tree.html" title="class or interface in com.sun.source.tree" class="external-link">Tree</a>&nbsp;typeTree)</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#containsInnerClassNamedThroughSubclass(com.sun.source.tree.Tree,javax.lang.model.element.TypeElement)" class="member-name-link">containsInnerClassNamedThroughSubclass</a><wbr>(<a href="../checker/nullness/qual/Nullable.html" title="annotation interface in org.checkerframework.checker.nullness.qual">@Nullable</a> <a href="https://docs.oracle.com/en/java/javase/21/docs/api/jdk.compiler/com/sun/source/tree/Tree.html" title="class or interface in com.sun.source.tree" class="external-link">Tree</a>&nbsp;typeTree,
+ <a href="../checker/nullness/qual/Nullable.html" title="annotation interface in org.checkerframework.checker.nullness.qual">@Nullable</a> <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.compiler/javax/lang/model/element/TypeElement.html" title="class or interface in javax.lang.model.element" class="external-link">TypeElement</a>&nbsp;scope)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Returns true if <code>typeTree</code> names an inner member class through a subclass of the class
  that declares it, anywhere in the tree, as <code>Outer&lt;String&gt;.Sub&lt;String&gt;.Inner</code> for an
@@ -2935,19 +2936,27 @@ loadScripts(document, 'script');</script>
 </section>
 </li>
 <li>
-<section class="detail" id="containsInnerClassNamedThroughSubclass(com.sun.source.tree.Tree)">
+<section class="detail" id="containsInnerClassNamedThroughSubclass(com.sun.source.tree.Tree,javax.lang.model.element.TypeElement)">
 <h3>containsInnerClassNamedThroughSubclass</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">containsInnerClassNamedThroughSubclass</span><wbr><span class="parameters">(<a href="../checker/nullness/qual/Nullable.html" title="annotation interface in org.checkerframework.checker.nullness.qual">@Nullable</a> <a href="https://docs.oracle.com/en/java/javase/21/docs/api/jdk.compiler/com/sun/source/tree/Tree.html" title="class or interface in com.sun.source.tree" class="external-link">Tree</a>&nbsp;typeTree)</span></div>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">containsInnerClassNamedThroughSubclass</span><wbr><span class="parameters">(<a href="../checker/nullness/qual/Nullable.html" title="annotation interface in org.checkerframework.checker.nullness.qual">@Nullable</a> <a href="https://docs.oracle.com/en/java/javase/21/docs/api/jdk.compiler/com/sun/source/tree/Tree.html" title="class or interface in com.sun.source.tree" class="external-link">Tree</a>&nbsp;typeTree,
+ <a href="../checker/nullness/qual/Nullable.html" title="annotation interface in org.checkerframework.checker.nullness.qual">@Nullable</a> <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.compiler/javax/lang/model/element/TypeElement.html" title="class or interface in javax.lang.model.element" class="external-link">TypeElement</a>&nbsp;scope)</span></div>
 <div class="block">Returns true if <code>typeTree</code> names an inner member class through a subclass of the class
  that declares it, anywhere in the tree, as <code>Outer&lt;String&gt;.Sub&lt;String&gt;.Inner</code> for an
  <code>Inner</code> that is declared in a superclass <code>Super&lt;B&gt;</code> of <code>Outer&lt;X&gt;.Sub&lt;B&gt;</code>.
  javac gives such a tree the type of the declaring class, <code>Super&lt;String&gt;.Inner</code>, but
  writes the positions of the type annotations of a declaration of that type within the written
  type, which the type of the declaring class does not have. A static member class has no
- enclosing type, so naming it through a subclass does not change these positions.</div>
+ enclosing type, so naming it through a subclass does not change these positions.
+
+ <p>Also returns true for the simple name of an inner member class that is found in a subclass
+ of the class that declares it, as <code>Inner</code> in a subclass of <code>Outer&lt;@Anno String&gt;</code>:
+ javac's type <code>Outer&lt;String&gt;.Inner</code> lacks the annotations of the type arguments of the
+ superclass.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>typeTree</code> - a type tree, or null</dd>
+<dd><code>scope</code> - the class in whose body the names in <code>typeTree</code> are looked up (for a class
+     header, the class that encloses it), or null if unknown</dd>
 <dt>Returns:</dt>
 <dd>true if <code>typeTree</code> names an inner member class through a subclass of the class
      that declares it</dd>

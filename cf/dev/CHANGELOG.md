@@ -3,7 +3,7 @@
 <!-- markdownlint-disable no-duplicate-heading -->
 <!-- pyml disable no-duplicate-heading -->
 
-## Version 3.55.1-eisop2 (December 12, 2026)
+## Version 3.55.1-eisop2 (December 13, 2026)
 
 ### User-visible changes
 
@@ -510,12 +510,47 @@ operands members of a raw type but their type arguments are known, as for
 The SameLen Checker no longer crashes on `==` between a value of a type variable and another value,
 such as `t == "a"` where `t` has type `T extends String`.
 
+The Value and Index Checkers no longer crash on `x.length()` for `X extends String`, on `new int[x]`
+for `X extends Integer`, or on a comparison as `x == 'a'` for `X extends Character`, where `x` has a
+type-variable type without a Value qualifier. The result of `x.length()` and the length of
+`new int[x]` use the qualifier of the upper bound of the type variable.
+
 Capture conversion annotates the capture for a type parameter after the capture for the type
 parameter that is its declared bound, as the capture for `X` before that for `Y` for
 `Pair<? extends B, ? extends B>` with `Pair<X, Y extends X>`, also when the bounds are otherwise
 cyclic. In the other order the bound of the capture for `Y` was unannotated, and the Checker
 Framework crashed with a `NullPointerException` when it compared such types. Type argument
 inference no longer crashes for such captures over the capture of a `? super` wildcard.
+
+The type of an inner member class named in a subclass of the class that declares it, as `Inner`,
+`Inner.Deep<Integer>`, or `Sub.Inner` in `class Sub extends Outer<@Nullable String>`, now has the
+enclosing type `Outer<@Nullable String>`, with the annotations of the superclass, instead of
+`Outer<String>` with defaulted annotations or, for a generic member class such as `Deep`, the raw
+`Outer`. The Value and Index Checkers crashed on members of such a type, and other checkers missed
+errors or reported false positives for them.
+
+The explicit type arguments of a method or constructor invocation or of a method reference are now
+validated like other written types, as `Box<@Nullable String>` in `this.<Box<@Nullable String>>m()`
+for `Box<T extends @NonNull Object>`, which was accepted; this also reports other invalid types
+there, as conflicting qualifiers, also if the invoked method is skipped by `-AskipUses`. The explicit
+type arguments of a method reference are now checked against the bounds of the type parameters of
+the method, as `C::<@Nullable String>m` for `<U extends @NonNull Object>`, and the type before `::`,
+as `List<Box<@Nullable String>>::size`, is validated. A qualified type, as
+`Outer<Box<@Nullable String>>.Inner`, is validated with its enclosing type arguments also as an
+explicit type argument, before `::`, and in `instanceof`. For a constructor reference, as
+`@Tainted C::new`, the annotations written on the constructed type now instantiate the polymorphic
+qualifiers of the constructor, as for a `new` expression.
+
+The type of `this` in a field initializer or initializer block, and of `Outer.this` in an inner,
+anonymous or local class, keeps the annotations written on the uses of type variables in the bounds
+of the type parameters of the class, as `@Nullable E` in `F extends @Nullable E`. It lost them, so
+`Object label = this.content;` for a field `F content` was accepted, and an override of `toString()`
+in such a class got a false `override.receiver.invalid`.
+
+The bounds of a wildcard written in the target type of a cast are now checked against each other, as
+for `(List<@NonNull ? super @Nullable String>) o`, as they are for the same type elsewhere. That
+includes the bound of the type parameter as the implicit upper bound, as for
+`(Box<? super @Nullable String>) o` with `Box<T extends @NonNull Object>`.
 
 Type argument inference no longer crashes or reports a false `type.arguments.not.inferred` for a
 lambda or method reference that returns a nested upper-bounded wildcard, as
@@ -587,16 +622,27 @@ Removed the `TestUtilities` constants `IS_AT_LEAST_N_JVM` and `IS_AT_MOST_N_JVM`
 
 Removed `AnnotatedTypeFactory#order`, which capture conversion no longer uses.
 
+New method `ElementUtils.findClassWithMember` returns the class in which a simple name of a member
+class is found.
+
+New method `QualifierPolymorphism#resolve(MemberReferenceTree, AnnotatedExecutableType,
+AnnotatedExecutableType)` resolves polymorphic qualifiers of a member reference with the
+annotations written on the constructed type of a constructor reference. Its default implementation,
+and that of `AbstractQualifierPolymorphism`, calls the existing two-argument overload, so an override
+of that overload still runs. New method `AnnotatedTypeFactory#getExplicitConstructorReferenceAnnos`
+returns those annotations.
+
 ### Closed issues
 
 eisop#2390 eisop#2392 eisop#2393 eisop#2395 eisop#2396 eisop#2397 eisop#2398 eisop#2446 eisop#2555
-eisop#2691 eisop#2692 eisop#2693 eisop#2695 eisop#2720 eisop#2721 eisop#2730 eisop#2733 eisop#2735
-eisop#2736 eisop#2737 eisop#2738 eisop#2743 eisop#2748 eisop#2749 eisop#2751 eisop#2754 eisop#2755
-eisop#2756 eisop#2757 eisop#2758 eisop#2762 eisop#2765 eisop#2768 eisop#2771 eisop#2772 eisop#2775
-eisop#2776 eisop#2789 eisop#2790 eisop#2791 eisop#2804 eisop#2805 eisop#2806 eisop#2807 eisop#2813
-eisop#2814 eisop#2815 eisop#2816 eisop#2817 eisop#2818 eisop#2820 eisop#2822 eisop#2823 eisop#2826
-eisop#2827 eisop#2828 eisop#2830 eisop#2833 eisop#2837 eisop#2849 eisop#2852 eisop#2853 eisop#2864
-eisop#2870 eisop#2871 eisop#2873 eisop#2874 eisop#2875 eisop#2896
+eisop#2691 eisop#2692 eisop#2693 eisop#2695 eisop#2708 eisop#2720 eisop#2721 eisop#2722 eisop#2724
+eisop#2725 eisop#2730 eisop#2733 eisop#2735 eisop#2736 eisop#2737 eisop#2738 eisop#2743 eisop#2745
+eisop#2746 eisop#2748 eisop#2749 eisop#2751 eisop#2754 eisop#2755 eisop#2756 eisop#2757 eisop#2758
+eisop#2762 eisop#2765 eisop#2768 eisop#2771 eisop#2772 eisop#2775 eisop#2776 eisop#2789 eisop#2790
+eisop#2791 eisop#2804 eisop#2805 eisop#2806 eisop#2807 eisop#2813 eisop#2814 eisop#2815 eisop#2816
+eisop#2817 eisop#2818 eisop#2820 eisop#2822 eisop#2823 eisop#2826 eisop#2827 eisop#2828 eisop#2830
+eisop#2833 eisop#2837 eisop#2849 eisop#2852 eisop#2853 eisop#2860 eisop#2864 eisop#2870 eisop#2871
+eisop#2873 eisop#2874 eisop#2875 eisop#2877 eisop#2896 eisop#2900 eisop#2915 eisop#2916
 
 ## Version 3.55.1-eisop1 (November 24, 2026)
 
