@@ -409,11 +409,17 @@ loadScripts(document, 'script');</script>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected <a href="https://docs.oracle.com/en/java/javase/21/docs/api/jdk.compiler/com/sun/source/tree/VariableTree.html" title="class or interface in com.sun.source.tree" class="external-link">VariableTree</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#createEnhancedForLoopArrayVariable(com.sun.source.tree.ExpressionTree,javax.lang.model.element.VariableElement)" class="member-name-link">createEnhancedForLoopArrayVariable</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/jdk.compiler/com/sun/source/tree/ExpressionTree.html" title="class or interface in com.sun.source.tree" class="external-link">ExpressionTree</a>&nbsp;expression,
  <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.compiler/javax/lang/model/element/VariableElement.html" title="class or interface in javax.lang.model.element" class="external-link">VariableElement</a>&nbsp;variableElement)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Creates the declaration of the temporary variable that holds the array of an enhanced <code>
+ for</code> loop over an array.</div>
+</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected <a href="https://docs.oracle.com/en/java/javase/21/docs/api/jdk.compiler/com/sun/source/tree/VariableTree.html" title="class or interface in com.sun.source.tree" class="external-link">VariableTree</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#createEnhancedForLoopIteratorVariable(com.sun.source.tree.MethodInvocationTree,javax.lang.model.element.VariableElement)" class="member-name-link">createEnhancedForLoopIteratorVariable</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/jdk.compiler/com/sun/source/tree/MethodInvocationTree.html" title="class or interface in com.sun.source.tree" class="external-link">MethodInvocationTree</a>&nbsp;iteratorCall,
  <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.compiler/javax/lang/model/element/VariableElement.html" title="class or interface in javax.lang.model.element" class="external-link">VariableElement</a>&nbsp;variableElement)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Creates the declaration of the temporary variable that holds the iterator of an enhanced
+ <code>for</code> loop over an <code>Iterable</code>.</div>
+</div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected org.checkerframework.dataflow.cfg.builder.NodeWithExceptionsHolder</code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#extendWithClassNameNode(org.checkerframework.dataflow.cfg.node.ClassNameNode)" class="member-name-link">extendWithClassNameNode</a><wbr>(<a href="../node/ClassNameNode.html" title="class in org.checkerframework.dataflow.cfg.node">ClassNameNode</a>&nbsp;node)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
@@ -2023,6 +2029,15 @@ loadScripts(document, 'script');</script>
 <h3>createEnhancedForLoopIteratorVariable</h3>
 <div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/21/docs/api/jdk.compiler/com/sun/source/tree/VariableTree.html" title="class or interface in com.sun.source.tree" class="external-link">VariableTree</a></span>&nbsp;<span class="element-name">createEnhancedForLoopIteratorVariable</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/jdk.compiler/com/sun/source/tree/MethodInvocationTree.html" title="class or interface in com.sun.source.tree" class="external-link">MethodInvocationTree</a>&nbsp;iteratorCall,
  <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.compiler/javax/lang/model/element/VariableElement.html" title="class or interface in javax.lang.model.element" class="external-link">VariableElement</a>&nbsp;variableElement)</span></div>
+<div class="block">Creates the declaration of the temporary variable that holds the iterator of an enhanced
+ <code>for</code> loop over an <code>Iterable</code>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>iteratorCall</code> - the call of <code>iterator()</code> on the loop's expression</dd>
+<dd><code>variableElement</code> - the element of the loop variable</dd>
+<dt>Returns:</dt>
+<dd>the declaration of the temporary iterator variable</dd>
+</dl>
 </section>
 </li>
 <li>
@@ -2030,6 +2045,17 @@ loadScripts(document, 'script');</script>
 <h3>createEnhancedForLoopArrayVariable</h3>
 <div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/21/docs/api/jdk.compiler/com/sun/source/tree/VariableTree.html" title="class or interface in com.sun.source.tree" class="external-link">VariableTree</a></span>&nbsp;<span class="element-name">createEnhancedForLoopArrayVariable</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/jdk.compiler/com/sun/source/tree/ExpressionTree.html" title="class or interface in com.sun.source.tree" class="external-link">ExpressionTree</a>&nbsp;expression,
  <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.compiler/javax/lang/model/element/VariableElement.html" title="class or interface in javax.lang.model.element" class="external-link">VariableElement</a>&nbsp;variableElement)</span></div>
+<div class="block">Creates the declaration of the temporary variable that holds the array of an enhanced <code>
+ for</code> loop over an array. Its type is the type of <code>expression</code> or, for a type variable
+ or wildcard such as the capture of <code>? extends int[]</code>, its upper bound.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>expression</code> - the loop's expression, whose type is an array type or has one as its upper
+     bound</dd>
+<dd><code>variableElement</code> - the element of the loop variable</dd>
+<dt>Returns:</dt>
+<dd>the declaration of the temporary array variable</dd>
+</dl>
 </section>
 </li>
 <li>

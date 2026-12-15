@@ -114,9 +114,17 @@ loadScripts(document, 'script');</script>
 <div class="block">Returns the type variables in <code>typeVariables</code> that appear in <code>type</code>.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static boolean</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#hasAnyTypeVariable(java.util.Collection,javax.lang.model.type.TypeMirror)" class="member-name-link">hasAnyTypeVariable</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Collection.html" title="class or interface in java.util" class="external-link">Collection</a>&lt;? extends <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.compiler/javax/lang/model/type/TypeVariable.html" title="class or interface in javax.lang.model.type" class="external-link">TypeVariable</a>&gt;&nbsp;typeVariables,
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#hasAnyTypeVariable(java.util.Collection,java.util.Collection,javax.lang.model.type.TypeMirror)" class="member-name-link">hasAnyTypeVariable</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Collection.html" title="class or interface in java.util" class="external-link">Collection</a>&lt;? extends <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.compiler/javax/lang/model/type/TypeVariable.html" title="class or interface in javax.lang.model.type" class="external-link">TypeVariable</a>&gt;&nbsp;typeVariables,
+ <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Collection.html" title="class or interface in java.util" class="external-link">Collection</a>&lt;? extends <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.compiler/javax/lang/model/type/TypeVariable.html" title="class or interface in javax.lang.model.type" class="external-link">TypeVariable</a>&gt;&nbsp;leaves,
  <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.compiler/javax/lang/model/type/TypeMirror.html" title="class or interface in javax.lang.model.type" class="external-link">TypeMirror</a>&nbsp;type)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Returns true if <code>type</code> contains any of the type variables in <code>typeVariables</code>, not
+ counting those that appear only in the bounds of a type variable in <code>leaves</code>.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#hasAnyTypeVariable(java.util.Collection,javax.lang.model.type.TypeMirror)" class="member-name-link">hasAnyTypeVariable</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Collection.html" title="class or interface in java.util" class="external-link">Collection</a>&lt;? extends <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.compiler/javax/lang/model/type/TypeVariable.html" title="class or interface in javax.lang.model.type" class="external-link">TypeVariable</a>&gt;&nbsp;typeVariables,
+ <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.compiler/javax/lang/model/type/TypeMirror.html" title="class or interface in javax.lang.model.type" class="external-link">TypeMirror</a>&nbsp;type)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Returns true if <code>type</code> contains any of the type variables in <code>typeVariables</code>.</div>
 </div>
 </div>
@@ -148,6 +156,27 @@ loadScripts(document, 'script');</script>
 <dd><code>type</code> - a type to check</dd>
 <dt>Returns:</dt>
 <dd>true if <code>type</code> contains any of the type variables in <code>typeVariables</code></dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="hasAnyTypeVariable(java.util.Collection,java.util.Collection,javax.lang.model.type.TypeMirror)">
+<h3>hasAnyTypeVariable</h3>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">hasAnyTypeVariable</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Collection.html" title="class or interface in java.util" class="external-link">Collection</a>&lt;? extends <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.compiler/javax/lang/model/type/TypeVariable.html" title="class or interface in javax.lang.model.type" class="external-link">TypeVariable</a>&gt;&nbsp;typeVariables,
+ <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Collection.html" title="class or interface in java.util" class="external-link">Collection</a>&lt;? extends <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.compiler/javax/lang/model/type/TypeVariable.html" title="class or interface in javax.lang.model.type" class="external-link">TypeVariable</a>&gt;&nbsp;leaves,
+ <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.compiler/javax/lang/model/type/TypeMirror.html" title="class or interface in javax.lang.model.type" class="external-link">TypeMirror</a>&nbsp;type)</span></div>
+<div class="block">Returns true if <code>type</code> contains any of the type variables in <code>typeVariables</code>, not
+ counting those that appear only in the bounds of a type variable in <code>leaves</code>. A type
+ variable in both collections counts where it appears itself. Type variables are compared with
+ <a href="../../../../javacutil/TypesUtils.html#areSame(javax.lang.model.type.TypeVariable,javax.lang.model.type.TypeVariable)"><code>TypesUtils.areSame(javax.lang.model.type.TypeVariable, javax.lang.model.type.TypeVariable)</code></a>, so an annotated use of a type variable is that type variable.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>typeVariables</code> - a collection of type variables</dd>
+<dd><code>leaves</code> - type variables whose bounds are not searched</dd>
+<dd><code>type</code> - a type to check</dd>
+<dt>Returns:</dt>
+<dd>true if <code>type</code> contains any of the type variables in <code>typeVariables</code>,
+     other than in the bounds of <code>leaves</code></dd>
 </dl>
 </section>
 </li>

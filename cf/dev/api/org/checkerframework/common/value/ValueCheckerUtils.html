@@ -242,7 +242,8 @@ loadScripts(document, 'script');</script>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>anno</code> - the annotation that contains values</dd>
-<dd><code>castTo</code> - the unannotated type that is casted to</dd>
+<dd><code>castTo</code> - the unannotated type that is casted to; a type variable, wildcard, or
+     intersection type stands for the boxed primitive type among its bounds (see <a href="../../javacutil/TypesUtils.html#boxedPrimitiveBound(javax.lang.model.type.TypeMirror)"><code>TypesUtils.boxedPrimitiveBound(javax.lang.model.type.TypeMirror)</code></a>)</dd>
 <dd><code>isUnsigned</code> - true if the type being casted to is unsigned</dd>
 <dd><code>atypeFactory</code> - the type factory</dd>
 <dt>Returns:</dt>

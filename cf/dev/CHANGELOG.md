@@ -3,7 +3,7 @@
 <!-- markdownlint-disable no-duplicate-heading -->
 <!-- pyml disable no-duplicate-heading -->
 
-## Version 3.55.1-eisop2 (December 13, 2026)
+## Version 3.55.1-eisop2 (December 15, 2026)
 
 ### User-visible changes
 
@@ -515,6 +515,15 @@ for `X extends Integer`, or on a comparison as `x == 'a'` for `X extends Charact
 type-variable type without a Value qualifier. The result of `x.length()` and the length of
 `new int[x]` use the qualifier of the upper bound of the type variable.
 
+They also no longer crash on an operand of a type-variable type with a primary Value annotation, as
+`x + 1` or `new int[x]` for `@IntVal(3) X x` and `<X extends Integer>`: its values are converted
+through the boxed primitive bound of the type variable, as javac unboxes such an operand, and the
+Index Checker no longer crashes on an invalid `@IntRange` on such an operand. No checker crashes
+anymore on a conditional expression of a boxed type with an operand of a type-variable type, as
+`b ? x : null` for `X extends Integer`, on a logical operator such as `r &= x` for
+`X extends Boolean`, or on an array access or enhanced `for` loop through a captured type variable
+bounded by an array type.
+
 Capture conversion annotates the capture for a type parameter after the capture for the type
 parameter that is its declared bound, as the capture for `X` before that for `Y` for
 `Pair<? extends B, ? extends B>` with `Pair<X, Y extends X>`, also when the bounds are otherwise
@@ -552,6 +561,11 @@ for `(List<@NonNull ? super @Nullable String>) o`, as they are for the same type
 includes the bound of the type parameter as the implicit upper bound, as for
 `(Box<? super @Nullable String>) o` with `Box<T extends @NonNull Object>`.
 
+The annotations written in the explicit type arguments of a method or constructor invocation are now
+checked as elsewhere, as `from.greater.than.to` for `this.<@IntRange(from = 10, to = 0) Integer>m()`,
+`anno.on.irrelevant` for `this.<@Unsigned String>m()`, and `guardsatisfied.location.disallowed` for
+`new <@GuardSatisfied Object>C()`.
+
 Type argument inference no longer crashes or reports a false `type.arguments.not.inferred` for a
 lambda or method reference that returns a nested upper-bounded wildcard, as
 `Box<? extends Box<? extends B>>`, when `B` is inferred as the capture of a `? super` wildcard. Type
@@ -564,6 +578,38 @@ the analysis of the equivalent lambda establishes the precondition, or where the
 interface method has a precondition that implies it. The Lock Checker reports a method reference to
 a `@Holding` method with this key, too, instead of `contracts.precondition.not.satisfied`.
 
+The Value and Index Checkers no longer crash with "Invalid Range" for an `@IntRange` whose `from` is
+greater than its `to` on a non-integral type, as an unbounded wildcard in
+`List<@IntRange(from = 10, to = 0) ?>`, an unbounded type variable, `Number` or `Object`; they report
+`from.greater.than.to`, as elsewhere.
+
+An invalid type is reported once instead of once per check that looks at it: in a cast or class
+instance creation that is the value of an assignment, argument, `return`, conditional operand,
+lambda body, or `switch` expression result; in the variable of an enhanced `for` loop or `instanceof`
+pattern; and in a method return type, which was reported again for every `return` statement. The
+Interning Checker likewise reports `interned.object.creation` once for an object creation that is
+the value of an assignment, argument, or `return`.
+
+Type argument inference no longer crashes for a diamond or generic method invocation that is an
+argument of a generic method and has an erased generic method or constructor invocation as an
+argument, such as `id(new Gen<>(rb.gm(id("x")), "y"))` for a raw `rb`.
+
+Type argument inference no longer crashes for a wildcard type argument `? extends B` of a type
+parameter bounded by another type parameter, as in `Pair<X, Y extends X>`, where `B` is the capture
+of `? super Integer`.
+
+An annotation on a use of a type variable in the bound of a type parameter, as `@Nullable T` in
+`U extends Pair<T, @Nullable T>`, no longer applies to the other uses of `T` in that bound, and the
+capture of a wildcard type argument for `U` keeps it. This removes false positives and reports
+errors that were missed, such as a dereference of `c.get().second` for a `Cap<?, ?> c`.
+
+An explicit type argument that is not a valid type, as one with conflicting annotations, is no
+longer also reported as outside the bound of its type parameter.
+
+The explicit type arguments of a method reference with a raw type before `::`, as
+`C::<@Nullable String>m`, are checked against the bounds of the method's type parameters that refer
+to no type parameter of the class.
+
 ### Implementation details
 
 In the control flow graph, the guard of a `case` follows the `CaseNode`, which tests only the
@@ -573,6 +619,12 @@ are tested, and a node that throws a `MatchException` follows it.
 
 `BaseTypeVisitor#skipMethodReferenceReceiverSubtypeCheck` is the counterpart of
 `skipReceiverSubtypeCheck` for the receiver of a method reference.
+
+`BaseTypeVisitor#validateTypeOf` validates the type of a tree at most once per compilation unit and
+returns the earlier result for a later call on the same tree. A checker that reports additional
+errors when validating a type should override the new method
+`BaseTypeVisitor#validateTypeOfUncached` instead, so that those errors are also reported once; an
+override must not depend on the visitor's current path.
 
 `Resolver#findMethod` has an overload that can also find a method that is applicable by
 variable-arity invocation.
@@ -642,7 +694,8 @@ eisop#2762 eisop#2765 eisop#2768 eisop#2771 eisop#2772 eisop#2775 eisop#2776 eis
 eisop#2791 eisop#2804 eisop#2805 eisop#2806 eisop#2807 eisop#2813 eisop#2814 eisop#2815 eisop#2816
 eisop#2817 eisop#2818 eisop#2820 eisop#2822 eisop#2823 eisop#2826 eisop#2827 eisop#2828 eisop#2830
 eisop#2833 eisop#2837 eisop#2849 eisop#2852 eisop#2853 eisop#2860 eisop#2864 eisop#2870 eisop#2871
-eisop#2873 eisop#2874 eisop#2875 eisop#2877 eisop#2896 eisop#2900 eisop#2915 eisop#2916
+eisop#2873 eisop#2874 eisop#2875 eisop#2877 eisop#2893 eisop#2896 eisop#2900 eisop#2904 eisop#2911
+eisop#2913 eisop#2915 eisop#2916 eisop#2921 eisop#2922 eisop#2939 eisop#2940 eisop#2941
 
 ## Version 3.55.1-eisop1 (November 24, 2026)
 

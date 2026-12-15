@@ -7510,6 +7510,11 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">CompilationResult represents the output of the compiler after it is run.</div>
 </dd>
+<dt><a href="org/checkerframework/framework/util/typeinference8/types/ContainsInferenceVariableTest.html#compile()" class="member-name-link">compile()</a> - Method in class org.checkerframework.framework.util.typeinference8.types.<a href="org/checkerframework/framework/util/typeinference8/types/ContainsInferenceVariableTest.html" title="class in org.checkerframework.framework.util.typeinference8.types">ContainsInferenceVariableTest</a></dt>
+<dd>
+<div class="block">Compiles <code>class Gen&lt;T&gt; { &lt;U extends T, V extends U, W extends @A U&gt; void m() {} }</code> and
+ sets the fields.</div>
+</dd>
 <dt><a href="org/checkerframework/framework/test/TypecheckExecutor.html#compile(org.checkerframework.framework.test.TestConfiguration)" class="member-name-link">compile(TestConfiguration)</a> - Method in class org.checkerframework.framework.test.<a href="org/checkerframework/framework/test/TypecheckExecutor.html" title="class in org.checkerframework.framework.test">TypecheckExecutor</a></dt>
 <dd>
 <div class="block">Using the settings from the input configuration, compile all source files in the
@@ -7993,6 +7998,12 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Helper class for determining if a type contains an inference variable.</div>
 </dd>
+<dt><a href="org/checkerframework/framework/util/typeinference8/types/ContainsInferenceVariableTest.html" class="type-name-link" title="class in org.checkerframework.framework.util.typeinference8.types">ContainsInferenceVariableTest</a> - Class in <a href="org/checkerframework/framework/util/typeinference8/types/package-summary.html">org.checkerframework.framework.util.typeinference8.types</a></dt>
+<dd>
+<div class="block">Tests for <a href="org/checkerframework/framework/util/typeinference8/types/ContainsInferenceVariable.html#hasAnyTypeVariable(java.util.Collection,java.util.Collection,javax.lang.model.type.TypeMirror)"><code>ContainsInferenceVariable.hasAnyTypeVariable(java.util.Collection, java.util.Collection, TypeMirror)</code></a>.</div>
+</dd>
+<dt><a href="org/checkerframework/framework/util/typeinference8/types/ContainsInferenceVariableTest.html#%3Cinit%3E()" class="member-name-link">ContainsInferenceVariableTest()</a> - Constructor for class org.checkerframework.framework.util.typeinference8.types.<a href="org/checkerframework/framework/util/typeinference8/types/ContainsInferenceVariableTest.html" title="class in org.checkerframework.framework.util.typeinference8.types">ContainsInferenceVariableTest</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="org/checkerframework/javacutil/TreeUtils.html#containsInnerClassNamedThroughSubclass(com.sun.source.tree.Tree,javax.lang.model.element.TypeElement)" class="member-name-link">containsInnerClassNamedThroughSubclass(Tree, TypeElement)</a> - Static method in class org.checkerframework.javacutil.<a href="org/checkerframework/javacutil/TreeUtils.html" title="class in org.checkerframework.javacutil">TreeUtils</a></dt>
 <dd>
 <div class="block">Returns true if <code>typeTree</code> names an inner member class through a subclass of the class
@@ -8726,11 +8737,17 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/checkerframework/framework/flow/CFAnalysis.html#createEmptyStore(boolean)" class="member-name-link">createEmptyStore(boolean)</a> - Method in class org.checkerframework.framework.flow.<a href="org/checkerframework/framework/flow/CFAnalysis.html" title="class in org.checkerframework.framework.flow">CFAnalysis</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="org/checkerframework/dataflow/cfg/builder/CFGTranslationPhaseOne.html#createEnhancedForLoopArrayVariable(com.sun.source.tree.ExpressionTree,javax.lang.model.element.VariableElement)" class="member-name-link">createEnhancedForLoopArrayVariable(ExpressionTree, VariableElement)</a> - Method in class org.checkerframework.dataflow.cfg.builder.<a href="org/checkerframework/dataflow/cfg/builder/CFGTranslationPhaseOne.html" title="class in org.checkerframework.dataflow.cfg.builder">CFGTranslationPhaseOne</a></dt>
-<dd>&nbsp;</dd>
+<dd>
+<div class="block">Creates the declaration of the temporary variable that holds the array of an enhanced <code>
+ for</code> loop over an array.</div>
+</dd>
 <dt><a href="org/checkerframework/framework/flow/CFCFGBuilder.CFCFGTranslationPhaseOne.html#createEnhancedForLoopArrayVariable(com.sun.source.tree.ExpressionTree,javax.lang.model.element.VariableElement)" class="member-name-link">createEnhancedForLoopArrayVariable(ExpressionTree, VariableElement)</a> - Method in class org.checkerframework.framework.flow.<a href="org/checkerframework/framework/flow/CFCFGBuilder.CFCFGTranslationPhaseOne.html" title="class in org.checkerframework.framework.flow">CFCFGBuilder.CFCFGTranslationPhaseOne</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="org/checkerframework/dataflow/cfg/builder/CFGTranslationPhaseOne.html#createEnhancedForLoopIteratorVariable(com.sun.source.tree.MethodInvocationTree,javax.lang.model.element.VariableElement)" class="member-name-link">createEnhancedForLoopIteratorVariable(MethodInvocationTree, VariableElement)</a> - Method in class org.checkerframework.dataflow.cfg.builder.<a href="org/checkerframework/dataflow/cfg/builder/CFGTranslationPhaseOne.html" title="class in org.checkerframework.dataflow.cfg.builder">CFGTranslationPhaseOne</a></dt>
-<dd>&nbsp;</dd>
+<dd>
+<div class="block">Creates the declaration of the temporary variable that holds the iterator of an enhanced
+ <code>for</code> loop over an <code>Iterable</code>.</div>
+</dd>
 <dt><a href="org/checkerframework/framework/flow/CFCFGBuilder.CFCFGTranslationPhaseOne.html#createEnhancedForLoopIteratorVariable(com.sun.source.tree.MethodInvocationTree,javax.lang.model.element.VariableElement)" class="member-name-link">createEnhancedForLoopIteratorVariable(MethodInvocationTree, VariableElement)</a> - Method in class org.checkerframework.framework.flow.<a href="org/checkerframework/framework/flow/CFCFGBuilder.CFCFGTranslationPhaseOne.html" title="class in org.checkerframework.framework.flow">CFCFGBuilder.CFCFGTranslationPhaseOne</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="org/checkerframework/framework/type/DefaultTypeHierarchy.html#createEqualityComparer()" class="member-name-link">createEqualityComparer()</a> - Method in class org.checkerframework.framework.type.<a href="org/checkerframework/framework/type/DefaultTypeHierarchy.html" title="class in org.checkerframework.framework.type">DefaultTypeHierarchy</a></dt>
@@ -10712,6 +10729,10 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/checkerframework/common/value/ValueAnnotatedTypeFactory.html#doesNotMatchRegexValueElement" class="member-name-link">doesNotMatchRegexValueElement</a> - Variable in class org.checkerframework.common.value.<a href="org/checkerframework/common/value/ValueAnnotatedTypeFactory.html" title="class in org.checkerframework.common.value">ValueAnnotatedTypeFactory</a></dt>
 <dd>
 <div class="block">The value() element/field of a @DoesNotMatchRegex annotation.</div>
+</dd>
+<dt><a href="org/checkerframework/framework/util/typeinference8/types/ContainsInferenceVariableTest.html#doesNotSearchBoundsOfLeaves()" class="member-name-link">doesNotSearchBoundsOfLeaves()</a> - Method in class org.checkerframework.framework.util.typeinference8.types.<a href="org/checkerframework/framework/util/typeinference8/types/ContainsInferenceVariableTest.html" title="class in org.checkerframework.framework.util.typeinference8.types">ContainsInferenceVariableTest</a></dt>
+<dd>
+<div class="block">The bound of a leaf is not searched, whether or not the use of the leaf is annotated.</div>
 </dd>
 <dt><a href="org/checkerframework/framework/type/AnnotatedTypeFactory.html#doesUnannotatedForApplyToSubpackages(javax.lang.model.element.AnnotationMirror)" class="member-name-link">doesUnannotatedForApplyToSubpackages(AnnotationMirror)</a> - Method in class org.checkerframework.framework.type.<a href="org/checkerframework/framework/type/AnnotatedTypeFactory.html" title="class in org.checkerframework.framework.type">AnnotatedTypeFactory</a></dt>
 <dd>
@@ -13308,6 +13329,10 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/checkerframework/framework/test/TestUtilities.html#findRelativeNestedJavaFiles(java.lang.String,java.lang.String...)" class="member-name-link">findRelativeNestedJavaFiles(String, String...)</a> - Static method in class org.checkerframework.framework.test.<a href="org/checkerframework/framework/test/TestUtilities.html" title="class in org.checkerframework.framework.test">TestUtilities</a></dt>
 <dd>
 <div class="block">Find test java sources within <code>parent</code>.</div>
+</dd>
+<dt><a href="org/checkerframework/framework/util/typeinference8/types/ContainsInferenceVariableTest.html#findsSearchedLeaf()" class="member-name-link">findsSearchedLeaf()</a> - Method in class org.checkerframework.framework.util.typeinference8.types.<a href="org/checkerframework/framework/util/typeinference8/types/ContainsInferenceVariableTest.html" title="class in org.checkerframework.framework.util.typeinference8.types">ContainsInferenceVariableTest</a></dt>
+<dd>
+<div class="block">A type variable that is searched for and a leaf counts where it appears itself.</div>
 </dd>
 <dt><a href="org/checkerframework/framework/util/AnnotatedTypes.html#findTypeArguments(org.checkerframework.framework.type.AnnotatedTypeFactory,com.sun.source.tree.ExpressionTree,javax.lang.model.element.ExecutableElement,org.checkerframework.framework.type.AnnotatedTypeMirror.AnnotatedExecutableType,boolean)" class="member-name-link">findTypeArguments(AnnotatedTypeFactory, ExpressionTree, ExecutableElement, AnnotatedTypeMirror.AnnotatedExecutableType, boolean)</a> - Static method in class org.checkerframework.framework.util.<a href="org/checkerframework/framework/util/AnnotatedTypes.html" title="class in org.checkerframework.framework.util">AnnotatedTypes</a></dt>
 <dd>
@@ -20151,6 +20176,11 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Returns true if this type has a primary annotation that has the same annotation class as
  <code>a</code>.</div>
+</dd>
+<dt><a href="org/checkerframework/framework/util/typeinference8/types/ContainsInferenceVariable.html#hasAnyTypeVariable(java.util.Collection,java.util.Collection,javax.lang.model.type.TypeMirror)" class="member-name-link">hasAnyTypeVariable(Collection&lt;? extends TypeVariable&gt;, Collection&lt;? extends TypeVariable&gt;, TypeMirror)</a> - Static method in class org.checkerframework.framework.util.typeinference8.types.<a href="org/checkerframework/framework/util/typeinference8/types/ContainsInferenceVariable.html" title="class in org.checkerframework.framework.util.typeinference8.types">ContainsInferenceVariable</a></dt>
+<dd>
+<div class="block">Returns true if <code>type</code> contains any of the type variables in <code>typeVariables</code>, not
+ counting those that appear only in the bounds of a type variable in <code>leaves</code>.</div>
 </dd>
 <dt><a href="org/checkerframework/framework/util/typeinference8/types/ContainsInferenceVariable.html#hasAnyTypeVariable(java.util.Collection,javax.lang.model.type.TypeMirror)" class="member-name-link">hasAnyTypeVariable(Collection&lt;? extends TypeVariable&gt;, TypeMirror)</a> - Static method in class org.checkerframework.framework.util.typeinference8.types.<a href="org/checkerframework/framework/util/typeinference8/types/ContainsInferenceVariable.html" title="class in org.checkerframework.framework.util.typeinference8.types">ContainsInferenceVariable</a></dt>
 <dd>
@@ -35095,6 +35125,10 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Test if the bytecode offset to the start of the first scope/lifetime is defined.</div>
 </dd>
+<dt><a href="org/checkerframework/framework/util/typeinference8/types/ContainsInferenceVariableTest.html#searchesBoundsWithoutLeaves()" class="member-name-link">searchesBoundsWithoutLeaves()</a> - Method in class org.checkerframework.framework.util.typeinference8.types.<a href="org/checkerframework/framework/util/typeinference8/types/ContainsInferenceVariableTest.html" title="class in org.checkerframework.framework.util.typeinference8.types">ContainsInferenceVariableTest</a></dt>
+<dd>
+<div class="block">Without leaves, the search goes through the bound of <code>U</code> and finds <code>T</code>.</div>
+</dd>
 <dt><a href="org/checkerframework/checker/index/searchindex/SearchIndexAnnotatedTypeFactory.html" class="type-name-link" title="class in org.checkerframework.checker.index.searchindex">SearchIndexAnnotatedTypeFactory</a> - Class in <a href="org/checkerframework/checker/index/searchindex/package-summary.html">org.checkerframework.checker.index.searchindex</a></dt>
 <dd>
 <div class="block">The Search Index Checker is used to help type the results of calls to the JDK's binary search
@@ -41254,12 +41288,17 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Issue an error if <code>IntRange(from=x, to=y)</code> has <code>x&gt;y</code>.</div>
 </dd>
-<dt><a href="org/checkerframework/checker/interning/InterningVisitor.html#validateTypeOf(com.sun.source.tree.Tree)" class="member-name-link">validateTypeOf(Tree)</a> - Method in class org.checkerframework.checker.interning.<a href="org/checkerframework/checker/interning/InterningVisitor.html" title="class in org.checkerframework.checker.interning">InterningVisitor</a></dt>
-<dd>&nbsp;</dd>
 <dt><a href="org/checkerframework/common/basetype/BaseTypeVisitor.html#validateTypeOf(com.sun.source.tree.Tree)" class="member-name-link">validateTypeOf(Tree)</a> - Method in class org.checkerframework.common.basetype.<a href="org/checkerframework/common/basetype/BaseTypeVisitor.html" title="class in org.checkerframework.common.basetype">BaseTypeVisitor</a></dt>
 <dd>
 <div class="block">Returns true if the tree expressed by the passed type tree is a valid type, and emits an
  error if that is not the case (e.g.</div>
+</dd>
+<dt><a href="org/checkerframework/checker/interning/InterningVisitor.html#validateTypeOfUncached(com.sun.source.tree.Tree)" class="member-name-link">validateTypeOfUncached(Tree)</a> - Method in class org.checkerframework.checker.interning.<a href="org/checkerframework/checker/interning/InterningVisitor.html" title="class in org.checkerframework.checker.interning">InterningVisitor</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="org/checkerframework/common/basetype/BaseTypeVisitor.html#validateTypeOfUncached(com.sun.source.tree.Tree)" class="member-name-link">validateTypeOfUncached(Tree)</a> - Method in class org.checkerframework.common.basetype.<a href="org/checkerframework/common/basetype/BaseTypeVisitor.html" title="class in org.checkerframework.common.basetype">BaseTypeVisitor</a></dt>
+<dd>
+<div class="block">Validates the type of the tree as <a href="org/checkerframework/common/basetype/BaseTypeVisitor.html#validateTypeOf(com.sun.source.tree.Tree)"><code>BaseTypeVisitor.validateTypeOf(com.sun.source.tree.Tree)</code></a> does, without looking up an earlier
+ result.</div>
 </dd>
 <dt><a href="org/checkerframework/common/basetype/BaseTypeValidator.html#validateTypeParameterTargetLocations(org.checkerframework.framework.type.AnnotatedTypeMirror.AnnotatedTypeVariable,com.sun.source.tree.Tree)" class="member-name-link">validateTypeParameterTargetLocations(AnnotatedTypeMirror.AnnotatedTypeVariable, Tree)</a> - Method in class org.checkerframework.common.basetype.<a href="org/checkerframework/common/basetype/BaseTypeValidator.html" title="class in org.checkerframework.common.basetype">BaseTypeValidator</a></dt>
 <dd>
