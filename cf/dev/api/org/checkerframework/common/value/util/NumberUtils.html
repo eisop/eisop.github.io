@@ -114,7 +114,7 @@ loadScripts(document, 'script');</script>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Converts a <code>List&lt;A&gt;</code> to a <code>List&lt;B&gt;</code>, where A and B are numeric types.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;? extends <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Number.html" title="class or interface in java.lang" class="external-link">Number</a>&gt;</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="../../../checker/nullness/qual/Nullable.html" title="annotation interface in org.checkerframework.checker.nullness.qual">@Nullable</a> <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;? extends <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Number.html" title="class or interface in java.lang" class="external-link">Number</a>&gt;</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#castNumbers(javax.lang.model.type.TypeMirror,java.util.List)" class="member-name-link">castNumbers</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.compiler/javax/lang/model/type/TypeMirror.html" title="class or interface in javax.lang.model.type" class="external-link">TypeMirror</a>&nbsp;type,
  <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;? extends <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Number.html" title="class or interface in java.lang" class="external-link">Number</a>&gt;&nbsp;numbers)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
@@ -146,7 +146,7 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="castNumbers(javax.lang.model.type.TypeMirror,java.util.List)">
 <h3>castNumbers</h3>
-<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;? extends <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Number.html" title="class or interface in java.lang" class="external-link">Number</a>&gt;</span>&nbsp;<span class="element-name">castNumbers</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.compiler/javax/lang/model/type/TypeMirror.html" title="class or interface in javax.lang.model.type" class="external-link">TypeMirror</a>&nbsp;type,
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="../../../checker/nullness/qual/Nullable.html" title="annotation interface in org.checkerframework.checker.nullness.qual">@Nullable</a> <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;? extends <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Number.html" title="class or interface in java.lang" class="external-link">Number</a>&gt;</span>&nbsp;<span class="element-name">castNumbers</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.compiler/javax/lang/model/type/TypeMirror.html" title="class or interface in javax.lang.model.type" class="external-link">TypeMirror</a>&nbsp;type,
  <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;? extends <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Number.html" title="class or interface in java.lang" class="external-link">Number</a>&gt;&nbsp;numbers)</span></div>
 <div class="block">Converts a <code>List&lt;A&gt;</code> to a <code>List&lt;B&gt;</code>, where A and B are numeric types.</div>
 <dl class="notes">
@@ -155,7 +155,8 @@ loadScripts(document, 'script');</script>
      the boxed primitive type among its bounds (see <a href="../../../javacutil/TypesUtils.html#boxedPrimitiveBound(javax.lang.model.type.TypeMirror)"><code>TypesUtils.boxedPrimitiveBound(javax.lang.model.type.TypeMirror)</code></a>)</dd>
 <dd><code>numbers</code> - the numbers to cast to the given type</dd>
 <dt>Returns:</dt>
-<dd>a list of numbers of the given type</dd>
+<dd>a list of numbers of the given type, or null if <code>type</code> is not a numeric type,
+     as for a Value annotation on an <code>Object</code></dd>
 </dl>
 </section>
 </li>
@@ -173,7 +174,8 @@ loadScripts(document, 'script');</script>
 <dd><code>isUnsigned</code> - if true, treat <code>type</code> as unsigned</dd>
 <dd><code>numbers</code> - the numbers to cast to the given type</dd>
 <dt>Returns:</dt>
-<dd>a list of numbers of the given type</dd>
+<dd>a list of numbers of the given type, or null if <code>numbers</code> is null or <code>
+     type</code> is not a numeric type, as for a Value annotation on an <code>Object</code></dd>
 </dl>
 </section>
 </li>
@@ -190,7 +192,8 @@ loadScripts(document, 'script');</script>
      or intersection type stands for the boxed primitive type among its bounds (see <a href="../../../javacutil/TypesUtils.html#boxedPrimitiveBound(javax.lang.model.type.TypeMirror)"><code>TypesUtils.boxedPrimitiveBound(javax.lang.model.type.TypeMirror)</code></a>)</dd>
 <dd><code>range</code> - the original range; the result will be within it</dd>
 <dt>Returns:</dt>
-<dd>the intersection of the given range and the possible values of the given type</dd>
+<dd>the intersection of the given range and the possible values of the given type, or the
+     given range if the type is not numeric</dd>
 </dl>
 </section>
 </li>
