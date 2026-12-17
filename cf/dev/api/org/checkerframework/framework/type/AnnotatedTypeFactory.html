@@ -5258,7 +5258,16 @@ implements <a href="../../javacutil/AnnotationProvider.html" title="interface in
  5.1.10</a> for details.
 
  <p>If <code>type</code> is not a declared type or if it does not have any wildcard type arguments,
- this method returns <code>type</code>.</div>
+ this method returns <code>type</code>.
+
+ <p>javac cannot handle the capture of some types that it never captures itself, such as
+ <code>Pair&lt;? extends CAP#1, ? extends I&gt;</code> for <code>class Pair&lt;X, Y extends X&gt;</code>, where
+ <code>CAP#1</code> is the capture of <code>? super Integer</code>: a subtype test on the capture of
+ <code>Y</code> does not terminate, because javac's greatest lower bound computation overflows the
+ stack. The Checker Framework captures the type arguments of a type when it compares them, so
+ it can meet such a type in code that javac accepts. Annotating the capture performs such
+ subtype tests, so if the stack overflows, this method returns <code>typeToCapture</code>
+ unchanged.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>typeToCapture</code> - type to capture</dd>

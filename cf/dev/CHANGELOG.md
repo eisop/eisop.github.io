@@ -656,6 +656,11 @@ The explicit type arguments of a method reference with a raw type before `::`, a
 `C::<@Nullable String>m`, are checked against the bounds of the method's type parameters that refer
 to no type parameter of the class.
 
+The checkers no longer crash with a `StackOverflowError` when they compare wildcard type arguments
+such as `Box<? extends Pair<? extends B, ? extends I>>`, where `Pair` is declared as
+`Pair<X, Y extends X>` and `B` is the capture of `? super Integer`. A subtype test on the capture
+of such a type does not terminate in javac, so the checkers compare it without capturing it.
+
 ### Implementation details
 
 In the control flow graph, the guard of a `case` follows the `CaseNode`, which tests only the
@@ -745,8 +750,8 @@ eisop#2790 eisop#2791 eisop#2804 eisop#2805 eisop#2806 eisop#2807 eisop#2813 eis
 eisop#2816 eisop#2817 eisop#2818 eisop#2820 eisop#2822 eisop#2823 eisop#2826 eisop#2827 eisop#2828
 eisop#2830 eisop#2833 eisop#2837 eisop#2849 eisop#2852 eisop#2853 eisop#2860 eisop#2864 eisop#2870
 eisop#2871 eisop#2873 eisop#2874 eisop#2875 eisop#2877 eisop#2893 eisop#2894 eisop#2896 eisop#2900
-eisop#2904 eisop#2905 eisop#2907 eisop#2910 eisop#2911 eisop#2913 eisop#2915 eisop#2916 eisop#2918
-eisop#2921 eisop#2922 eisop#2939 eisop#2940 eisop#2941 eisop#2942 eisop#2943 eisop#2945
+eisop#2903 eisop#2904 eisop#2905 eisop#2907 eisop#2910 eisop#2911 eisop#2913 eisop#2915 eisop#2916
+eisop#2918 eisop#2921 eisop#2922 eisop#2939 eisop#2940 eisop#2941 eisop#2942 eisop#2943 eisop#2945
 
 ## Version 3.55.1-eisop1 (November 24, 2026)
 
