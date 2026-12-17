@@ -3,7 +3,7 @@
 <!-- markdownlint-disable no-duplicate-heading -->
 <!-- pyml disable no-duplicate-heading -->
 
-## Version 3.55.1-eisop2 (December 16, 2026)
+## Version 3.55.1-eisop2 (December 17, 2026)
 
 ### User-visible changes
 
@@ -656,12 +656,28 @@ The explicit type arguments of a method reference with a raw type before `::`, a
 `C::<@Nullable String>m`, are checked against the bounds of the method's type parameters that refer
 to no type parameter of the class.
 
+A flow refinement of a pure method call on `Outer.this` no longer applies to the same call on
+`this`, and vice versa: the two `this` references denote different objects.
+
 The checkers no longer crash with a `StackOverflowError` when they compare wildcard type arguments
 such as `Box<? extends Pair<? extends B, ? extends I>>`, where `Pair` is declared as
 `Pair<X, Y extends X>` and `B` is the capture of `? super Integer`. A subtype test on the capture
 of such a type does not terminate in javac, so the checkers compare it without capturing it.
 
+An invalid type argument in the class instance creation of an anonymous class, as in
+`new G<@Tainted String>() {}`, and conflicting annotations on it, as in
+`new @Tainted @Untainted I() {}`, are reported once rather than twice.
+
 ### Implementation details
+
+A `ThisReference` equals another only if both are the `this` of the same class.  A checker that
+compares a `JavaExpression` for a tree with the expressions in a store must pass the type of the
+innermost class that encloses the tree to the new overloads
+`JavaExpression.fromTree(ExpressionTree, TypeMirror)`,
+`atMethodInvocation(MethodInvocationTree, TypeMirror)`, or
+`atConstructorInvocation(NewClassTree, TypeMirror)`.  They give an unqualified access to an
+inherited member, or to a member of an enclosing class, the `this` that the control flow graph
+gives it.
 
 In the control flow graph, the guard of a `case` follows the `CaseNode`, which tests only the
 labels, and new method `CaseNode.setGuard` sets the node of the guard. If the last case of an
@@ -748,10 +764,11 @@ eisop#2745 eisop#2746 eisop#2748 eisop#2749 eisop#2751 eisop#2754 eisop#2755 eis
 eisop#2758 eisop#2762 eisop#2765 eisop#2768 eisop#2771 eisop#2772 eisop#2775 eisop#2776 eisop#2789
 eisop#2790 eisop#2791 eisop#2804 eisop#2805 eisop#2806 eisop#2807 eisop#2813 eisop#2814 eisop#2815
 eisop#2816 eisop#2817 eisop#2818 eisop#2820 eisop#2822 eisop#2823 eisop#2826 eisop#2827 eisop#2828
-eisop#2830 eisop#2833 eisop#2837 eisop#2849 eisop#2852 eisop#2853 eisop#2860 eisop#2864 eisop#2870
-eisop#2871 eisop#2873 eisop#2874 eisop#2875 eisop#2877 eisop#2893 eisop#2894 eisop#2896 eisop#2900
-eisop#2903 eisop#2904 eisop#2905 eisop#2907 eisop#2910 eisop#2911 eisop#2913 eisop#2915 eisop#2916
-eisop#2918 eisop#2921 eisop#2922 eisop#2939 eisop#2940 eisop#2941 eisop#2942 eisop#2943 eisop#2945
+eisop#2830 eisop#2833 eisop#2835 eisop#2837 eisop#2849 eisop#2852 eisop#2853 eisop#2860 eisop#2864
+eisop#2870 eisop#2871 eisop#2873 eisop#2874 eisop#2875 eisop#2877 eisop#2893 eisop#2894 eisop#2896
+eisop#2900 eisop#2903 eisop#2904 eisop#2905 eisop#2907 eisop#2910 eisop#2911 eisop#2913 eisop#2915
+eisop#2916 eisop#2918 eisop#2921 eisop#2922 eisop#2939 eisop#2940 eisop#2941 eisop#2942 eisop#2943
+eisop#2945
 
 ## Version 3.55.1-eisop1 (November 24, 2026)
 

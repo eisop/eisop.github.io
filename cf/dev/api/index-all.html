@@ -3498,6 +3498,10 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Viewpoint-adapts <code>this</code> to the <code>newClassTree</code>.</div>
 </dd>
+<dt><a href="org/checkerframework/dataflow/expression/JavaExpression.html#atConstructorInvocation(com.sun.source.tree.NewClassTree,javax.lang.model.type.TypeMirror)" class="member-name-link">atConstructorInvocation(NewClassTree, TypeMirror)</a> - Method in class org.checkerframework.dataflow.expression.<a href="org/checkerframework/dataflow/expression/JavaExpression.html" title="class in org.checkerframework.dataflow.expression">JavaExpression</a></dt>
+<dd>
+<div class="block">Viewpoint-adapts <code>this</code> to the <code>newClassTree</code>.</div>
+</dd>
 <dt><a href="org/checkerframework/framework/util/StringToJavaExpression.html#atConstructorInvocation(java.lang.String,com.sun.source.tree.NewClassTree,org.checkerframework.framework.source.SourceChecker)" class="member-name-link">atConstructorInvocation(String, NewClassTree, SourceChecker)</a> - Static method in interface org.checkerframework.framework.util.<a href="org/checkerframework/framework/util/StringToJavaExpression.html" title="interface in org.checkerframework.framework.util">StringToJavaExpression</a></dt>
 <dd>
 <div class="block">Parses a string as if it were written at the declaration of the invoked constructor and then
@@ -3572,6 +3576,10 @@ loadScripts(document, 'script');</script>
 <div class="block">Parses a string to a <a href="org/checkerframework/dataflow/expression/JavaExpression.html" title="class in org.checkerframework.dataflow.expression"><code>JavaExpression</code></a> as if it were written at <code>method</code>.</div>
 </dd>
 <dt><a href="org/checkerframework/dataflow/expression/JavaExpression.html#atMethodInvocation(com.sun.source.tree.MethodInvocationTree)" class="member-name-link">atMethodInvocation(MethodInvocationTree)</a> - Method in class org.checkerframework.dataflow.expression.<a href="org/checkerframework/dataflow/expression/JavaExpression.html" title="class in org.checkerframework.dataflow.expression">JavaExpression</a></dt>
+<dd>
+<div class="block">Viewpoint-adapts <code>this</code> to the <code>methodInvocationTree</code>.</div>
+</dd>
+<dt><a href="org/checkerframework/dataflow/expression/JavaExpression.html#atMethodInvocation(com.sun.source.tree.MethodInvocationTree,javax.lang.model.type.TypeMirror)" class="member-name-link">atMethodInvocation(MethodInvocationTree, TypeMirror)</a> - Method in class org.checkerframework.dataflow.expression.<a href="org/checkerframework/dataflow/expression/JavaExpression.html" title="class in org.checkerframework.dataflow.expression">JavaExpression</a></dt>
 <dd>
 <div class="block">Viewpoint-adapts <code>this</code> to the <code>methodInvocationTree</code>.</div>
 </dd>
@@ -14026,6 +14034,11 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/checkerframework/dataflow/expression/JavaExpression.html#fromTree(com.sun.source.tree.ExpressionTree)" class="member-name-link">fromTree(ExpressionTree)</a> - Static method in class org.checkerframework.dataflow.expression.<a href="org/checkerframework/dataflow/expression/JavaExpression.html" title="class in org.checkerframework.dataflow.expression">JavaExpression</a></dt>
 <dd>
 <div class="block">Converts a javac <a href="https://docs.oracle.com/en/java/javase/21/docs/api/jdk.compiler/com/sun/source/tree/ExpressionTree.html" title="class or interface in com.sun.source.tree" class="external-link"><code>ExpressionTree</code></a> to a CF JavaExpression.</div>
+</dd>
+<dt><a href="org/checkerframework/dataflow/expression/JavaExpression.html#fromTree(com.sun.source.tree.ExpressionTree,javax.lang.model.type.TypeMirror)" class="member-name-link">fromTree(ExpressionTree, TypeMirror)</a> - Static method in class org.checkerframework.dataflow.expression.<a href="org/checkerframework/dataflow/expression/JavaExpression.html" title="class in org.checkerframework.dataflow.expression">JavaExpression</a></dt>
+<dd>
+<div class="block">Converts a javac <a href="https://docs.oracle.com/en/java/javase/21/docs/api/jdk.compiler/com/sun/source/tree/ExpressionTree.html" title="class or interface in com.sun.source.tree" class="external-link"><code>ExpressionTree</code></a> to a CF JavaExpression, as <a href="org/checkerframework/dataflow/expression/JavaExpression.html#fromTree(com.sun.source.tree.ExpressionTree)"><code>JavaExpression.fromTree(ExpressionTree)</code></a> does, except for the receiver of an unqualified access to an
+ instance member.</div>
 </dd>
 <dt><a href="org/checkerframework/framework/type/AnnotatedTypeFactory.html#fromTypeTreeCache" class="member-name-link">fromTypeTreeCache</a> - Variable in class org.checkerframework.framework.type.<a href="org/checkerframework/framework/type/AnnotatedTypeFactory.html" title="class in org.checkerframework.framework.type">AnnotatedTypeFactory</a></dt>
 <dd>
@@ -42519,12 +42532,14 @@ the order they are declared.</div>
 </dd>
 <dt><a href="org/checkerframework/dataflow/expression/ViewpointAdaptJavaExpression.html#viewpointAdapt(org.checkerframework.dataflow.expression.JavaExpression,org.checkerframework.dataflow.expression.JavaExpression)" class="member-name-link">viewpointAdapt(JavaExpression, JavaExpression)</a> - Static method in class org.checkerframework.dataflow.expression.<a href="org/checkerframework/dataflow/expression/ViewpointAdaptJavaExpression.html" title="class in org.checkerframework.dataflow.expression">ViewpointAdaptJavaExpression</a></dt>
 <dd>
-<div class="block">Replace <a href="org/checkerframework/dataflow/expression/ThisReference.html" title="class in org.checkerframework.dataflow.expression"><code>ThisReference</code></a> with <code>thisReference</code> in <code>javaExpr</code>.</div>
+<div class="block">Replace <a href="org/checkerframework/dataflow/expression/ThisReference.html" title="class in org.checkerframework.dataflow.expression"><code>ThisReference</code></a> with <code>thisReference</code> in <code>javaExpr</code>, except for the
+ <code>this</code> of an enclosing class as described in <a href="org/checkerframework/dataflow/expression/ViewpointAdaptJavaExpression.html" title="class in org.checkerframework.dataflow.expression"><code>ViewpointAdaptJavaExpression</code></a>.</div>
 </dd>
 <dt><a href="org/checkerframework/dataflow/expression/ViewpointAdaptJavaExpression.html#viewpointAdapt(org.checkerframework.dataflow.expression.JavaExpression,org.checkerframework.dataflow.expression.JavaExpression,java.util.List)" class="member-name-link">viewpointAdapt(JavaExpression, JavaExpression, List&lt;JavaExpression&gt;)</a> - Static method in class org.checkerframework.dataflow.expression.<a href="org/checkerframework/dataflow/expression/ViewpointAdaptJavaExpression.html" title="class in org.checkerframework.dataflow.expression">ViewpointAdaptJavaExpression</a></dt>
 <dd>
 <div class="block">Replace <a href="org/checkerframework/dataflow/expression/FormalParameter.html" title="class in org.checkerframework.dataflow.expression"><code>FormalParameter</code></a>s with <code>args</code> and <a href="org/checkerframework/dataflow/expression/ThisReference.html" title="class in org.checkerframework.dataflow.expression"><code>ThisReference</code></a> with <code>
- thisReference</code> in <code>javaExpr</code>.</div>
+ thisReference</code> in <code>javaExpr</code>, except for the <code>this</code> of an enclosing class as
+ described in <a href="org/checkerframework/dataflow/expression/ViewpointAdaptJavaExpression.html" title="class in org.checkerframework.dataflow.expression"><code>ViewpointAdaptJavaExpression</code></a>.</div>
 </dd>
 <dt><a href="org/checkerframework/framework/type/AbstractViewpointAdapter.html#viewpointAdaptConstructor(org.checkerframework.framework.type.AnnotatedTypeMirror,javax.lang.model.element.ExecutableElement,org.checkerframework.framework.type.AnnotatedTypeMirror.AnnotatedExecutableType)" class="member-name-link">viewpointAdaptConstructor(AnnotatedTypeMirror, ExecutableElement, AnnotatedTypeMirror.AnnotatedExecutableType)</a> - Method in class org.checkerframework.framework.type.<a href="org/checkerframework/framework/type/AbstractViewpointAdapter.html" title="class in org.checkerframework.framework.type">AbstractViewpointAdapter</a></dt>
 <dd>&nbsp;</dd>
