@@ -80,7 +80,7 @@ Custom pluggable types for Java
 <!--CUT STYLE book--><!--CUT DEF chapter 1 --><div class="center">
 <img src="CFLogo.png">
 </div><table class="title"><tr><td style="padding:1ex"><h1 class="titlemain">The Checker Framework Manual: <br>
-Custom pluggable types for Java</h1><h3 class="titlerest"><a href="https://eisop.github.io/"><span style="font-family:monospace">https://eisop.github.io/</span></a></h3><h3 class="titlerest">Version 3.55.1-eisop2 (17 Dec 2026)</h3></td></tr>
+Custom pluggable types for Java</h1><h3 class="titlerest"><a href="https://eisop.github.io/"><span style="font-family:monospace">https://eisop.github.io/</span></a></h3><h3 class="titlerest">Version 3.55.1-eisop2 (18 Dec 2026)</h3></td></tr>
 </table><p><span style="font-weight:bold">For the impatient:</span>
 Section <a href="#installation">1.3</a>
 describes how to <span style="font-weight:bold">install and use</span> pluggable type-checkers.</p><p>This manual is also available in <a href="https://eisop.github.io/cf/manual/checker-framework-manual.pdf">PDF</a>.</p><!--TOC chapter id="sec1" Contents-->
@@ -4766,7 +4766,18 @@ formal parameter, or the receiver of the enclosing method (for
 example, <span style="font-family:monospace">this::m</span> or <span style="font-family:monospace">() -</span> this.m()&gt; in a method whose receiver is
 <span style="font-family:monospace">@GuardSatisfied</span>). The function may be invoked after the method
 returns, when the locks that guard the value are no longer held. The
-Lock Checker reports a <span style="font-family:monospace">guardsatisfied.capture.disallowed</span> error.
+Lock Checker reports a <span style="font-family:monospace">guardsatisfied.capture.disallowed</span> error.</p><p>The enclosing instance of a local or anonymous class is the receiver of
+the method that declares the class, and it has the type of that
+receiver, whether it is used as <span style="font-family:monospace">Outer.this</span> or through an implicit
+<span style="font-family:monospace">this</span>. If the receiver is <span style="font-family:monospace">@GuardedBy("</span><span style="font-family:monospace"><em>lock</em></span><span style="font-family:monospace">")</span>, the class
+may use its enclosing instance only where it holds the lock. A lock
+that is the receiver itself or one of its fields, as in
+<span style="font-family:monospace">@GuardedBy("this")</span>, is never known to be held in the class, because
+the Lock Checker does not track separately whether <span style="font-family:monospace">this</span> and
+<span style="font-family:monospace">Outer.this</span> are held.</p><p>A lambda expression and the code of a local or anonymous class start
+with no lock held, except for the preconditions of a method, such as
+<span style="font-family:monospace">@Holding</span>, and the lock of a <span style="font-family:monospace">synchronized</span> method: the code may run
+after the locks that are held where it is declared have been released.
 </p></dd></dl>
 <!--TOC subsection id="lock-type-checking-rules-dereferences" Dereferences-->
 <h3 id="lock-type-checking-rules-dereferences" class="subsection">10.3.2 Dereferences <a href="#lock-type-checking-rules-dereferences"><img src="chainlink.svg" width="10" height="10"></a></h3><!--SEC END --><dl class="description"><dt class="dt-description"><span style="font-weight:bold"><span style="font-family:monospace">@GuardedBy</span></span></dt><dd class="dd-description">
