@@ -7523,6 +7523,10 @@ loadScripts(document, 'script');</script>
 <div class="block">Compiles <code>class Gen&lt;T&gt; { &lt;U extends T, V extends U, W extends @A U&gt; void m() {} }</code> and
  sets the fields.</div>
 </dd>
+<dt><a href="org/checkerframework/javacutil/ElementUtilsIsMemberOfTest.html#compile()" class="member-name-link">compile()</a> - Static method in class org.checkerframework.javacutil.<a href="org/checkerframework/javacutil/ElementUtilsIsMemberOfTest.html" title="class in org.checkerframework.javacutil">ElementUtilsIsMemberOfTest</a></dt>
+<dd>
+<div class="block">Compiles the test classes.</div>
+</dd>
 <dt><a href="org/checkerframework/framework/test/TypecheckExecutor.html#compile(org.checkerframework.framework.test.TestConfiguration)" class="member-name-link">compile(TestConfiguration)</a> - Method in class org.checkerframework.framework.test.<a href="org/checkerframework/framework/test/TypecheckExecutor.html" title="class in org.checkerframework.framework.test">TypecheckExecutor</a></dt>
 <dd>
 <div class="block">Using the settings from the input configuration, compile all source files in the
@@ -11277,6 +11281,12 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Utility methods for analyzing <code>Element</code>s.</div>
 </dd>
+<dt><a href="org/checkerframework/javacutil/ElementUtilsIsMemberOfTest.html" class="type-name-link" title="class in org.checkerframework.javacutil">ElementUtilsIsMemberOfTest</a> - Class in <a href="org/checkerframework/javacutil/package-summary.html">org.checkerframework.javacutil</a></dt>
+<dd>
+<div class="block">Tests for <a href="org/checkerframework/javacutil/ElementUtils.html#isMemberOf(javax.lang.model.element.Element,javax.lang.model.element.TypeElement)"><code>ElementUtils.isMemberOf(Element, TypeElement)</code></a>.</div>
+</dd>
+<dt><a href="org/checkerframework/javacutil/ElementUtilsIsMemberOfTest.html#%3Cinit%3E()" class="member-name-link">ElementUtilsIsMemberOfTest()</a> - Constructor for class org.checkerframework.javacutil.<a href="org/checkerframework/javacutil/ElementUtilsIsMemberOfTest.html" title="class in org.checkerframework.javacutil">ElementUtilsIsMemberOfTest</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="org/checkerframework/framework/stub/BinaryStubData.AnnotationRecord.html#elementValues" class="member-name-link">elementValues</a> - Variable in class org.checkerframework.framework.stub.<a href="org/checkerframework/framework/stub/BinaryStubData.AnnotationRecord.html" title="class in org.checkerframework.framework.stub">BinaryStubData.AnnotationRecord</a></dt>
 <dd>
 <div class="block">Mapping from element member name (string pool index) to its structured value.</div>
@@ -14834,6 +14844,11 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/checkerframework/framework/type/DefaultAnnotatedTypeFormatter.html#getCaptureConversionId(javax.lang.model.type.TypeVariable)" class="member-name-link">getCaptureConversionId(TypeVariable)</a> - Static method in class org.checkerframework.framework.type.<a href="org/checkerframework/framework/type/DefaultAnnotatedTypeFormatter.html" title="class in org.checkerframework.framework.type">DefaultAnnotatedTypeFormatter</a></dt>
 <dd>
 <div class="block">Returns a deterministic capture conversion ID for the given javac captured type.</div>
+</dd>
+<dt><a href="org/checkerframework/framework/util/typeinference8/types/CaptureVariable.html#getCapturedLowerBoundAnnotations()" class="member-name-link">getCapturedLowerBoundAnnotations()</a> - Method in class org.checkerframework.framework.util.typeinference8.types.<a href="org/checkerframework/framework/util/typeinference8/types/CaptureVariable.html" title="class in org.checkerframework.framework.util.typeinference8.types">CaptureVariable</a></dt>
+<dd>
+<div class="block">Returns the annotations of the lower bound of the captured type variable that this variable
+ stands for, if this variable captures a wildcard without an explicit lower bound.</div>
 </dd>
 <dt><a href="org/checkerframework/framework/util/typeinference8/types/CaptureVariable.html#getCapturedWildcard()" class="member-name-link">getCapturedWildcard()</a> - Method in class org.checkerframework.framework.util.typeinference8.types.<a href="org/checkerframework/framework/util/typeinference8/types/CaptureVariable.html" title="class in org.checkerframework.framework.util.typeinference8.types">CaptureVariable</a></dt>
 <dd>
@@ -23745,6 +23760,10 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Returns true if the call is to a method with the @I18nMakeFormat annotation.</div>
 </dd>
+<dt><a href="org/checkerframework/checker/nullness/NullnessNoInitAnnotatedTypeFactory.html#isMapContainsKey(org.checkerframework.dataflow.cfg.node.Node)" class="member-name-link">isMapContainsKey(Node)</a> - Method in class org.checkerframework.checker.nullness.<a href="org/checkerframework/checker/nullness/NullnessNoInitAnnotatedTypeFactory.html" title="class in org.checkerframework.checker.nullness">NullnessNoInitAnnotatedTypeFactory</a></dt>
+<dd>
+<div class="block">Returns true if <code>node</code> is an invocation of Map.containsKey.</div>
+</dd>
 <dt><a href="org/checkerframework/checker/nullness/NullnessNoInitAnnotatedTypeFactory.html#isMapGet(org.checkerframework.dataflow.cfg.node.Node)" class="member-name-link">isMapGet(Node)</a> - Method in class org.checkerframework.checker.nullness.<a href="org/checkerframework/checker/nullness/NullnessNoInitAnnotatedTypeFactory.html" title="class in org.checkerframework.checker.nullness">NullnessNoInitAnnotatedTypeFactory</a></dt>
 <dd>
 <div class="block">Returns true if <code>node</code> is an invocation of Map.get.</div>
@@ -23762,6 +23781,11 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/checkerframework/checker/index/IndexMethodIdentifier.html#isMathRandom(com.sun.source.tree.Tree,javax.annotation.processing.ProcessingEnvironment)" class="member-name-link">isMathRandom(Tree, ProcessingEnvironment)</a> - Method in class org.checkerframework.checker.index.<a href="org/checkerframework/checker/index/IndexMethodIdentifier.html" title="class in org.checkerframework.checker.index">IndexMethodIdentifier</a></dt>
 <dd>
 <div class="block">Returns true iff the argument is an invocation of Math.random().</div>
+</dd>
+<dt><a href="org/checkerframework/javacutil/ElementUtils.html#isMemberOf(javax.lang.model.element.Element,javax.lang.model.element.TypeElement)" class="member-name-link">isMemberOf(Element, TypeElement)</a> - Static method in class org.checkerframework.javacutil.<a href="org/checkerframework/javacutil/ElementUtils.html" title="class in org.checkerframework.javacutil">ElementUtils</a></dt>
+<dd>
+<div class="block">Returns true if <code>member</code> is a member of <code>type</code>: <code>type</code> declares it, or
+ inherits it from a supertype (JLS 8.2, 8.3, 8.4.8, 8.5, 9.2).</div>
 </dd>
 <dt><a href="org/checkerframework/javacutil/ElementUtils.html#isMethod(javax.lang.model.element.ExecutableElement,javax.lang.model.element.ExecutableElement,javax.annotation.processing.ProcessingEnvironment)" class="member-name-link">isMethod(ExecutableElement, ExecutableElement, ProcessingEnvironment)</a> - Static method in class org.checkerframework.javacutil.<a href="org/checkerframework/javacutil/ElementUtils.html" title="class in org.checkerframework.javacutil">ElementUtils</a></dt>
 <dd>
@@ -25526,7 +25550,9 @@ loadScripts(document, 'script');</script>
 <div class="block">Creates a new <code>KeyForAnalysis</code>.</div>
 </dd>
 <dt><a href="org/checkerframework/checker/nullness/KeyForAnnotatedTypeFactory.html" class="type-name-link" title="class in org.checkerframework.checker.nullness">KeyForAnnotatedTypeFactory</a> - Class in <a href="org/checkerframework/checker/nullness/package-summary.html">org.checkerframework.checker.nullness</a></dt>
-<dd>&nbsp;</dd>
+<dd>
+<div class="block">The annotated type factory for the Key For Checker.</div>
+</dd>
 <dt><a href="org/checkerframework/checker/nullness/KeyForAnnotatedTypeFactory.html#%3Cinit%3E(org.checkerframework.common.basetype.BaseTypeChecker)" class="member-name-link">KeyForAnnotatedTypeFactory(BaseTypeChecker)</a> - Constructor for class org.checkerframework.checker.nullness.<a href="org/checkerframework/checker/nullness/KeyForAnnotatedTypeFactory.html" title="class in org.checkerframework.checker.nullness">KeyForAnnotatedTypeFactory</a></dt>
 <dd>
 <div class="block">Creates a new KeyForAnnotatedTypeFactory.</div>
@@ -37762,6 +37788,12 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="org/checkerframework/framework/testchecker/aggregate/TestAggregateChecker.html#%3Cinit%3E()" class="member-name-link">TestAggregateChecker()</a> - Constructor for class org.checkerframework.framework.testchecker.aggregate.<a href="org/checkerframework/framework/testchecker/aggregate/TestAggregateChecker.html" title="class in org.checkerframework.framework.testchecker.aggregate">TestAggregateChecker</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="org/checkerframework/javacutil/ElementUtilsIsMemberOfTest.html#testAgreesWithJavac()" class="member-name-link">testAgreesWithJavac()</a> - Method in class org.checkerframework.javacutil.<a href="org/checkerframework/javacutil/ElementUtilsIsMemberOfTest.html" title="class in org.checkerframework.javacutil">ElementUtilsIsMemberOfTest</a></dt>
+<dd>
+<div class="block">Tests that <a href="org/checkerframework/javacutil/ElementUtils.html#isMemberOf(javax.lang.model.element.Element,javax.lang.model.element.TypeElement)"><code>ElementUtils.isMemberOf(javax.lang.model.element.Element, javax.lang.model.element.TypeElement)</code></a> agrees with javac's <code>Symbol.isMemberOf</code> for
+ every member of the test classes and of <code>Object</code> other than constructors and
+ initializers, which are not members (JLS 8.2) but which javac treats as members.</div>
+</dd>
 <dt><a href="org/checkerframework/framework/test/test/junit/AjavaChecksOptionTest.html#testAjavaChecksOptionWhenEnabled()" class="member-name-link">testAjavaChecksOptionWhenEnabled()</a> - Method in class org.checkerframework.framework.test.test.junit.<a href="org/checkerframework/framework/test/test/junit/AjavaChecksOptionTest.html" title="class in org.checkerframework.framework.test.test.junit">AjavaChecksOptionTest</a></dt>
 <dd>
 <div class="block">Tests that -AajavaChecks is included when the ajavaChecks system property is set to true.</div>
@@ -37817,6 +37849,10 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="org/checkerframework/framework/test/junit/RangeTest.html#testByteRange()" class="member-name-link">testByteRange()</a> - Method in class org.checkerframework.framework.test.junit.<a href="org/checkerframework/framework/test/junit/RangeTest.html" title="class in org.checkerframework.framework.test.junit">RangeTest</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="org/checkerframework/javacutil/ElementUtilsIsMemberOfTest.html#testCases()" class="member-name-link">testCases()</a> - Method in class org.checkerframework.javacutil.<a href="org/checkerframework/javacutil/ElementUtilsIsMemberOfTest.html" title="class in org.checkerframework.javacutil">ElementUtilsIsMemberOfTest</a></dt>
+<dd>
+<div class="block">Tests the access rules, hiding, interfaces, and constructors directly.</div>
+</dd>
 <dt><a href="org/checkerframework/framework/test/junit/RangeTest.html#testCharRange()" class="member-name-link">testCharRange()</a> - Method in class org.checkerframework.framework.test.junit.<a href="org/checkerframework/framework/test/junit/RangeTest.html" title="class in org.checkerframework.framework.test.junit">RangeTest</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="org/checkerframework/framework/test/junit/AnnotationBuilderTest.html#testClassNegative()" class="member-name-link">testClassNegative()</a> - Method in class org.checkerframework.framework.test.junit.<a href="org/checkerframework/framework/test/junit/AnnotationBuilderTest.html" title="class in org.checkerframework.framework.test.junit">AnnotationBuilderTest</a></dt>
@@ -42547,6 +42583,13 @@ the order they are declared.</div>
 <div class="block">Replace <a href="org/checkerframework/dataflow/expression/FormalParameter.html" title="class in org.checkerframework.dataflow.expression"><code>FormalParameter</code></a>s with <code>args</code> and <a href="org/checkerframework/dataflow/expression/ThisReference.html" title="class in org.checkerframework.dataflow.expression"><code>ThisReference</code></a> with <code>
  thisReference</code> in <code>javaExpr</code>, except for the <code>this</code> of an enclosing class as
  described in <a href="org/checkerframework/dataflow/expression/ViewpointAdaptJavaExpression.html" title="class in org.checkerframework.dataflow.expression"><code>ViewpointAdaptJavaExpression</code></a>.</div>
+</dd>
+<dt><a href="org/checkerframework/dataflow/expression/ViewpointAdaptJavaExpression.html#viewpointAdapt(org.checkerframework.dataflow.expression.JavaExpression,org.checkerframework.dataflow.expression.JavaExpression,java.util.List,javax.lang.model.element.TypeElement)" class="member-name-link">viewpointAdapt(JavaExpression, JavaExpression, List&lt;JavaExpression&gt;, TypeElement)</a> - Static method in class org.checkerframework.dataflow.expression.<a href="org/checkerframework/dataflow/expression/ViewpointAdaptJavaExpression.html" title="class in org.checkerframework.dataflow.expression">ViewpointAdaptJavaExpression</a></dt>
+<dd>
+<div class="block">Replace <a href="org/checkerframework/dataflow/expression/FormalParameter.html" title="class in org.checkerframework.dataflow.expression"><code>FormalParameter</code></a>s with <code>args</code> and <a href="org/checkerframework/dataflow/expression/ThisReference.html" title="class in org.checkerframework.dataflow.expression"><code>ThisReference</code></a> with <code>
+ thisReference</code> in <code>javaExpr</code>, an expression in the declaration of a member of <code>
+ declaringClass</code>, except for the <code>this</code> of a class that encloses <code>declaringClass</code>
+ as described in <a href="org/checkerframework/dataflow/expression/ViewpointAdaptJavaExpression.html" title="class in org.checkerframework.dataflow.expression"><code>ViewpointAdaptJavaExpression</code></a>.</div>
 </dd>
 <dt><a href="org/checkerframework/framework/type/AbstractViewpointAdapter.html#viewpointAdaptConstructor(org.checkerframework.framework.type.AnnotatedTypeMirror,javax.lang.model.element.ExecutableElement,org.checkerframework.framework.type.AnnotatedTypeMirror.AnnotatedExecutableType)" class="member-name-link">viewpointAdaptConstructor(AnnotatedTypeMirror, ExecutableElement, AnnotatedTypeMirror.AnnotatedExecutableType)</a> - Method in class org.checkerframework.framework.type.<a href="org/checkerframework/framework/type/AbstractViewpointAdapter.html" title="class in org.checkerframework.framework.type">AbstractViewpointAdapter</a></dt>
 <dd>&nbsp;</dd>

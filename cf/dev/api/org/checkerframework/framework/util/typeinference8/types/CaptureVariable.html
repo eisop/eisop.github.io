@@ -119,26 +119,32 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../../../checker/nullness/qual/Nullable.html" title="annotation interface in org.checkerframework.checker.nullness.qual">@Nullable</a> <a href="AbstractType.html" title="class in org.checkerframework.framework.util.typeinference8.types">AbstractType</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getCapturedWildcard()" class="member-name-link">getCapturedWildcard</a>()</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../../../checker/nullness/qual/Nullable.html" title="annotation interface in org.checkerframework.checker.nullness.qual">@Nullable</a> <a href="../../../../javacutil/AnnotationMirrorSet.html" title="class in org.checkerframework.javacutil">AnnotationMirrorSet</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getCapturedLowerBoundAnnotations()" class="member-name-link">getCapturedLowerBoundAnnotations</a>()</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns the annotations of the lower bound of the captured type variable that this variable
+ stands for, if this variable captures a wildcard without an explicit lower bound.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../../../../checker/nullness/qual/Nullable.html" title="annotation interface in org.checkerframework.checker.nullness.qual">@Nullable</a> <a href="AbstractType.html" title="class in org.checkerframework.framework.util.typeinference8.types">AbstractType</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getCapturedWildcard()" class="member-name-link">getCapturedWildcard</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the wildcard that this variable captures, or null if the captured type argument is
  not a wildcard.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../constraint/ConstraintSet.html" title="class in org.checkerframework.framework.util.typeinference8.constraint">ConstraintSet</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getWildcardConstraints(org.checkerframework.framework.util.typeinference8.types.AbstractType,org.checkerframework.framework.util.typeinference8.types.AbstractType)" class="member-name-link">getWildcardConstraints</a><wbr>(<a href="AbstractType.html" title="class in org.checkerframework.framework.util.typeinference8.types">AbstractType</a>&nbsp;Ai,
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="../constraint/ConstraintSet.html" title="class in org.checkerframework.framework.util.typeinference8.constraint">ConstraintSet</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#getWildcardConstraints(org.checkerframework.framework.util.typeinference8.types.AbstractType,org.checkerframework.framework.util.typeinference8.types.AbstractType)" class="member-name-link">getWildcardConstraints</a><wbr>(<a href="AbstractType.html" title="class in org.checkerframework.framework.util.typeinference8.types">AbstractType</a>&nbsp;Ai,
  <a href="AbstractType.html" title="class in org.checkerframework.framework.util.typeinference8.types">AbstractType</a>&nbsp;Bi)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the constraints generated when incorporating a capture bound.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isCaptureVariable()" class="member-name-link">isCaptureVariable</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isCaptureVariable()" class="member-name-link">isCaptureVariable</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns true if this variable was created for a capture bound.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toString()" class="member-name-link">toString</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#toString()" class="member-name-link">toString</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">&nbsp;</div>
 </div>
 </div>
 </div>
@@ -168,6 +174,34 @@ loadScripts(document, 'script');</script>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>the wildcard that this variable captures, or null</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="getCapturedLowerBoundAnnotations()">
+<h3>getCapturedLowerBoundAnnotations</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="../../../../checker/nullness/qual/Nullable.html" title="annotation interface in org.checkerframework.checker.nullness.qual">@Nullable</a> <a href="../../../../javacutil/AnnotationMirrorSet.html" title="class in org.checkerframework.javacutil">AnnotationMirrorSet</a></span>&nbsp;<span class="element-name">getCapturedLowerBoundAnnotations</span>()</div>
+<div class="block">Returns the annotations of the lower bound of the captured type variable that this variable
+ stands for, if this variable captures a wildcard without an explicit lower bound. As in
+ capture conversion of a proper type (see <a href="../../../type/AnnotatedTypeFactory.html#applyCaptureConversion(org.checkerframework.framework.type.AnnotatedTypeMirror)"><code>AnnotatedTypeFactory.applyCaptureConversion(org.checkerframework.framework.type.AnnotatedTypeMirror)</code></a>), they are
+ the annotations of the least upper bound of the lower bound of the type parameter and the
+ lower bound of the wildcard.
+
+ <p>Unlike the qualifier lower bounds of this variable, these annotations do not include the
+ lower bounds of the variables that this variable is a bound of: the lower bound of a captured
+ type variable depends only on the captured type.
+
+ <p>If either lower bound has a polymorphic qualifier, this method returns null. Inference
+ postpones resolving a polymorphic qualifier if the argument for the polymorphic formal
+ parameter is a poly expression, so the qualifier may not be resolved yet. It may also be
+ resolved already, to a polymorphic qualifier of the enclosing method. The two cannot be told
+ apart here, so this method returns null for both.</div>
+<dl class="notes">
+<dt>Returns:</dt>
+<dd>the annotations of the lower bound of the captured type variable, or null if this
+     variable does not capture a wildcard, the wildcard has an explicit lower bound, the
+     annotations of the wildcard are ignored, or either lower bound has a polymorphic
+     qualifier</dd>
 </dl>
 </section>
 </li>

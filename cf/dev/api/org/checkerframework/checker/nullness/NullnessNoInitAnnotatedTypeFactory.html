@@ -321,52 +321,57 @@ loadScripts(document, 'script');</script>
 <div class="block">A non-null reference to an object stays non-null under mutation.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isMapGet(org.checkerframework.dataflow.cfg.node.Node)" class="member-name-link">isMapGet</a><wbr>(<a href="../../dataflow/cfg/node/Node.html" title="class in org.checkerframework.dataflow.cfg.node">Node</a>&nbsp;node)</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isMapContainsKey(org.checkerframework.dataflow.cfg.node.Node)" class="member-name-link">isMapContainsKey</a><wbr>(<a href="../../dataflow/cfg/node/Node.html" title="class in org.checkerframework.dataflow.cfg.node">Node</a>&nbsp;node)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns true if <code>node</code> is an invocation of Map.containsKey.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isMapGet(org.checkerframework.dataflow.cfg.node.Node)" class="member-name-link">isMapGet</a><wbr>(<a href="../../dataflow/cfg/node/Node.html" title="class in org.checkerframework.dataflow.cfg.node">Node</a>&nbsp;node)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns true if <code>node</code> is an invocation of Map.get.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected boolean</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isNonNullOrAlias(javax.lang.model.element.AnnotationMirror)" class="member-name-link">isNonNullOrAlias</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.compiler/javax/lang/model/element/AnnotationMirror.html" title="class or interface in javax.lang.model.element" class="external-link">AnnotationMirror</a>&nbsp;am)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isNonNullOrAlias(javax.lang.model.element.AnnotationMirror)" class="member-name-link">isNonNullOrAlias</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.compiler/javax/lang/model/element/AnnotationMirror.html" title="class or interface in javax.lang.model.element" class="external-link">AnnotationMirror</a>&nbsp;am)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns true if the given annotation is <code>@NonNull</code> or an alias for it.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isNotFullyInitializedReceiver(com.sun.source.tree.MethodTree)" class="member-name-link">isNotFullyInitializedReceiver</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/jdk.compiler/com/sun/source/tree/MethodTree.html" title="class or interface in com.sun.source.tree" class="external-link">MethodTree</a>&nbsp;methodDeclTree)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isNotFullyInitializedReceiver(com.sun.source.tree.MethodTree)" class="member-name-link">isNotFullyInitializedReceiver</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/jdk.compiler/com/sun/source/tree/MethodTree.html" title="class or interface in com.sun.source.tree" class="external-link">MethodTree</a>&nbsp;methodDeclTree)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns true if the receiver of a method or constructor might not be fully initialized.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected boolean</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isNullableOrAlias(javax.lang.model.element.AnnotationMirror)" class="member-name-link">isNullableOrAlias</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.compiler/javax/lang/model/element/AnnotationMirror.html" title="class or interface in javax.lang.model.element" class="external-link">AnnotationMirror</a>&nbsp;am)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isNullableOrAlias(javax.lang.model.element.AnnotationMirror)" class="member-name-link">isNullableOrAlias</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.compiler/javax/lang/model/element/AnnotationMirror.html" title="class or interface in javax.lang.model.element" class="external-link">AnnotationMirror</a>&nbsp;am)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns true if the given annotation is <code>@Nullable</code> or an alias for it.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected boolean</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isNullnessAnnotation(javax.lang.model.element.AnnotationMirror)" class="member-name-link">isNullnessAnnotation</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.compiler/javax/lang/model/element/AnnotationMirror.html" title="class or interface in javax.lang.model.element" class="external-link">AnnotationMirror</a>&nbsp;am)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isNullnessAnnotation(javax.lang.model.element.AnnotationMirror)" class="member-name-link">isNullnessAnnotation</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.compiler/javax/lang/model/element/AnnotationMirror.html" title="class or interface in javax.lang.model.element" class="external-link">AnnotationMirror</a>&nbsp;am)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns true if the given annotation is a nullness annotation such as <code>@NonNull</code>,
  <code>@Nullable</code>, <code>@MonotonicNonNull</code>, <code>@PolyNull</code>, or an alias thereof.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected boolean</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isPolyNullOrAlias(javax.lang.model.element.AnnotationMirror)" class="member-name-link">isPolyNullOrAlias</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.compiler/javax/lang/model/element/AnnotationMirror.html" title="class or interface in javax.lang.model.element" class="external-link">AnnotationMirror</a>&nbsp;am)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isPolyNullOrAlias(javax.lang.model.element.AnnotationMirror)" class="member-name-link">isPolyNullOrAlias</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.compiler/javax/lang/model/element/AnnotationMirror.html" title="class or interface in javax.lang.model.element" class="external-link">AnnotationMirror</a>&nbsp;am)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns true if the given annotation is <code>@PolyNull</code> or an alias for it.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isQueuePeek(org.checkerframework.dataflow.cfg.node.Node)" class="member-name-link">isQueuePeek</a><wbr>(<a href="../../dataflow/cfg/node/Node.html" title="class in org.checkerframework.dataflow.cfg.node">Node</a>&nbsp;node)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isQueuePeek(org.checkerframework.dataflow.cfg.node.Node)" class="member-name-link">isQueuePeek</a><wbr>(<a href="../../dataflow/cfg/node/Node.html" title="class in org.checkerframework.dataflow.cfg.node">Node</a>&nbsp;node)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns true if <code>node</code> is an invocation of Queue.peek, Deque.peekFirst, or
  Deque.peekLast.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isQueuePoll(org.checkerframework.dataflow.cfg.node.Node)" class="member-name-link">isQueuePoll</a><wbr>(<a href="../../dataflow/cfg/node/Node.html" title="class in org.checkerframework.dataflow.cfg.node">Node</a>&nbsp;node)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isQueuePoll(org.checkerframework.dataflow.cfg.node.Node)" class="member-name-link">isQueuePoll</a><wbr>(<a href="../../dataflow/cfg/node/Node.html" title="class in org.checkerframework.dataflow.cfg.node">Node</a>&nbsp;node)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns true if <code>node</code> is an invocation of Queue.poll, Deque.pollFirst, or
  Deque.pollLast.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected <a href="../../framework/type/AnnotatedTypeFactory.ParameterizedExecutableType.html" title="class in org.checkerframework.framework.type">AnnotatedTypeFactory.ParameterizedExecutableType</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#methodFromUse(com.sun.source.tree.MethodInvocationTree,boolean)" class="member-name-link">methodFromUse</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/jdk.compiler/com/sun/source/tree/MethodInvocationTree.html" title="class or interface in com.sun.source.tree" class="external-link">MethodInvocationTree</a>&nbsp;tree,
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected <a href="../../framework/type/AnnotatedTypeFactory.ParameterizedExecutableType.html" title="class in org.checkerframework.framework.type">AnnotatedTypeFactory.ParameterizedExecutableType</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#methodFromUse(com.sun.source.tree.MethodInvocationTree,boolean)" class="member-name-link">methodFromUse</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/jdk.compiler/com/sun/source/tree/MethodInvocationTree.html" title="class or interface in com.sun.source.tree" class="external-link">MethodInvocationTree</a>&nbsp;tree,
  boolean&nbsp;inferTypeArgs)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">The implementation of <a href="../../framework/type/AnnotatedTypeFactory.html#methodFromUse(com.sun.source.tree.MethodInvocationTree)"><code>AnnotatedTypeFactory.methodFromUse(MethodInvocationTree)</code></a> and <a href="../../framework/type/AnnotatedTypeFactory.html#methodFromUseWithoutTypeArgInference(com.sun.source.tree.MethodInvocationTree)"><code>AnnotatedTypeFactory.methodFromUseWithoutTypeArgInference(MethodInvocationTree)</code></a>.</div>
 </div>
 </div>
@@ -960,6 +965,19 @@ loadScripts(document, 'script');</script>
 <dd><code>node</code> - a CFG node</dd>
 <dt>Returns:</dt>
 <dd>true if <code>node</code> is an invocation of Map.get</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="isMapContainsKey(org.checkerframework.dataflow.cfg.node.Node)">
+<h3>isMapContainsKey</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">isMapContainsKey</span><wbr><span class="parameters">(<a href="../../dataflow/cfg/node/Node.html" title="class in org.checkerframework.dataflow.cfg.node">Node</a>&nbsp;node)</span></div>
+<div class="block">Returns true if <code>node</code> is an invocation of Map.containsKey.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>node</code> - a CFG node</dd>
+<dt>Returns:</dt>
+<dd>true if <code>node</code> is an invocation of Map.containsKey</dd>
 </dl>
 </section>
 </li>

@@ -98,11 +98,12 @@ loadScripts(document, 'script');</script>
 <span class="extends-implements">extends <a href="JavaExpressionConverter.html" title="class in org.checkerframework.dataflow.expression">JavaExpressionConverter</a></span></div>
 <div class="block">This class has methods to viewpoint-adapt <a href="JavaExpression.html" title="class in org.checkerframework.dataflow.expression"><code>JavaExpression</code></a> by replacing <a href="ThisReference.html" title="class in org.checkerframework.dataflow.expression"><code>ThisReference</code></a> and <a href="FormalParameter.html" title="class in org.checkerframework.dataflow.expression"><code>FormalParameter</code></a> expressions with the given <a href="JavaExpression.html" title="class in org.checkerframework.dataflow.expression"><code>JavaExpression</code></a>s.
 
- <p>If the expression that replaces <a href="ThisReference.html" title="class in org.checkerframework.dataflow.expression"><code>ThisReference</code></a>s is itself a <a href="ThisReference.html" title="class in org.checkerframework.dataflow.expression"><code>ThisReference</code></a>, a
- <a href="ThisReference.html" title="class in org.checkerframework.dataflow.expression"><code>ThisReference</code></a> of a class that is not a superclass of its class, such as <code>
- Outer.this</code>, denotes an enclosing instance. It is replaced by the <code>this</code> of the
- corresponding class that encloses the class of the replacement, or kept if that is the same
- class.</div>
+ <p>If the expression that replaces <a href="ThisReference.html" title="class in org.checkerframework.dataflow.expression"><code>ThisReference</code></a>s is itself a <a href="ThisReference.html" title="class in org.checkerframework.dataflow.expression"><code>ThisReference</code></a>, some
+ <a href="ThisReference.html" title="class in org.checkerframework.dataflow.expression"><code>ThisReference</code></a>s denote an enclosing instance, such as <code>Outer.this</code>: if the class
+ whose declaration the expression belongs to is known, the <code>this</code> of a class that encloses
+ it; otherwise, the <code>this</code> of a class that is not a superclass of the class of the
+ replacement. Such a <a href="ThisReference.html" title="class in org.checkerframework.dataflow.expression"><code>ThisReference</code></a> is replaced by the <code>this</code> of the corresponding
+ class that encloses the class of the replacement, or kept if that is the same class.</div>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -139,16 +140,27 @@ loadScripts(document, 'script');</script>
  thisReference</code> in <code>javaExpr</code>, except for the <code>this</code> of an enclosing class as
  described in <a href="ViewpointAdaptJavaExpression.html" title="class in org.checkerframework.dataflow.expression"><code>ViewpointAdaptJavaExpression</code></a>.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected <a href="JavaExpression.html" title="class in org.checkerframework.dataflow.expression">JavaExpression</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#visitFormalParameter(org.checkerframework.dataflow.expression.FormalParameter,java.lang.Void)" class="member-name-link">visitFormalParameter</a><wbr>(<a href="FormalParameter.html" title="class in org.checkerframework.dataflow.expression">FormalParameter</a>&nbsp;parameterExpr,
- <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Void.html" title="class or interface in java.lang" class="external-link">Void</a>&nbsp;unused)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Visit a <a href="FormalParameter.html" title="class in org.checkerframework.dataflow.expression"><code>FormalParameter</code></a>.</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="JavaExpression.html" title="class in org.checkerframework.dataflow.expression">JavaExpression</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#viewpointAdapt(org.checkerframework.dataflow.expression.JavaExpression,org.checkerframework.dataflow.expression.JavaExpression,java.util.List,javax.lang.model.element.TypeElement)" class="member-name-link">viewpointAdapt</a><wbr>(<a href="JavaExpression.html" title="class in org.checkerframework.dataflow.expression">JavaExpression</a>&nbsp;javaExpr,
+ <a href="../../checker/nullness/qual/Nullable.html" title="annotation interface in org.checkerframework.checker.nullness.qual">@Nullable</a> <a href="JavaExpression.html" title="class in org.checkerframework.dataflow.expression">JavaExpression</a>&nbsp;thisReference,
+ <a href="../../checker/nullness/qual/Nullable.html" title="annotation interface in org.checkerframework.checker.nullness.qual">@Nullable</a> <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="JavaExpression.html" title="class in org.checkerframework.dataflow.expression">JavaExpression</a>&gt;&nbsp;args,
+ <a href="../../checker/nullness/qual/Nullable.html" title="annotation interface in org.checkerframework.checker.nullness.qual">@Nullable</a> <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.compiler/javax/lang/model/element/TypeElement.html" title="class or interface in javax.lang.model.element" class="external-link">TypeElement</a>&nbsp;declaringClass)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Replace <a href="FormalParameter.html" title="class in org.checkerframework.dataflow.expression"><code>FormalParameter</code></a>s with <code>args</code> and <a href="ThisReference.html" title="class in org.checkerframework.dataflow.expression"><code>ThisReference</code></a> with <code>
+ thisReference</code> in <code>javaExpr</code>, an expression in the declaration of a member of <code>
+ declaringClass</code>, except for the <code>this</code> of a class that encloses <code>declaringClass</code>
+ as described in <a href="ViewpointAdaptJavaExpression.html" title="class in org.checkerframework.dataflow.expression"><code>ViewpointAdaptJavaExpression</code></a>.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected <a href="JavaExpression.html" title="class in org.checkerframework.dataflow.expression">JavaExpression</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#visitThisReference(org.checkerframework.dataflow.expression.ThisReference,java.lang.Void)" class="member-name-link">visitThisReference</a><wbr>(<a href="ThisReference.html" title="class in org.checkerframework.dataflow.expression">ThisReference</a>&nbsp;thisExpr,
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#visitFormalParameter(org.checkerframework.dataflow.expression.FormalParameter,java.lang.Void)" class="member-name-link">visitFormalParameter</a><wbr>(<a href="FormalParameter.html" title="class in org.checkerframework.dataflow.expression">FormalParameter</a>&nbsp;parameterExpr,
  <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Void.html" title="class or interface in java.lang" class="external-link">Void</a>&nbsp;unused)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Visit a <a href="FormalParameter.html" title="class in org.checkerframework.dataflow.expression"><code>FormalParameter</code></a>.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected <a href="JavaExpression.html" title="class in org.checkerframework.dataflow.expression">JavaExpression</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#visitThisReference(org.checkerframework.dataflow.expression.ThisReference,java.lang.Void)" class="member-name-link">visitThisReference</a><wbr>(<a href="ThisReference.html" title="class in org.checkerframework.dataflow.expression">ThisReference</a>&nbsp;thisExpr,
+ <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Void.html" title="class or interface in java.lang" class="external-link">Void</a>&nbsp;unused)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Visit a <a href="ThisReference.html" title="class in org.checkerframework.dataflow.expression"><code>ThisReference</code></a>.</div>
 </div>
 </div>
@@ -223,6 +235,30 @@ loadScripts(document, 'script');</script>
 <dd><code>thisReference</code> - the expression that replaces occurrences of <a href="ThisReference.html" title="class in org.checkerframework.dataflow.expression"><code>ThisReference</code></a>; if
      null, <a href="ThisReference.html" title="class in org.checkerframework.dataflow.expression"><code>ThisReference</code></a>s are not replaced</dd>
 <dd><code>args</code> - the expressions that replaces <a href="FormalParameter.html" title="class in org.checkerframework.dataflow.expression"><code>FormalParameter</code></a>s; if null, <a href="FormalParameter.html" title="class in org.checkerframework.dataflow.expression"><code>FormalParameter</code></a>s are not replaced</dd>
+<dt>Returns:</dt>
+<dd>the viewpoint-adapted expression</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="viewpointAdapt(org.checkerframework.dataflow.expression.JavaExpression,org.checkerframework.dataflow.expression.JavaExpression,java.util.List,javax.lang.model.element.TypeElement)">
+<h3>viewpointAdapt</h3>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="JavaExpression.html" title="class in org.checkerframework.dataflow.expression">JavaExpression</a></span>&nbsp;<span class="element-name">viewpointAdapt</span><wbr><span class="parameters">(<a href="JavaExpression.html" title="class in org.checkerframework.dataflow.expression">JavaExpression</a>&nbsp;javaExpr,
+ <a href="../../checker/nullness/qual/Nullable.html" title="annotation interface in org.checkerframework.checker.nullness.qual">@Nullable</a> <a href="JavaExpression.html" title="class in org.checkerframework.dataflow.expression">JavaExpression</a>&nbsp;thisReference,
+ <a href="../../checker/nullness/qual/Nullable.html" title="annotation interface in org.checkerframework.checker.nullness.qual">@Nullable</a> <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="JavaExpression.html" title="class in org.checkerframework.dataflow.expression">JavaExpression</a>&gt;&nbsp;args,
+ <a href="../../checker/nullness/qual/Nullable.html" title="annotation interface in org.checkerframework.checker.nullness.qual">@Nullable</a> <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.compiler/javax/lang/model/element/TypeElement.html" title="class or interface in javax.lang.model.element" class="external-link">TypeElement</a>&nbsp;declaringClass)</span></div>
+<div class="block">Replace <a href="FormalParameter.html" title="class in org.checkerframework.dataflow.expression"><code>FormalParameter</code></a>s with <code>args</code> and <a href="ThisReference.html" title="class in org.checkerframework.dataflow.expression"><code>ThisReference</code></a> with <code>
+ thisReference</code> in <code>javaExpr</code>, an expression in the declaration of a member of <code>
+ declaringClass</code>, except for the <code>this</code> of a class that encloses <code>declaringClass</code>
+ as described in <a href="ViewpointAdaptJavaExpression.html" title="class in org.checkerframework.dataflow.expression"><code>ViewpointAdaptJavaExpression</code></a>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>javaExpr</code> - the expression to viewpoint-adapt</dd>
+<dd><code>thisReference</code> - the expression that replaces occurrences of <a href="ThisReference.html" title="class in org.checkerframework.dataflow.expression"><code>ThisReference</code></a>; if
+     null, <a href="ThisReference.html" title="class in org.checkerframework.dataflow.expression"><code>ThisReference</code></a>s are not replaced</dd>
+<dd><code>args</code> - the expressions that replaces <a href="FormalParameter.html" title="class in org.checkerframework.dataflow.expression"><code>FormalParameter</code></a>s; if null, <a href="FormalParameter.html" title="class in org.checkerframework.dataflow.expression"><code>FormalParameter</code></a>s are not replaced</dd>
+<dd><code>declaringClass</code> - the class whose member's declaration <code>javaExpr</code> belongs to, or
+     null if it is not known</dd>
 <dt>Returns:</dt>
 <dd>the viewpoint-adapted expression</dd>
 </dl>

@@ -718,8 +718,8 @@ P&gt;&nbsp;R</code></div>
  <a href="../../checker/nullness/qual/Nullable.html" title="annotation interface in org.checkerframework.checker.nullness.qual">@Nullable</a> <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.compiler/javax/lang/model/type/TypeMirror.html" title="class or interface in javax.lang.model.type" class="external-link">TypeMirror</a>&nbsp;enclosingType)</span></div>
 <div class="block">Converts a javac <a href="https://docs.oracle.com/en/java/javase/21/docs/api/jdk.compiler/com/sun/source/tree/ExpressionTree.html" title="class or interface in com.sun.source.tree" class="external-link"><code>ExpressionTree</code></a> to a CF JavaExpression, as <a href="#fromTree(com.sun.source.tree.ExpressionTree)"><code>fromTree(ExpressionTree)</code></a> does, except for the receiver of an unqualified access to an
  instance member. That receiver is the <code>this</code> of the innermost class, among <code>
- enclosingType</code> and the classes that enclose it, that is the class that declares the member or
- a subclass of it. The CFG uses the same <code>this</code> for an <a href="../cfg/node/ImplicitThisNode.html" title="class in org.checkerframework.dataflow.cfg.node"><code>ImplicitThisNode</code></a>.</div>
+ enclosingType</code> and the classes that enclose it, that has the member: the class that declares
+ it, or a subclass of it that inherits it. The CFG uses the same <code>this</code> for an <a href="../cfg/node/ImplicitThisNode.html" title="class in org.checkerframework.dataflow.cfg.node"><code>ImplicitThisNode</code></a>.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>tree</code> - a javac tree</dd>
