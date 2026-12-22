@@ -3,7 +3,7 @@
 <!-- markdownlint-disable no-duplicate-heading -->
 <!-- pyml disable no-duplicate-heading -->
 
-## Version 3.55.1-eisop2 (December 20, 2026)
+## Version 3.55.1-eisop2 (December 21, 2026)
 
 ### User-visible changes
 
@@ -743,6 +743,17 @@ lists. It now gets `type.argument.type.incompatible`, as `clear(p)` does for a g
 `<@Nullable A> void clear(Box<A> b)`. Likewise, an inferred type argument with a qualifier parameter
 now gets `type.argument.invalid.hasqualparam`.
 
+The type of a local variable or resource variable declared using `var` is the type of its
+initializer, with dataflow refinements, as the dataflow analysis computes it the first time it
+analyzes the initializer; later requests for the type of the variable get the same type. The type
+depended on when it was first requested and on whether types were cached, so diagnostics differed
+between the default mode and `-AatfDoNotCache`, and with caching, `null` could be passed where an
+alias of a box of non-null elements, returned by a method with a `@PolyNull` signature, was
+expected. The initializer is now checked against the type of the variable, as for a declaration with
+an explicit type: where a later pass over a loop weakens the type of the initializer, the error is
+reported at the declaration. The type of a `var` variable initialized by a `switch` expression keeps
+the refinements of the result expressions.
+
 ### Implementation details
 
 A `ThisReference` equals another only if both are the `this` of the same class.  A checker that
@@ -755,6 +766,15 @@ inherited member, or to a member of an enclosing class, the `this` that the cont
 gives it.
 
 New method `ElementUtils.isMemberOf` returns true if a class declares or inherits a member.
+
+`CFAbstractTransfer.visitMarker` gives a `MarkerNode` no value. For the marker at the start of a
+resource declaration in a `try`-with-resources statement, it computed the type of the resource
+variable before the initializer was analyzed.
+
+The operands of a `SwitchExpressionNode` are the nodes of the result expressions and the synthetic
+variable to which they are assigned, and its constructor takes the nodes of the result expressions.
+The value of a switch expression is the more specific of the value of that variable and its type,
+which the type factory computes with the values of the result expressions.
 
 A new overload of `ViewpointAdaptJavaExpression.viewpointAdapt` takes the class whose member's
 declaration the adapted expression belongs to, so that the `this` of a class that encloses it is
@@ -852,7 +872,7 @@ eisop#2852, eisop#2853, eisop#2860, eisop#2863, eisop#2864, eisop#2870, eisop#28
 eisop#2874, eisop#2875, eisop#2877, eisop#2893, eisop#2894, eisop#2896, eisop#2900, eisop#2903,
 eisop#2904, eisop#2905, eisop#2907, eisop#2910, eisop#2911, eisop#2913, eisop#2915, eisop#2916,
 eisop#2918, eisop#2921, eisop#2922, eisop#2939, eisop#2940, eisop#2941, eisop#2942, eisop#2943,
-eisop#2945, eisop#2974, eisop#2981, eisop#2984, eisop#2988, eisop#3017.
+eisop#2945, eisop#2974, eisop#2981, eisop#2984, eisop#2988, eisop#3017, eisop#3023.
 
 ## Version 3.55.1-eisop1 (November 24, 2026)
 

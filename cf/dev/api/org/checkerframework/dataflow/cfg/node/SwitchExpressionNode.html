@@ -119,9 +119,10 @@ loadScripts(document, 'script');</script>
 <div class="summary-table two-column-summary">
 <div class="table-header col-first">Constructor</div>
 <div class="table-header col-last">Description</div>
-<div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(javax.lang.model.type.TypeMirror,com.sun.source.tree.Tree,org.checkerframework.dataflow.cfg.node.LocalVariableNode)" class="member-name-link">SwitchExpressionNode</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.compiler/javax/lang/model/type/TypeMirror.html" title="class or interface in javax.lang.model.type" class="external-link">TypeMirror</a>&nbsp;type,
+<div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(javax.lang.model.type.TypeMirror,com.sun.source.tree.Tree,org.checkerframework.dataflow.cfg.node.LocalVariableNode,java.util.List)" class="member-name-link">SwitchExpressionNode</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.compiler/javax/lang/model/type/TypeMirror.html" title="class or interface in javax.lang.model.type" class="external-link">TypeMirror</a>&nbsp;type,
  <a href="https://docs.oracle.com/en/java/javase/21/docs/api/jdk.compiler/com/sun/source/tree/Tree.html" title="class or interface in com.sun.source.tree" class="external-link">Tree</a>&nbsp;switchExpressionTree,
- <a href="LocalVariableNode.html" title="class in org.checkerframework.dataflow.cfg.node">LocalVariableNode</a>&nbsp;switchExpressionVar)</code></div>
+ <a href="LocalVariableNode.html" title="class in org.checkerframework.dataflow.cfg.node">LocalVariableNode</a>&nbsp;switchExpressionVar,
+ <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="Node.html" title="class in org.checkerframework.dataflow.cfg.node">Node</a>&gt;&nbsp;resultNodes)</code></div>
 <div class="col-last even-row-color">
 <div class="block">Creates a new SwitchExpressionNode.</div>
 </div>
@@ -196,11 +197,12 @@ P&gt;&nbsp;R</code></div>
 <h2>Constructor Details</h2>
 <ul class="member-list">
 <li>
-<section class="detail" id="&lt;init&gt;(javax.lang.model.type.TypeMirror,com.sun.source.tree.Tree,org.checkerframework.dataflow.cfg.node.LocalVariableNode)">
+<section class="detail" id="&lt;init&gt;(javax.lang.model.type.TypeMirror,com.sun.source.tree.Tree,org.checkerframework.dataflow.cfg.node.LocalVariableNode,java.util.List)">
 <h3>SwitchExpressionNode</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">SwitchExpressionNode</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.compiler/javax/lang/model/type/TypeMirror.html" title="class or interface in javax.lang.model.type" class="external-link">TypeMirror</a>&nbsp;type,
  <a href="https://docs.oracle.com/en/java/javase/21/docs/api/jdk.compiler/com/sun/source/tree/Tree.html" title="class or interface in com.sun.source.tree" class="external-link">Tree</a>&nbsp;switchExpressionTree,
- <a href="LocalVariableNode.html" title="class in org.checkerframework.dataflow.cfg.node">LocalVariableNode</a>&nbsp;switchExpressionVar)</span></div>
+ <a href="LocalVariableNode.html" title="class in org.checkerframework.dataflow.cfg.node">LocalVariableNode</a>&nbsp;switchExpressionVar,
+ <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="Node.html" title="class in org.checkerframework.dataflow.cfg.node">Node</a>&gt;&nbsp;resultNodes)</span></div>
 <div class="block">Creates a new SwitchExpressionNode.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
@@ -209,6 +211,7 @@ P&gt;&nbsp;R</code></div>
 <dd><code>switchExpressionVar</code> - a variable created by dataflow to which each result expression of
      the switch expression is assigned. Its value should be used for the value of the switch
      expression</dd>
+<dd><code>resultNodes</code> - the nodes of the result expressions of the switch expression</dd>
 </dl>
 </section>
 </li>
