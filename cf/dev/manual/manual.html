@@ -80,7 +80,7 @@ Custom pluggable types for Java
 <!--CUT STYLE book--><!--CUT DEF chapter 1 --><div class="center">
 <img src="CFLogo.png">
 </div><table class="title"><tr><td style="padding:1ex"><h1 class="titlemain">The Checker Framework Manual: <br>
-Custom pluggable types for Java</h1><h3 class="titlerest"><a href="https://eisop.github.io/"><span style="font-family:monospace">https://eisop.github.io/</span></a></h3><h3 class="titlerest">Version 3.55.1-eisop2 (21 Dec 2026)</h3></td></tr>
+Custom pluggable types for Java</h1><h3 class="titlerest"><a href="https://eisop.github.io/"><span style="font-family:monospace">https://eisop.github.io/</span></a></h3><h3 class="titlerest">Version 3.55.1-eisop2 (22 Dec 2026)</h3></td></tr>
 </table><p><span style="font-weight:bold">For the impatient:</span>
 Section <a href="#installation">1.3</a>
 describes how to <span style="font-weight:bold">install and use</span> pluggable type-checkers.</p><p>This manual is also available in <a href="https://eisop.github.io/cf/manual/checker-framework-manual.pdf">PDF</a>.</p><!--TOC chapter id="sec1" Contents-->
@@ -3743,11 +3743,13 @@ Section <a href="#called-methods-other">7.5</a>.
 the <a href="https://plugins.gradle.org/plugin/io.freefair.lombok">io.freefair.lombok</a> Gradle plugin automatically.
 However, note that the checker’s error messages refer to Lombok’s output, which is a variant of your source code
 that appears in a <span style="font-family:monospace">delombok</span> directory.
-To fix issues, you should edit your original source code, <span style="font-weight:bold">not</span> the files in the checker’s error messages.</p><p>If you use Lombok with a build system other than Gradle, you must configure it to do two tasks.
-If either of these is not done, the checker will not issue any errors on Lombok code.
+To fix issues, you should edit your original source code, <span style="font-weight:bold">not</span> the files in the checker’s error messages.</p><p>If you use Lombok with a build system other than Gradle, configure it to do two tasks:
 </p><ul class="itemize"><li class="li-itemize">set Lombok configuration option <span style="font-family:monospace">lombok.addLombokGeneratedAnnotation = true</span>
 </li><li class="li-itemize">delombok the code before passing it to the checker
-</li></ul>
+</li></ul><p>On JDK 9 and later, the checker also checks Lombok code when it runs after Lombok in the
+same <span style="font-family:monospace">javac</span> invocation, without delombok; for example, it reports a call to <span style="font-family:monospace">build()</span>
+of a Lombok <span style="font-family:monospace">@Builder</span> before the required setters. Delombok is the more reliable
+approach; see Section <a href="#lombok-typechecking">38.13.2</a>.</p>
 <!--TOC section id="called-methods-spec" Specifying your code-->
 <h2 id="called-methods-spec" class="section">7.3 Specifying your code <a href="#called-methods-spec"><img src="chainlink.svg" width="10" height="10"></a></h2><!--SEC END --><p>The Called Methods Checker reads method specifications (contracts) that
 state what a method requires when it is called. It warns if method
@@ -15047,18 +15049,35 @@ configuration key in your <span style="font-family:monospace">lombok.config</spa
 </pre><p>Directory <span style="font-family:monospace">docs/examples/lombok</span> contains an example Gradle project that
 augments the configuration key.</p>
 <!--TOC subsection id="lombok-typechecking" Type-checking code with Lombok annotations-->
-<h3 id="lombok-typechecking" class="subsection">38.13.2 Type-checking code with Lombok annotations <a href="#lombok-typechecking"><img src="chainlink.svg" width="10" height="10"></a></h3><!--SEC END --><p>If you run the Checker Framework and Lombok in the same <span style="font-family:monospace">javac</span>
-invocation, the Checker Framework cannot type-check a class that contains
-Lombok annotations. The way that Lombok changes the class prevents the
-Checker Framework from seeing any of the class. (The Checker Framework
-works fine on classes that do not contain Lombok annotations, including if
-they call Lombok-generated code.)</p><p>Therefore, you must run the Checker Framework in a postpass after the
-<span style="font-family:monospace">javac</span> that runs Lombok has completed. Use the
+<h3 id="lombok-typechecking" class="subsection">38.13.2 Type-checking code with Lombok annotations <a href="#lombok-typechecking"><img src="chainlink.svg" width="10" height="10"></a></h3><!--SEC END --><p>The most reliable way to type-check code that uses Lombok is to run the
+Checker Framework in a postpass after the <span style="font-family:monospace">javac</span> that runs Lombok has
+completed. Use the
 <a href="https://projectlombok.org/features/delombok">Delombok</a> tool
 (distributed with Lombok) to generate Java source code, then run the
 Checker Framework on that. The
 <a href="https://github.com/kelloggm/checkerframework-gradle-plugin">Checker
-Framework Gradle plugin</a> does this for you automatically.</p>
+Framework Gradle plugin</a> does this for you automatically.</p><p>You can also run the Checker Framework and Lombok in the same <span style="font-family:monospace">javac</span>
+invocation, with the checker after Lombok in the <span style="font-family:monospace">-processor</span> list.
+Lombok claims all annotations of the first round of annotation
+processing, so <span style="font-family:monospace">javac</span> does not run the checker in that round, and Lombok
+causes a second round, in which <span style="font-family:monospace">javac</span> runs the checker. On JDK 9 and
+later, the checker then still checks the classes declared in the source
+files given to <span style="font-family:monospace">javac</span>, both classes with Lombok annotations, including
+the code that Lombok adds to them, and classes without. For example, the
+Nullness Checker reports passing <span style="font-family:monospace">null</span> to a setter of a Lombok
+<span style="font-family:monospace">@Builder</span> for a <span style="font-family:monospace">@lombok.NonNull</span> field, and the Called Methods Checker
+reports a call to <span style="font-family:monospace">build()</span> before the required setters. Not every
+Lombok feature has been tested this way, so prefer Delombok where you
+can.</p><p>This does not work on JDK 8, where the checker checks only the root
+elements of the rounds in which <span style="font-family:monospace">javac</span> runs it: a class generated in
+one round is a root element of the next round, so it is checked only if
+<span style="font-family:monospace">javac</span> runs the checker in that next round. Nor does it help if
+<span style="font-family:monospace">javac</span> never runs the checker, as when a processor before it claims all
+annotations of the first round and no later round follows. A generated
+class that is a root element of a subsequent round in which <span style="font-family:monospace">javac</span> does
+not run the checker is not checked, either. A class in a source file
+that is not given to <span style="font-family:monospace">javac</span> but found on the source path is not
+checked, as without Lombok.</p>
 <!--TOC subsection id="lombok-maven" Maven Projects using Lombok-->
 <h3 id="lombok-maven" class="subsection">38.13.3 Maven Projects using Lombok <a href="#lombok-maven"><img src="chainlink.svg" width="10" height="10"></a></h3><!--SEC END --><p><a href="https://anthonywhitford.com/lombok.maven/lombok-maven-plugin/">Lombok Maven Plugin</a>
 can be used to delombok source code for Maven projects. The
@@ -17460,7 +17479,6 @@ bug, then you should contribute to the project in other ways. Thanks!</p>
 in the <span style="font-family:monospace">docs/CHANGELOG.md</span> file. This file is included in the
 Checker Framework distribution and is also available on the web at
 <a href="https://eisop.github.io/cf/CHANGELOG.md"><span style="font-family:monospace">https://eisop.github.io/cf/CHANGELOG.md</span></a>.</p><p>Developers who have contributed code to the Checker Framework include
-Werner Dietl.
 </p><p>In addition, too many users to list have provided valuable feedback, which
 has improved the toolset’s design and implementation.
 Thanks for your help!</p>

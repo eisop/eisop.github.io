@@ -98,6 +98,16 @@ loadScripts(document, 'script');</script>
 <span class="extends-implements">extends <a href="JavaExpressionConverter.html" title="class in org.checkerframework.dataflow.expression">JavaExpressionConverter</a></span></div>
 <div class="block">This class has methods to viewpoint-adapt <a href="JavaExpression.html" title="class in org.checkerframework.dataflow.expression"><code>JavaExpression</code></a> by replacing <a href="ThisReference.html" title="class in org.checkerframework.dataflow.expression"><code>ThisReference</code></a> and <a href="FormalParameter.html" title="class in org.checkerframework.dataflow.expression"><code>FormalParameter</code></a> expressions with the given <a href="JavaExpression.html" title="class in org.checkerframework.dataflow.expression"><code>JavaExpression</code></a>s.
 
+ <p>If the expression that replaces <a href="ThisReference.html" title="class in org.checkerframework.dataflow.expression"><code>ThisReference</code></a>s is a <a href="SuperReference.html" title="class in org.checkerframework.dataflow.expression"><code>SuperReference</code></a>, as for a
+ call <code>super.m()</code>, a field access and a call of a final or private method keep <code>
+ super</code>: <code>super</code> names a field also where a field of the subclass hides it, and selects
+ methods as in the declaration. A call of another method dispatches dynamically, so its receiver
+ is the <code>this</code> of the class in which <code>super</code> is used; if that class or one of its
+ interfaces declares a method of the same name, which <code>this</code> could select instead, the call
+ is replaced by an <a href="Unknown.html" title="class in org.checkerframework.dataflow.expression"><code>Unknown</code></a>, which equals no other expression; in a dependent type
+ annotation, an expression that contains it is an error. For the enclosing instances described
+ next, a <a href="SuperReference.html" title="class in org.checkerframework.dataflow.expression"><code>SuperReference</code></a> is treated as that <code>this</code>.
+
  <p>If the expression that replaces <a href="ThisReference.html" title="class in org.checkerframework.dataflow.expression"><code>ThisReference</code></a>s is itself a <a href="ThisReference.html" title="class in org.checkerframework.dataflow.expression"><code>ThisReference</code></a>, some
  <a href="ThisReference.html" title="class in org.checkerframework.dataflow.expression"><code>ThisReference</code></a>s denote an enclosing instance, such as <code>Outer.this</code>: if the class
  whose declaration the expression belongs to is known, the <code>this</code> of a class that encloses
@@ -158,9 +168,15 @@ loadScripts(document, 'script');</script>
 <div class="block">Visit a <a href="FormalParameter.html" title="class in org.checkerframework.dataflow.expression"><code>FormalParameter</code></a>.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected <a href="JavaExpression.html" title="class in org.checkerframework.dataflow.expression">JavaExpression</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#visitThisReference(org.checkerframework.dataflow.expression.ThisReference,java.lang.Void)" class="member-name-link">visitThisReference</a><wbr>(<a href="ThisReference.html" title="class in org.checkerframework.dataflow.expression">ThisReference</a>&nbsp;thisExpr,
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#visitMethodCall(org.checkerframework.dataflow.expression.MethodCall,java.lang.Void)" class="member-name-link">visitMethodCall</a><wbr>(<a href="MethodCall.html" title="class in org.checkerframework.dataflow.expression">MethodCall</a>&nbsp;methodCallExpr,
  <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Void.html" title="class or interface in java.lang" class="external-link">Void</a>&nbsp;unused)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Visit a <a href="MethodCall.html" title="class in org.checkerframework.dataflow.expression"><code>MethodCall</code></a>.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected <a href="JavaExpression.html" title="class in org.checkerframework.dataflow.expression">JavaExpression</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#visitThisReference(org.checkerframework.dataflow.expression.ThisReference,java.lang.Void)" class="member-name-link">visitThisReference</a><wbr>(<a href="ThisReference.html" title="class in org.checkerframework.dataflow.expression">ThisReference</a>&nbsp;thisExpr,
+ <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Void.html" title="class or interface in java.lang" class="external-link">Void</a>&nbsp;unused)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Visit a <a href="ThisReference.html" title="class in org.checkerframework.dataflow.expression"><code>ThisReference</code></a>.</div>
 </div>
 </div>
@@ -168,7 +184,7 @@ loadScripts(document, 'script');</script>
 </div>
 <div class="inherited-list">
 <h3 id="methods-inherited-from-class-org.checkerframework.dataflow.expression.JavaExpressionConverter">Methods inherited from class&nbsp;org.checkerframework.dataflow.expression.<a href="JavaExpressionConverter.html" title="class in org.checkerframework.dataflow.expression">JavaExpressionConverter</a></h3>
-<code><a href="JavaExpressionConverter.html#convert(java.util.List)">convert</a>, <a href="JavaExpressionConverter.html#convert(org.checkerframework.dataflow.expression.JavaExpression)">convert</a>, <a href="JavaExpressionConverter.html#visitArrayAccess(org.checkerframework.dataflow.expression.ArrayAccess,java.lang.Void)">visitArrayAccess</a>, <a href="JavaExpressionConverter.html#visitArrayCreation(org.checkerframework.dataflow.expression.ArrayCreation,java.lang.Void)">visitArrayCreation</a>, <a href="JavaExpressionConverter.html#visitBinaryOperation(org.checkerframework.dataflow.expression.BinaryOperation,java.lang.Void)">visitBinaryOperation</a>, <a href="JavaExpressionConverter.html#visitClassName(org.checkerframework.dataflow.expression.ClassName,java.lang.Void)">visitClassName</a>, <a href="JavaExpressionConverter.html#visitFieldAccess(org.checkerframework.dataflow.expression.FieldAccess,java.lang.Void)">visitFieldAccess</a>, <a href="JavaExpressionConverter.html#visitLocalVariable(org.checkerframework.dataflow.expression.LocalVariable,java.lang.Void)">visitLocalVariable</a>, <a href="JavaExpressionConverter.html#visitMethodCall(org.checkerframework.dataflow.expression.MethodCall,java.lang.Void)">visitMethodCall</a>, <a href="JavaExpressionConverter.html#visitSuperReference(org.checkerframework.dataflow.expression.SuperReference,java.lang.Void)">visitSuperReference</a>, <a href="JavaExpressionConverter.html#visitUnaryOperation(org.checkerframework.dataflow.expression.UnaryOperation,java.lang.Void)">visitUnaryOperation</a>, <a href="JavaExpressionConverter.html#visitUnknown(org.checkerframework.dataflow.expression.Unknown,java.lang.Void)">visitUnknown</a>, <a href="JavaExpressionConverter.html#visitValueLiteral(org.checkerframework.dataflow.expression.ValueLiteral,java.lang.Void)">visitValueLiteral</a></code></div>
+<code><a href="JavaExpressionConverter.html#convert(java.util.List)">convert</a>, <a href="JavaExpressionConverter.html#convert(org.checkerframework.dataflow.expression.JavaExpression)">convert</a>, <a href="JavaExpressionConverter.html#visitArrayAccess(org.checkerframework.dataflow.expression.ArrayAccess,java.lang.Void)">visitArrayAccess</a>, <a href="JavaExpressionConverter.html#visitArrayCreation(org.checkerframework.dataflow.expression.ArrayCreation,java.lang.Void)">visitArrayCreation</a>, <a href="JavaExpressionConverter.html#visitBinaryOperation(org.checkerframework.dataflow.expression.BinaryOperation,java.lang.Void)">visitBinaryOperation</a>, <a href="JavaExpressionConverter.html#visitClassName(org.checkerframework.dataflow.expression.ClassName,java.lang.Void)">visitClassName</a>, <a href="JavaExpressionConverter.html#visitFieldAccess(org.checkerframework.dataflow.expression.FieldAccess,java.lang.Void)">visitFieldAccess</a>, <a href="JavaExpressionConverter.html#visitLocalVariable(org.checkerframework.dataflow.expression.LocalVariable,java.lang.Void)">visitLocalVariable</a>, <a href="JavaExpressionConverter.html#visitSuperReference(org.checkerframework.dataflow.expression.SuperReference,java.lang.Void)">visitSuperReference</a>, <a href="JavaExpressionConverter.html#visitUnaryOperation(org.checkerframework.dataflow.expression.UnaryOperation,java.lang.Void)">visitUnaryOperation</a>, <a href="JavaExpressionConverter.html#visitUnknown(org.checkerframework.dataflow.expression.Unknown,java.lang.Void)">visitUnknown</a>, <a href="JavaExpressionConverter.html#visitValueLiteral(org.checkerframework.dataflow.expression.ValueLiteral,java.lang.Void)">visitValueLiteral</a></code></div>
 <div class="inherited-list">
 <h3 id="methods-inherited-from-class-org.checkerframework.dataflow.expression.JavaExpressionVisitor">Methods inherited from class&nbsp;org.checkerframework.dataflow.expression.<a href="JavaExpressionVisitor.html" title="class in org.checkerframework.dataflow.expression">JavaExpressionVisitor</a></h3>
 <code><a href="JavaExpressionVisitor.html#visit(org.checkerframework.dataflow.expression.JavaExpression,P)">visit</a></code></div>
@@ -279,6 +295,24 @@ loadScripts(document, 'script');</script>
 <dd><code>unused</code> - the parameter to pass to the visit method</dd>
 <dt>Returns:</dt>
 <dd>the result of visiting the <code>thisExpr</code></dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="visitMethodCall(org.checkerframework.dataflow.expression.MethodCall,java.lang.Void)">
+<h3>visitMethodCall</h3>
+<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type"><a href="JavaExpression.html" title="class in org.checkerframework.dataflow.expression">JavaExpression</a></span>&nbsp;<span class="element-name">visitMethodCall</span><wbr><span class="parameters">(<a href="MethodCall.html" title="class in org.checkerframework.dataflow.expression">MethodCall</a>&nbsp;methodCallExpr,
+ <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Void.html" title="class or interface in java.lang" class="external-link">Void</a>&nbsp;unused)</span></div>
+<div class="block"><span class="description-from-type-label">Description copied from class:&nbsp;<code><a href="JavaExpressionVisitor.html#visitMethodCall(org.checkerframework.dataflow.expression.MethodCall,P)">JavaExpressionVisitor</a></code></span></div>
+<div class="block">Visit a <a href="MethodCall.html" title="class in org.checkerframework.dataflow.expression"><code>MethodCall</code></a>.</div>
+<dl class="notes">
+<dt>Overrides:</dt>
+<dd><code><a href="JavaExpressionConverter.html#visitMethodCall(org.checkerframework.dataflow.expression.MethodCall,java.lang.Void)">visitMethodCall</a></code>&nbsp;in class&nbsp;<code><a href="JavaExpressionConverter.html" title="class in org.checkerframework.dataflow.expression">JavaExpressionConverter</a></code></dd>
+<dt>Parameters:</dt>
+<dd><code>methodCallExpr</code> - the JavaExpression to visit</dd>
+<dd><code>unused</code> - the parameter to pass to the visit method</dd>
+<dt>Returns:</dt>
+<dd>the result of visiting the <code>methodCallExpr</code></dd>
 </dl>
 </section>
 </li>

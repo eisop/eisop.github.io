@@ -120,8 +120,11 @@ loadScripts(document, 'script');</script>
        ProcessingEnvironment</code>.
    <li>Afterwards, the tool calls <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.compiler/javax/annotation/processing/AbstractProcessor.html#getSupportedAnnotationTypes()" title="class or interface in javax.annotation.processing" class="external-link"><code>getSupportedAnnotationTypes</code></a>, <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.compiler/javax/annotation/processing/AbstractProcessor.html#getSupportedOptions()" title="class or interface in javax.annotation.processing" class="external-link"><code>getSupportedOptions</code></a>, and <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.compiler/javax/annotation/processing/AbstractProcessor.html#getSupportedSourceVersion()" title="class or interface in javax.annotation.processing" class="external-link"><code>getSupportedSourceVersion</code></a>. These methods are only called once
        per run, not on each round.
-   <li>For each class containing a supported annotation, the tool calls <a href="#typeProcess(javax.lang.model.element.TypeElement,com.sun.source.util.TreePath)"><code>typeProcess</code></a> method on the <code>Processor</code>. The class
-       is guaranteed to be type-checked Java code and all the tree type and symbol information is
+   <li>For each class that is a root element of a round in which the tool calls <a href="#process(java.util.Set,javax.annotation.processing.RoundEnvironment)"><code>process</code></a>, the tool calls <a href="#typeProcess(javax.lang.model.element.TypeElement,com.sun.source.util.TreePath)"><code>typeProcess</code></a> method on
+       the <code>Processor</code>. On JDK 9 and later, for a processor that supports <code>"*"</code>, these
+       include the classes of the first round even if an earlier processor claimed all its
+       annotations, provided that the tool calls this processor in a later round. The class is
+       guaranteed to be type-checked Java code and all the tree type and symbol information is
        resolved.
    <li>Finally, the tool calls the <a href="#typeProcessingOver()"><code>typeProcessingOver</code></a> method on the
        <code>Processor</code>.

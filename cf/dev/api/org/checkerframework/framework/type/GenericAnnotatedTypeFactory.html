@@ -866,11 +866,13 @@ loadScripts(document, 'script');</script>
 <div class="block">Returns true if the <code>exprTree</code> is unreachable.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isVarTypeOfInitializer(com.sun.source.tree.VariableTree)" class="member-name-link">isVarTypeOfInitializer</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/jdk.compiler/com/sun/source/tree/VariableTree.html" title="class or interface in com.sun.source.tree" class="external-link">VariableTree</a>&nbsp;varTree)</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isVarTypeOf(com.sun.source.tree.VariableTree,org.checkerframework.framework.type.AnnotatedTypeMirror)" class="member-name-link">isVarTypeOf</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/jdk.compiler/com/sun/source/tree/VariableTree.html" title="class or interface in com.sun.source.tree" class="external-link">VariableTree</a>&nbsp;varTree,
+ <a href="AnnotatedTypeMirror.html" title="class in org.checkerframework.framework.type">AnnotatedTypeMirror</a>&nbsp;sourceType)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Returns true if <code>varTree</code>, a variable declared using <code>var</code> with an initializer,
- has the type of its initializer: the annotations of the two types are the same, including
- those of type arguments and enclosing types.</div>
+<div class="block">Returns true if the type recorded for <code>varTree</code>, a variable whose type is computed by
+ <code>getVarType(com.sun.source.tree.VariableTree, java.util.function.Supplier&lt;org.checkerframework.framework.type.AnnotatedTypeMirror&gt;)</code>, has the annotations of the type computed from <code>sourceType</code>: the
+ type of its initializer, the element type of the expression of an enhanced <code>for</code> loop,
+ or the type of the record component that a pattern variable is bound to.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected <a href="AnnotatedTypeFactory.ParameterizedExecutableType.html" title="class in org.checkerframework.framework.type">AnnotatedTypeFactory.ParameterizedExecutableType</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#methodFromUse(com.sun.source.tree.MethodInvocationTree,boolean)" class="member-name-link">methodFromUse</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/jdk.compiler/com/sun/source/tree/MethodInvocationTree.html" title="class or interface in com.sun.source.tree" class="external-link">MethodInvocationTree</a>&nbsp;tree,
@@ -2434,10 +2436,10 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="AnnotatedTypeMirror.html" title="class in org.checkerframework.framework.type">AnnotatedTypeMirror</a></span>&nbsp;<span class="element-name">getAnnotatedType</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/jdk.compiler/com/sun/source/tree/Tree.html" title="class or interface in com.sun.source.tree" class="external-link">Tree</a>&nbsp;tree)</span></div>
 <div class="block">Returns an AnnotatedTypeMirror representing the annotated type of <code>tree</code>.
 
- <p>The first time the dataflow analysis computes the node of the initializer of a variable
- declared using <code>var</code>, this records the type of the initializer as the type of the
- variable; see <code>getVarType(com.sun.source.tree.VariableTree)</code>. The refined values of the subexpressions of the
- initializer are available only while the analysis computes that node.</div>
+ <p>While the dataflow analysis computes the node of an expression from whose type the type of
+ a variable declared using <code>var</code> is computed, this records the type of the variable,
+ unless it has already been recorded; see <code>getVarType(com.sun.source.tree.VariableTree, java.util.function.Supplier&lt;org.checkerframework.framework.type.AnnotatedTypeMirror&gt;)</code>. The refined values of the
+ subexpressions of the expression are available only while the analysis computes its node.</div>
 <dl class="notes">
 <dt>Overrides:</dt>
 <dd><code><a href="AnnotatedTypeFactory.html#getAnnotatedType(com.sun.source.tree.Tree)">getAnnotatedType</a></code>&nbsp;in class&nbsp;<code><a href="AnnotatedTypeFactory.html" title="class in org.checkerframework.framework.type">AnnotatedTypeFactory</a></code></dd>
@@ -2449,20 +2451,27 @@ loadScripts(document, 'script');</script>
 </section>
 </li>
 <li>
-<section class="detail" id="isVarTypeOfInitializer(com.sun.source.tree.VariableTree)">
-<h3>isVarTypeOfInitializer</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">isVarTypeOfInitializer</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/jdk.compiler/com/sun/source/tree/VariableTree.html" title="class or interface in com.sun.source.tree" class="external-link">VariableTree</a>&nbsp;varTree)</span></div>
-<div class="block">Returns true if <code>varTree</code>, a variable declared using <code>var</code> with an initializer,
- has the type of its initializer: the annotations of the two types are the same, including
- those of type arguments and enclosing types. Then the initializer need not be checked against
- the type of the variable. The underlying types are not compared, as a captured type variable
- is a new one each time the type of the initializer is computed.</div>
+<section class="detail" id="isVarTypeOf(com.sun.source.tree.VariableTree,org.checkerframework.framework.type.AnnotatedTypeMirror)">
+<h3>isVarTypeOf</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">isVarTypeOf</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/jdk.compiler/com/sun/source/tree/VariableTree.html" title="class or interface in com.sun.source.tree" class="external-link">VariableTree</a>&nbsp;varTree,
+ <a href="AnnotatedTypeMirror.html" title="class in org.checkerframework.framework.type">AnnotatedTypeMirror</a>&nbsp;sourceType)</span></div>
+<div class="block">Returns true if the type recorded for <code>varTree</code>, a variable whose type is computed by
+ <code>getVarType(com.sun.source.tree.VariableTree, java.util.function.Supplier&lt;org.checkerframework.framework.type.AnnotatedTypeMirror&gt;)</code>, has the annotations of the type computed from <code>sourceType</code>: the
+ type of its initializer, the element type of the expression of an enhanced <code>for</code> loop,
+ or the type of the record component that a pattern variable is bound to. The annotations of
+ the type arguments, enclosing types, and other components of the types are compared, as well
+ as the primary annotations. Then only the primary annotations of <code>sourceType</code> need to
+ be checked against the type of the variable, whose primary annotations are defaulted rather
+ than recorded. The underlying types are not compared, as a captured type variable is a new
+ one each time <code>sourceType</code> is computed.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
-<dd><code>varTree</code> - a variable declared using <code>var</code> with an initializer</dd>
+<dd><code>varTree</code> - a variable</dd>
+<dd><code>sourceType</code> - the type from which the type of <code>varTree</code> is computed, as computed
+     when the analysis has finished; not modified</dd>
 <dt>Returns:</dt>
-<dd>true if the type of <code>varTree</code> has the same annotations as the type of its
-     initializer</dd>
+<dd>true if the type of <code>varTree</code> is computed by <code>getVarType(com.sun.source.tree.VariableTree, java.util.function.Supplier&lt;org.checkerframework.framework.type.AnnotatedTypeMirror&gt;)</code> and the type
+     recorded for it has the annotations of the type computed from <code>sourceType</code></dd>
 </dl>
 </section>
 </li>

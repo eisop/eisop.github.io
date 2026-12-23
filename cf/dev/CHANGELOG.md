@@ -3,7 +3,7 @@
 <!-- markdownlint-disable no-duplicate-heading -->
 <!-- pyml disable no-duplicate-heading -->
 
-## Version 3.55.1-eisop2 (December 21, 2026)
+## Version 3.55.1-eisop2 (December 22, 2026)
 
 ### User-visible changes
 
@@ -678,7 +678,24 @@ The explicit type arguments of a method reference with a raw type before `::`, a
 to no type parameter of the class.
 
 A flow refinement of a pure method call on `Outer.this` no longer applies to the same call on
-`this`, and vice versa: the two `this` references denote different objects.
+`this`, and vice versa: the two `this` references denote different objects.  The same now holds
+for a field access, and for an access through `super`: in an inner class that extends `Outer`,
+`Outer.this.f` is neither `this.f` nor `super.f`.  A refinement of `super.m()` for a pure method
+`m` applies to `this.m()`, and vice versa, only if both calls invoke the same implementation: if `m`
+is final or private, or if the class is final and neither it nor its interfaces declare a method
+named `m`.  An assignment through one of two such calls, as `this.holder().q = ...` for a final
+method `holder`, invalidates what is known about the other.  A contract of a method called through
+`super`, as `@EnsuresNonNullIf(result = true, expression = "m()")` of `super.hasM()`, is about
+`this` and its calls dispatch dynamically: it refines `this.m()`, not `super.m()`.  If the class,
+or a superclass below the class that declares `m`, declares another method named `m`, which
+`this.m()` could select instead, such a contract of a method called through `super` is not applied,
+and a dependent type annotation such as `@KeyFor("m()")` or `@IndexFor("m()")` cannot be expressed
+at the call: the result guarantees nothing, and every other annotation with such an expression, of
+a parameter, a type argument, or an array component, is reported as
+`expression.unparsable.type.invalid` at the call.  The same holds for a field accessed through
+`super`, including an annotation that replaces a type variable in its type, except for the primary
+annotation of a field that is only read.  This applies to an unqualified `super`; a qualified
+`Sub.super` is not handled.
 
 The checkers no longer crash with a `StackOverflowError` when they compare wildcard type arguments
 such as `Box<? extends Pair<? extends B, ? extends I>>`, where `Pair` is declared as
@@ -688,6 +705,15 @@ of such a type does not terminate in javac, so the checkers compare it without c
 An invalid type argument in the class instance creation of an anonymous class, as in
 `new G<@Tainted String>() {}`, and conflicting annotations on it, as in
 `new @Tainted @Untainted I() {}`, are reported once rather than twice.
+
+A variable declared using `var` without an initializer has the type arguments of the type that it is
+computed from, like a `var` variable with an initializer: the element type of the expression of an
+enhanced for loop, as in `for (var x : list)`, or the type of the record component that a pattern
+variable is bound to, as in `o instanceof Box(var x)`. Previously the type arguments were defaulted,
+which caused false positives and false negatives. As for a `var` variable with an initializer, the
+type arguments include the dataflow refinements of the expression, as the dataflow analysis computes
+them the first time it analyzes the expression. Where a later pass over a loop weakens the type of
+the expression, the error is reported at the loop or at the pattern variable.
 
 The checkers no longer lose the type arguments in the supertypes of a class that javac reads from
 the source path when `-implicit:none` is given, such as a superclass and the classes nested in it.
@@ -743,6 +769,14 @@ lists. It now gets `type.argument.type.incompatible`, as `clear(p)` does for a g
 `<@Nullable A> void clear(Box<A> b)`. Likewise, an inferred type argument with a qualifier parameter
 now gets `type.argument.invalid.hasqualparam`.
 
+When an annotation processor that runs before a checker, such as Lombok, claims all annotations of
+the first round of annotation processing, javac first runs the checker in a later round. On JDK 9
+and later, the checker now also checks the classes and packages declared in the source files given
+to javac, which are the root elements of the first round; previously it reported nothing for them.
+This applies to a subclass of `AbstractTypeProcessor` that supports `"*"`, as every checker does; a
+processor that supports only some annotations still processes only the root elements of the rounds
+in which javac calls it.
+
 The type of a local variable or resource variable declared using `var` is the type of its
 initializer, with dataflow refinements, as the dataflow analysis computes it the first time it
 analyzes the initializer; later requests for the type of the variable get the same type. The type
@@ -763,7 +797,23 @@ innermost class that encloses the tree to the new overloads
 `atMethodInvocation(MethodInvocationTree, TypeMirror)`, or
 `atConstructorInvocation(NewClassTree, TypeMirror)`.  They give an unqualified access to an
 inherited member, or to a member of an enclosing class, the `this` that the control flow graph
-gives it.
+gives it.  A `FieldAccess` through the `this` of one class does not equal one through the `this`
+of another class.  A `FieldAccess` through `super` equals one through the `this` of the class in
+which `super` is used, and no other; the `SuperReference` constructor takes that class.  A
+`MethodCall` through `super` equals one through that `this` only if no subclass can override the
+method or the class is final and declares no method of that name, and `syntacticEquals` agrees with
+`equals` for these receivers.  Viewpoint adaptation to a receiver `super` keeps `super` for a field
+access and for a call of a final or private method; another method call gets the `this` of the class
+in which `super` is used as its receiver, or becomes an `Unknown` if that class or one of its
+interfaces declares a method of the same name.  Such an `Unknown` prints as `?`; new method
+`Unknown.hasOriginalExpression` returns false for it.  `DependentTypesHelper` turns a
+viewpoint-adapted expression that contains such an `Unknown` into an error instead of writing it
+into the annotation, and replaces a primary annotation of the result of a method or constructor
+invocation that contains that error by the top qualifier.  New methods
+`DependentTypesHelper.checkMethodInvocationForInexpressibleExpressions` and
+`checkFieldAccessForInexpressibleExpressions`, which `BaseTypeVisitor` calls for each method
+invocation and for each field access through `super`, report every other annotation that contains
+that error.  `ErrorAnnoReplacer` no longer replaces such an annotation.
 
 New method `ElementUtils.isMemberOf` returns true if a class declares or inherits a member.
 
@@ -859,20 +909,21 @@ given range for such a type.
 
 ### Closed issues
 
-eisop#2292, eisop#2390, eisop#2392, eisop#2393, eisop#2395, eisop#2396, eisop#2397, eisop#2398,
-eisop#2420, eisop#2446, eisop#2524, eisop#2555, eisop#2691, eisop#2692, eisop#2693, eisop#2695,
-eisop#2708, eisop#2720, eisop#2721, eisop#2722, eisop#2724, eisop#2725, eisop#2730, eisop#2733,
-eisop#2735, eisop#2736, eisop#2737, eisop#2738, eisop#2743, eisop#2745, eisop#2746, eisop#2748,
-eisop#2749, eisop#2751, eisop#2754, eisop#2755, eisop#2756, eisop#2757, eisop#2758, eisop#2762,
-eisop#2765, eisop#2768, eisop#2771, eisop#2772, eisop#2775, eisop#2776, eisop#2780, eisop#2789,
-eisop#2790, eisop#2791, eisop#2801, eisop#2804, eisop#2805, eisop#2806, eisop#2807, eisop#2813,
-eisop#2814, eisop#2815, eisop#2816, eisop#2817, eisop#2818, eisop#2820, eisop#2822, eisop#2823,
-eisop#2826, eisop#2827, eisop#2828, eisop#2830, eisop#2833, eisop#2835, eisop#2837, eisop#2849,
-eisop#2852, eisop#2853, eisop#2860, eisop#2863, eisop#2864, eisop#2870, eisop#2871, eisop#2873,
-eisop#2874, eisop#2875, eisop#2877, eisop#2893, eisop#2894, eisop#2896, eisop#2900, eisop#2903,
-eisop#2904, eisop#2905, eisop#2907, eisop#2910, eisop#2911, eisop#2913, eisop#2915, eisop#2916,
-eisop#2918, eisop#2921, eisop#2922, eisop#2939, eisop#2940, eisop#2941, eisop#2942, eisop#2943,
-eisop#2945, eisop#2974, eisop#2981, eisop#2984, eisop#2988, eisop#3017, eisop#3023.
+eisop#2292, eisop#2310, eisop#2318, eisop#2390, eisop#2392, eisop#2393, eisop#2394, eisop#2395,
+eisop#2396, eisop#2397, eisop#2398, eisop#2420, eisop#2446, eisop#2524, eisop#2555, eisop#2635,
+eisop#2691, eisop#2692, eisop#2693, eisop#2695, eisop#2708, eisop#2720, eisop#2721, eisop#2722,
+eisop#2724, eisop#2725, eisop#2730, eisop#2733, eisop#2735, eisop#2736, eisop#2737, eisop#2738,
+eisop#2743, eisop#2745, eisop#2746, eisop#2748, eisop#2749, eisop#2751, eisop#2754, eisop#2755,
+eisop#2756, eisop#2757, eisop#2758, eisop#2762, eisop#2765, eisop#2768, eisop#2771, eisop#2772,
+eisop#2775, eisop#2776, eisop#2780, eisop#2789, eisop#2790, eisop#2791, eisop#2801, eisop#2804,
+eisop#2805, eisop#2806, eisop#2807, eisop#2813, eisop#2814, eisop#2815, eisop#2816, eisop#2817,
+eisop#2818, eisop#2820, eisop#2821, eisop#2822, eisop#2823, eisop#2826, eisop#2827, eisop#2828,
+eisop#2830, eisop#2833, eisop#2835, eisop#2837, eisop#2844, eisop#2849, eisop#2852, eisop#2853,
+eisop#2860, eisop#2863, eisop#2864, eisop#2870, eisop#2871, eisop#2873, eisop#2874, eisop#2875,
+eisop#2877, eisop#2893, eisop#2894, eisop#2896, eisop#2900, eisop#2903, eisop#2904, eisop#2905,
+eisop#2907, eisop#2910, eisop#2911, eisop#2913, eisop#2915, eisop#2916, eisop#2918, eisop#2921,
+eisop#2922, eisop#2939, eisop#2940, eisop#2941, eisop#2942, eisop#2943, eisop#2945, eisop#2974,
+eisop#2981, eisop#2984, eisop#2988, eisop#3017, eisop#3023.
 
 ## Version 3.55.1-eisop1 (November 24, 2026)
 
@@ -1656,15 +1707,15 @@ eisop#2081, eisop#2083, eisop#2084, eisop#2086, eisop#2089, eisop#2091, eisop#20
 eisop#2100, eisop#2104, eisop#2105, eisop#2106, eisop#2107, eisop#2114, eisop#2115, eisop#2135,
 eisop#2140, eisop#2146, eisop#2155, eisop#2156, eisop#2158, eisop#2159, eisop#2160, eisop#2163,
 eisop#2164, eisop#2179, eisop#2187, eisop#2224, eisop#2258, eisop#2259, eisop#2260, eisop#2261,
-eisop#2266, eisop#2267, eisop#2271, eisop#2287, eisop#2288, eisop#2290, eisop#2323, eisop#2324,
-eisop#2326, eisop#2329, eisop#2330, eisop#2332, eisop#2334, eisop#2335, eisop#2336, eisop#2337,
-eisop#2343, eisop#2344, eisop#2348, eisop#2349, eisop#2354, eisop#2355, eisop#2356, eisop#2357,
-eisop#2358, eisop#2366, eisop#2372, eisop#2389, eisop#2391, eisop#2404, eisop#2411, eisop#2418,
-eisop#2461, eisop#2478, eisop#2479, eisop#2485, eisop#2490, eisop#2491, eisop#2499, eisop#2574,
-eisop#2582, eisop#2590, eisop#2591, eisop#2592, eisop#2593, eisop#2594, eisop#2601, eisop#2602,
-eisop#2603, eisop#2612, eisop#2623, eisop#2625, eisop#2633, eisop#2640, eisop#2641, eisop#2642,
-eisop#2651, eisop#2655, eisop#2662, typetools#399, typetools#602, typetools#2816, typetools#3203,
-typetools#6291, typetools#8055.
+eisop#2266, eisop#2267, eisop#2271, eisop#2287, eisop#2288, eisop#2290, eisop#2294, eisop#2323,
+eisop#2324, eisop#2326, eisop#2329, eisop#2330, eisop#2332, eisop#2334, eisop#2335, eisop#2336,
+eisop#2337, eisop#2343, eisop#2344, eisop#2348, eisop#2349, eisop#2354, eisop#2355, eisop#2356,
+eisop#2357, eisop#2358, eisop#2366, eisop#2372, eisop#2389, eisop#2391, eisop#2404, eisop#2411,
+eisop#2418, eisop#2461, eisop#2478, eisop#2479, eisop#2485, eisop#2490, eisop#2491, eisop#2499,
+eisop#2574, eisop#2582, eisop#2590, eisop#2591, eisop#2592, eisop#2593, eisop#2594, eisop#2601,
+eisop#2602, eisop#2603, eisop#2612, eisop#2623, eisop#2625, eisop#2633, eisop#2640, eisop#2641,
+eisop#2642, eisop#2651, eisop#2655, eisop#2662, typetools#399, typetools#602, typetools#2816,
+typetools#3203, typetools#6291, typetools#8055.
 
 ## Version 3.55.1 (2026-04-03)
 

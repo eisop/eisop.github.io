@@ -116,6 +116,11 @@ loadScripts(document, 'script');</script>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">For Java 17+, returns true if <code>variableTree</code> was declared using <code>var</code>.</div>
 </div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static int</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#startPos(com.sun.tools.javac.tree.JCTree.JCVariableDecl)" class="member-name-link">startPos</a><wbr>(com.sun.tools.javac.tree.JCTree.JCVariableDecl&nbsp;variableTree)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">For Java 25, returns the start position that javac records for <code>variableTree</code>.</div>
+</div>
 </div>
 </div>
 </div>
@@ -148,6 +153,21 @@ loadScripts(document, 'script');</script>
 <dd><code>variableTree</code> - a variable tree</dd>
 <dt>Returns:</dt>
 <dd>true if <code>variableTree</code> was declared using <code>var</code> and using Java 17+</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="startPos(com.sun.tools.javac.tree.JCTree.JCVariableDecl)">
+<h3>startPos</h3>
+<div class="member-signature"><span class="annotations"><a href="../dataflow/qual/Pure.html" title="annotation interface in org.checkerframework.dataflow.qual">@Pure</a>
+</span><span class="modifiers">public static</span>&nbsp;<span class="return-type">int</span>&nbsp;<span class="element-name">startPos</span><wbr><span class="parameters">(com.sun.tools.javac.tree.JCTree.JCVariableDecl&nbsp;variableTree)</span></div>
+<div class="block">For Java 25, returns the start position that javac records for <code>variableTree</code>.
+ Otherwise, returns <code>Position.NOPOS</code>.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>variableTree</code> - a variable tree</dd>
+<dt>Returns:</dt>
+<dd>the start position of <code>variableTree</code> for Java 25, or <code>Position.NOPOS</code></dd>
 </dl>
 </section>
 </li>

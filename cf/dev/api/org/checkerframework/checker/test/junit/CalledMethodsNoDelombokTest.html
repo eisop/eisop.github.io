@@ -94,8 +94,10 @@ loadScripts(document, 'script');</script>
 <hr>
 <div class="type-signature"><span class="modifiers">public class </span><span class="element-name type-name-label">CalledMethodsNoDelombokTest</span>
 <span class="extends-implements">extends <a href="../../../framework/test/CheckerFrameworkPerDirectoryTest.html" title="class in org.checkerframework.framework.test">CheckerFrameworkPerDirectoryTest</a></span></div>
-<div class="block">This test suite exists to demonstrate and keep a record of the unsoundness that occurs when
- Lombok and the Checker Framework are run in the same invocation of javac.</div>
+<div class="block">Runs Lombok and the Called Methods Checker in the same invocation of javac, without delombok, and
+ checks that the Called Methods Checker reports the expected errors in code that Lombok changes.
+ Lombok claims all annotations of the first round, so javac first calls the checker in the second
+ round.</div>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -117,7 +119,9 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-first">Constructor</div>
 <div class="table-header col-last">Description</div>
 <div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(java.util.List)" class="member-name-link">CalledMethodsNoDelombokTest</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/File.html" title="class or interface in java.io" class="external-link">File</a>&gt;&nbsp;testFiles)</code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">Create a CalledMethodsNoDelombokTest.</div>
+</div>
 </div>
 </section>
 </li>
@@ -137,27 +141,27 @@ loadScripts(document, 'script');</script>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Check that the <a href="../../../framework/test/TypecheckResult.html" title="class in org.checkerframework.framework.test"><code>TypecheckResult</code></a> did not fail.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>[]</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#getTestDirs()" class="member-name-link">getTestDirs</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/File.html" title="class or interface in java.io" class="external-link">File</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#resolveTestDirectory()" class="member-name-link">resolveTestDirectory</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a><wbr>&lt;<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#customizeOptions(java.util.List)" class="member-name-link">customizeOptions</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;previousOptions)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Removes <code>-AajavaChecks</code>: Lombok adds members to the classes it changes, so their trees
+ do not correspond to the source code that the ajava checks compare them with.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>[]</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#getTestDirs()" class="member-name-link">getTestDirs</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">&nbsp;</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/File.html" title="class or interface in java.io" class="external-link">File</a></code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#resolveTestDirectory()" class="member-name-link">resolveTestDirectory</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Resolves the test root directory from the optional <a href="../../../framework/test/TestRootDirectory.html" title="annotation interface in org.checkerframework.framework.test"><code>TestRootDirectory</code></a> annotation or
  falls back to the default of <code>currentDir/tests</code>.</div>
-</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#run()" class="member-name-link">run</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">copy-pasted code from <a href="../../../framework/test/CheckerFrameworkPerDirectoryTest.html#run()"><code>CheckerFrameworkPerDirectoryTest.run()</code></a>, except that we change
- the annotation processors to <code>ANNOTATION_PROCS</code></div>
 </div>
 </div>
 </div>
 </div>
 <div class="inherited-list">
 <h3 id="methods-inherited-from-class-org.checkerframework.framework.test.CheckerFrameworkPerDirectoryTest">Methods inherited from class&nbsp;org.checkerframework.framework.test.<a href="../../../framework/test/CheckerFrameworkPerDirectoryTest.html" title="class in org.checkerframework.framework.test">CheckerFrameworkPerDirectoryTest</a></h3>
-<code><a href="../../../framework/test/CheckerFrameworkPerDirectoryTest.html#adjustTypecheckResult(org.checkerframework.framework.test.TypecheckResult)">adjustTypecheckResult</a>, <a href="../../../framework/test/CheckerFrameworkPerDirectoryTest.html#customizeOptions(java.util.List)">customizeOptions</a></code></div>
+<code><a href="../../../framework/test/CheckerFrameworkPerDirectoryTest.html#adjustTypecheckResult(org.checkerframework.framework.test.TypecheckResult)">adjustTypecheckResult</a>, <a href="../../../framework/test/CheckerFrameworkPerDirectoryTest.html#run()">run</a></code></div>
 <div class="inherited-list">
 <h3 id="methods-inherited-from-class-java.lang.Object">Methods inherited from class&nbsp;java.lang.<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></h3>
 <code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html#clone()" title="class or interface in java.lang" class="external-link">clone</a>, <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html#equals(java.lang.Object)" title="class or interface in java.lang" class="external-link">equals</a>, <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html#finalize()" title="class or interface in java.lang" class="external-link">finalize</a>, <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html#getClass()" title="class or interface in java.lang" class="external-link">getClass</a>, <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html#hashCode()" title="class or interface in java.lang" class="external-link">hashCode</a>, <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html#notify()" title="class or interface in java.lang" class="external-link">notify</a>, <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html#notifyAll()" title="class or interface in java.lang" class="external-link">notifyAll</a>, <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html#toString()" title="class or interface in java.lang" class="external-link">toString</a>, <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html#wait()" title="class or interface in java.lang" class="external-link">wait</a>, <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html#wait(long)" title="class or interface in java.lang" class="external-link">wait</a>, <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html#wait(long,int)" title="class or interface in java.lang" class="external-link">wait</a></code></div>
@@ -176,6 +180,11 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="&lt;init&gt;(java.util.List)">
 <h3>CalledMethodsNoDelombokTest</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">CalledMethodsNoDelombokTest</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/io/File.html" title="class or interface in java.io" class="external-link">File</a>&gt;&nbsp;testFiles)</span></div>
+<div class="block">Create a CalledMethodsNoDelombokTest.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>testFiles</code> - the files containing test code, which will be type-checked</dd>
+</dl>
 </section>
 </li>
 </ul>
@@ -193,14 +202,18 @@ loadScripts(document, 'script');</script>
 </section>
 </li>
 <li>
-<section class="detail" id="run()">
-<h3>run</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">run</span>()</div>
-<div class="block">copy-pasted code from <a href="../../../framework/test/CheckerFrameworkPerDirectoryTest.html#run()"><code>CheckerFrameworkPerDirectoryTest.run()</code></a>, except that we change
- the annotation processors to <code>ANNOTATION_PROCS</code></div>
+<section class="detail" id="customizeOptions(java.util.List)">
+<h3>customizeOptions</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;</span>&nbsp;<span class="element-name">customizeOptions</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&gt;&nbsp;previousOptions)</span></div>
+<div class="block">Removes <code>-AajavaChecks</code>: Lombok adds members to the classes it changes, so their trees
+ do not correspond to the source code that the ajava checks compare them with.</div>
 <dl class="notes">
 <dt>Overrides:</dt>
-<dd><code><a href="../../../framework/test/CheckerFrameworkPerDirectoryTest.html#run()">run</a></code>&nbsp;in class&nbsp;<code><a href="../../../framework/test/CheckerFrameworkPerDirectoryTest.html" title="class in org.checkerframework.framework.test">CheckerFrameworkPerDirectoryTest</a></code></dd>
+<dd><code><a href="../../../framework/test/CheckerFrameworkPerDirectoryTest.html#customizeOptions(java.util.List)">customizeOptions</a></code>&nbsp;in class&nbsp;<code><a href="../../../framework/test/CheckerFrameworkPerDirectoryTest.html" title="class in org.checkerframework.framework.test">CheckerFrameworkPerDirectoryTest</a></code></dd>
+<dt>Parameters:</dt>
+<dd><code>previousOptions</code> - the options specified in the constructor</dd>
+<dt>Returns:</dt>
+<dd><code>previousOptions</code> without <code>-AajavaChecks</code></dd>
 </dl>
 </section>
 </li>

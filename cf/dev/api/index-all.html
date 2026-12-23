@@ -4976,11 +4976,13 @@ loadScripts(document, 'script');</script>
 <dd>&nbsp;</dd>
 <dt><a href="org/checkerframework/checker/test/junit/CalledMethodsNoDelombokTest.html" class="type-name-link" title="class in org.checkerframework.checker.test.junit">CalledMethodsNoDelombokTest</a> - Class in <a href="org/checkerframework/checker/test/junit/package-summary.html">org.checkerframework.checker.test.junit</a></dt>
 <dd>
-<div class="block">This test suite exists to demonstrate and keep a record of the unsoundness that occurs when
- Lombok and the Checker Framework are run in the same invocation of javac.</div>
+<div class="block">Runs Lombok and the Called Methods Checker in the same invocation of javac, without delombok, and
+ checks that the Called Methods Checker reports the expected errors in code that Lombok changes.</div>
 </dd>
 <dt><a href="org/checkerframework/checker/test/junit/CalledMethodsNoDelombokTest.html#%3Cinit%3E(java.util.List)" class="member-name-link">CalledMethodsNoDelombokTest(List&lt;File&gt;)</a> - Constructor for class org.checkerframework.checker.test.junit.<a href="org/checkerframework/checker/test/junit/CalledMethodsNoDelombokTest.html" title="class in org.checkerframework.checker.test.junit">CalledMethodsNoDelombokTest</a></dt>
-<dd>&nbsp;</dd>
+<dd>
+<div class="block">Create a CalledMethodsNoDelombokTest.</div>
+</dd>
 <dt><a href="org/checkerframework/checker/calledmethods/qual/CalledMethodsPredicate.html" class="type-name-link" title="annotation interface in org.checkerframework.checker.calledmethods.qual">CalledMethodsPredicate</a> - Annotation Interface in <a href="org/checkerframework/checker/calledmethods/qual/package-summary.html">org.checkerframework.checker.calledmethods.qual</a></dt>
 <dd>
 <div class="block">This annotation represents a predicate on <code>@</code><a href="org/checkerframework/checker/calledmethods/qual/CalledMethods.html" title="annotation interface in org.checkerframework.checker.calledmethods.qual"><code>CalledMethods</code></a> annotations.</div>
@@ -5952,6 +5954,12 @@ loadScripts(document, 'script');</script>
 <div class="block">Prints a diagnostic before checking an extends or implements clause, if the <code>
  -Ashowchecks</code> command-line option is provided.</div>
 </dd>
+<dt><a href="org/checkerframework/framework/util/dependenttypes/DependentTypesHelper.html#checkFieldAccessForInexpressibleExpressions(java.util.function.Supplier,com.sun.source.tree.MemberSelectTree,boolean)" class="member-name-link">checkFieldAccessForInexpressibleExpressions(Supplier&lt;? extends AnnotatedTypeMirror&gt;, MemberSelectTree, boolean)</a> - Method in class org.checkerframework.framework.util.dependenttypes.<a href="org/checkerframework/framework/util/dependenttypes/DependentTypesHelper.html" title="class in org.checkerframework.framework.util.dependenttypes">DependentTypesHelper</a></dt>
+<dd>
+<div class="block">Reports an error at <code>tree</code> for each dependent type annotation in the type of the field
+ access <code>tree</code>, whose receiver is <code>super</code>, with an expression that cannot be
+ expressed at <code>tree</code>.</div>
+</dd>
 <dt><a href="org/checkerframework/common/basetype/BaseTypeVisitor.html#checkFieldInvariantDeclarations(com.sun.source.tree.ClassTree)" class="member-name-link">checkFieldInvariantDeclarations(ClassTree)</a> - Method in class org.checkerframework.common.basetype.<a href="org/checkerframework/common/basetype/BaseTypeVisitor.html" title="class in org.checkerframework.common.basetype">BaseTypeVisitor</a></dt>
 <dd>
 <div class="block">Check that the field invariant declaration annotations meet the following requirements:
@@ -6005,6 +6013,11 @@ loadScripts(document, 'script');</script>
 <div class="block">Like <a href="org/checkerframework/common/basetype/BaseTypeVisitor.html#checkMethodInvocability(org.checkerframework.framework.type.AnnotatedTypeMirror.AnnotatedExecutableType,com.sun.source.tree.MethodInvocationTree)"><code>BaseTypeVisitor.checkMethodInvocability(AnnotatedExecutableType, MethodInvocationTree)</code></a>, but
  uses <code>receiverType</code> as the type of the receiver instead of asking the type factory for
  the type of <code>tree</code>'s receiver.</div>
+</dd>
+<dt><a href="org/checkerframework/framework/util/dependenttypes/DependentTypesHelper.html#checkMethodInvocationForInexpressibleExpressions(org.checkerframework.framework.type.AnnotatedTypeMirror.AnnotatedExecutableType,com.sun.source.tree.MethodInvocationTree)" class="member-name-link">checkMethodInvocationForInexpressibleExpressions(AnnotatedTypeMirror.AnnotatedExecutableType, MethodInvocationTree)</a> - Method in class org.checkerframework.framework.util.dependenttypes.<a href="org/checkerframework/framework/util/dependenttypes/DependentTypesHelper.html" title="class in org.checkerframework.framework.util.dependenttypes">DependentTypesHelper</a></dt>
+<dd>
+<div class="block">Reports an error at <code>tree</code> for each dependent type annotation in <code>methodType</code>
+ with an expression that cannot be expressed at <code>tree</code>.</div>
 </dd>
 <dt><a href="org/checkerframework/common/basetype/BaseTypeVisitor.html#checkMethodReferenceAsOverride(com.sun.source.tree.MemberReferenceTree,java.lang.Void)" class="member-name-link">checkMethodReferenceAsOverride(MemberReferenceTree, Void)</a> - Method in class org.checkerframework.common.basetype.<a href="org/checkerframework/common/basetype/BaseTypeVisitor.html" title="class in org.checkerframework.common.basetype">BaseTypeVisitor</a></dt>
 <dd>
@@ -8165,6 +8178,11 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Returns true if some subexpression is <a href="org/checkerframework/dataflow/expression/Unknown.html" title="class in org.checkerframework.dataflow.expression"><code>Unknown</code></a>.</div>
 </dd>
+<dt><a href="org/checkerframework/framework/util/dependenttypes/DependentTypesHelper.html#containsUnwritableUnknown(org.checkerframework.dataflow.expression.JavaExpression)" class="member-name-link">containsUnwritableUnknown(JavaExpression)</a> - Static method in class org.checkerframework.framework.util.dependenttypes.<a href="org/checkerframework/framework/util/dependenttypes/DependentTypesHelper.html" title="class in org.checkerframework.framework.util.dependenttypes">DependentTypesHelper</a></dt>
+<dd>
+<div class="block">Returns true if <code>expr</code> contains an <a href="org/checkerframework/dataflow/expression/Unknown.html" title="class in org.checkerframework.dataflow.expression"><code>Unknown</code></a> that was not created from an
+ expression.</div>
+</dd>
 <dt><a href="org/checkerframework/afu/scenelib/util/coll/WrapperMap.html#containsValue(java.lang.Object)" class="member-name-link">containsValue(Object)</a> - Method in class org.checkerframework.afu.scenelib.util.coll.<a href="org/checkerframework/afu/scenelib/util/coll/WrapperMap.html" title="class in org.checkerframework.afu.scenelib.util.coll">WrapperMap</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="org/checkerframework/framework/flow/CopyOnWriteMap.html#containsValue(java.lang.Object)" class="member-name-link">containsValue(Object)</a> - Method in class org.checkerframework.framework.flow.<a href="org/checkerframework/framework/flow/CopyOnWriteMap.html" title="class in org.checkerframework.framework.flow">CopyOnWriteMap</a></dt>
@@ -9680,6 +9698,16 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Create a CustomAliasTest with the Nullness Checker and the Purity Checker.</div>
 </dd>
+<dt><a href="org/checkerframework/checker/test/junit/CalledMethodsNoDelombokTest.html#customizeOptions(java.util.List)" class="member-name-link">customizeOptions(List&lt;String&gt;)</a> - Method in class org.checkerframework.checker.test.junit.<a href="org/checkerframework/checker/test/junit/CalledMethodsNoDelombokTest.html" title="class in org.checkerframework.checker.test.junit">CalledMethodsNoDelombokTest</a></dt>
+<dd>
+<div class="block">Removes <code>-AajavaChecks</code>: Lombok adds members to the classes it changes, so their trees
+ do not correspond to the source code that the ajava checks compare them with.</div>
+</dd>
+<dt><a href="org/checkerframework/checker/test/junit/NullnessNoDelombokTest.html#customizeOptions(java.util.List)" class="member-name-link">customizeOptions(List&lt;String&gt;)</a> - Method in class org.checkerframework.checker.test.junit.<a href="org/checkerframework/checker/test/junit/NullnessNoDelombokTest.html" title="class in org.checkerframework.checker.test.junit">NullnessNoDelombokTest</a></dt>
+<dd>
+<div class="block">Removes <code>-AajavaChecks</code>: Lombok adds members to the classes it changes, so their trees
+ do not correspond to the source code that the ajava checks compare them with.</div>
+</dd>
 <dt><a href="org/checkerframework/framework/test/CheckerFrameworkPerDirectoryTest.html#customizeOptions(java.util.List)" class="member-name-link">customizeOptions(List&lt;String&gt;)</a> - Method in class org.checkerframework.framework.test.<a href="org/checkerframework/framework/test/CheckerFrameworkPerDirectoryTest.html" title="class in org.checkerframework.framework.test">CheckerFrameworkPerDirectoryTest</a></dt>
 <dd>
 <div class="block">Override this method if you would like to supply a checker command-line option that depends
@@ -10385,8 +10413,8 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="org/checkerframework/framework/util/dependenttypes/DependentTypesHelper.ErrorAnnoReplacer.html" class="type-name-link" title="class in org.checkerframework.framework.util.dependenttypes">DependentTypesHelper.ErrorAnnoReplacer</a> - Class in <a href="org/checkerframework/framework/util/dependenttypes/package-summary.html">org.checkerframework.framework.util.dependenttypes</a></dt>
 <dd>
-<div class="block">Replaces a dependent type annotation with a parser error with the top qualifier in the
- hierarchy.</div>
+<div class="block">Replaces a dependent type annotation with a parse error, other than an expression that cannot
+ be expressed here, with the top qualifier in the hierarchy.</div>
 </dd>
 <dt><a href="org/checkerframework/framework/util/dependenttypes/DependentTypesHelper.ViewpointAdaptedCopier.html" class="type-name-link" title="class in org.checkerframework.framework.util.dependenttypes">DependentTypesHelper.ViewpointAdaptedCopier</a> - Class in <a href="org/checkerframework/framework/util/dependenttypes/package-summary.html">org.checkerframework.framework.util.dependenttypes</a></dt>
 <dd>
@@ -12300,7 +12328,8 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/checkerframework/framework/util/dependenttypes/DependentTypesHelper.html#errorAnnoReplacer" class="member-name-link">errorAnnoReplacer</a> - Variable in class org.checkerframework.framework.util.dependenttypes.<a href="org/checkerframework/framework/util/dependenttypes/DependentTypesHelper.html" title="class in org.checkerframework.framework.util.dependenttypes">DependentTypesHelper</a></dt>
 <dd>
 <div class="block">This scans the annotated type and replaces any dependent type annotation that has a parse
- error with the top annotation in the hierarchy.</div>
+ error, other than an expression that cannot be expressed here, with the top annotation in the
+ hierarchy.</div>
 </dd>
 <dt><a href="org/checkerframework/framework/testchecker/errorcount/ErrorCountChecker.html" class="type-name-link" title="class in org.checkerframework.framework.testchecker.errorcount">ErrorCountChecker</a> - Class in <a href="org/checkerframework/framework/testchecker/errorcount/package-summary.html">org.checkerframework.framework.testchecker.errorcount</a></dt>
 <dd>
@@ -12997,6 +13026,10 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/checkerframework/dataflow/expression/FieldAccess.html#%3Cinit%3E(org.checkerframework.dataflow.expression.JavaExpression,org.checkerframework.dataflow.cfg.node.FieldAccessNode)" class="member-name-link">FieldAccess(JavaExpression, FieldAccessNode)</a> - Constructor for class org.checkerframework.dataflow.expression.<a href="org/checkerframework/dataflow/expression/FieldAccess.html" title="class in org.checkerframework.dataflow.expression">FieldAccess</a></dt>
 <dd>
 <div class="block">Create a <code>FieldAccess</code>.</div>
+</dd>
+<dt><a href="org/checkerframework/dataflow/expression/ReceiverEqualityTest.html#fieldAccesses()" class="member-name-link">fieldAccesses()</a> - Method in class org.checkerframework.dataflow.expression.<a href="org/checkerframework/dataflow/expression/ReceiverEqualityTest.html" title="class in org.checkerframework.dataflow.expression">ReceiverEqualityTest</a></dt>
+<dd>
+<div class="block"><code>this.f</code> and <code>super.f</code> are the same field only in the same class.</div>
 </dd>
 <dt><a href="org/checkerframework/dataflow/cfg/node/FieldAccessNode.html" class="type-name-link" title="class in org.checkerframework.dataflow.cfg.node">FieldAccessNode</a> - Class in <a href="org/checkerframework/dataflow/cfg/node/package-summary.html">org.checkerframework.dataflow.cfg.node</a></dt>
 <dd>
@@ -17815,6 +17848,12 @@ loadScripts(document, 'script');</script>
  pattern, returns the type of the record component that the pattern is matched against,
  whether or not the pattern matches null.</div>
 </dd>
+<dt><a href="org/checkerframework/framework/util/AnnotatedTypes.html#getRecordComponentType(org.checkerframework.framework.type.AnnotatedTypeFactory,com.sun.source.tree.VariableTree,org.checkerframework.framework.type.AnnotatedTypeMirror)" class="member-name-link">getRecordComponentType(AnnotatedTypeFactory, VariableTree, AnnotatedTypeMirror)</a> - Static method in class org.checkerframework.framework.util.<a href="org/checkerframework/framework/util/AnnotatedTypes.html" title="class in org.checkerframework.framework.util">AnnotatedTypes</a></dt>
+<dd>
+<div class="block">Like <a href="org/checkerframework/framework/util/AnnotatedTypes.html#getRecordComponentType(org.checkerframework.framework.type.AnnotatedTypeFactory,com.sun.source.tree.VariableTree)"><code>AnnotatedTypes.getRecordComponentType(AnnotatedTypeFactory, VariableTree)</code></a>, but uses <code>
+ operandType</code> as the type of the operand of the <code>instanceof</code>, or the selector of the
+ <code>switch</code>, against which the outermost pattern is matched, instead of computing it.</div>
+</dd>
 <dt><a href="org/checkerframework/dataflow/cfg/node/InstanceOfNode.html#getRefType()" class="member-name-link">getRefType()</a> - Method in class org.checkerframework.dataflow.cfg.node.<a href="org/checkerframework/dataflow/cfg/node/InstanceOfNode.html" title="class in org.checkerframework.dataflow.cfg.node">InstanceOfNode</a></dt>
 <dd>
 <div class="block">The reference type being tested against.</div>
@@ -20739,6 +20778,11 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/checkerframework/framework/source/SourceChecker.html#hasOptionNoSubcheckers(java.lang.String)" class="member-name-link">hasOptionNoSubcheckers(String)</a> - Method in class org.checkerframework.framework.source.<a href="org/checkerframework/framework/source/SourceChecker.html" title="class in org.checkerframework.framework.source">SourceChecker</a></dt>
 <dd>
 <div class="block">Like <a href="org/checkerframework/framework/source/SourceChecker.html#hasOption(java.lang.String)"><code>SourceChecker.hasOption(java.lang.String)</code></a>, but checks whether the given option is passed to this checker.</div>
+</dd>
+<dt><a href="org/checkerframework/dataflow/expression/Unknown.html#hasOriginalExpression()" class="member-name-link">hasOriginalExpression()</a> - Method in class org.checkerframework.dataflow.expression.<a href="org/checkerframework/dataflow/expression/Unknown.html" title="class in org.checkerframework.dataflow.expression">Unknown</a></dt>
+<dd>
+<div class="block">Returns true if this was created from an expression, such as a tree or a node, whose string
+ representation <a href="org/checkerframework/dataflow/expression/Unknown.html#toString()"><code>Unknown.toString()</code></a> returns.</div>
 </dd>
 <dt><a href="org/checkerframework/framework/type/GenericAnnotatedTypeFactory.html#hasOrIsSubchecker" class="member-name-link">hasOrIsSubchecker</a> - Variable in class org.checkerframework.framework.type.<a href="org/checkerframework/framework/type/GenericAnnotatedTypeFactory.html" title="class in org.checkerframework.framework.type">GenericAnnotatedTypeFactory</a></dt>
 <dd>
@@ -25163,11 +25207,12 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Returns true if the <code>variableTree</code> is declared using the <code>var</code> Java keyword.</div>
 </dd>
-<dt><a href="org/checkerframework/framework/type/GenericAnnotatedTypeFactory.html#isVarTypeOfInitializer(com.sun.source.tree.VariableTree)" class="member-name-link">isVarTypeOfInitializer(VariableTree)</a> - Method in class org.checkerframework.framework.type.<a href="org/checkerframework/framework/type/GenericAnnotatedTypeFactory.html" title="class in org.checkerframework.framework.type">GenericAnnotatedTypeFactory</a></dt>
+<dt><a href="org/checkerframework/framework/type/GenericAnnotatedTypeFactory.html#isVarTypeOf(com.sun.source.tree.VariableTree,org.checkerframework.framework.type.AnnotatedTypeMirror)" class="member-name-link">isVarTypeOf(VariableTree, AnnotatedTypeMirror)</a> - Method in class org.checkerframework.framework.type.<a href="org/checkerframework/framework/type/GenericAnnotatedTypeFactory.html" title="class in org.checkerframework.framework.type">GenericAnnotatedTypeFactory</a></dt>
 <dd>
-<div class="block">Returns true if <code>varTree</code>, a variable declared using <code>var</code> with an initializer,
- has the type of its initializer: the annotations of the two types are the same, including
- those of type arguments and enclosing types.</div>
+<div class="block">Returns true if the type recorded for <code>varTree</code>, a variable whose type is computed by
+ <code>GenericAnnotatedTypeFactory.getVarType(com.sun.source.tree.VariableTree, java.util.function.Supplier&lt;org.checkerframework.framework.type.AnnotatedTypeMirror&gt;)</code>, has the annotations of the type computed from <code>sourceType</code>: the
+ type of its initializer, the element type of the expression of an enhanced <code>for</code> loop,
+ or the type of the record component that a pattern variable is bound to.</div>
 </dd>
 <dt><a href="org/checkerframework/dataflow/cfg/visualize/CFGVisualizeOptions.html#isVerbose()" class="member-name-link">isVerbose()</a> - Method in class org.checkerframework.dataflow.cfg.visualize.<a href="org/checkerframework/dataflow/cfg/visualize/CFGVisualizeOptions.html" title="class in org.checkerframework.dataflow.cfg.visualize">CFGVisualizeOptions</a></dt>
 <dd>
@@ -27473,6 +27518,11 @@ loadScripts(document, 'script');</script>
 <div class="block">Information collected about the expressions to which method calls evaluate, using the
  internal representation <a href="org/checkerframework/dataflow/expression/MethodCall.html" title="class in org.checkerframework.dataflow.expression"><code>MethodCall</code></a>.</div>
 </dd>
+<dt><a href="org/checkerframework/dataflow/expression/ReceiverEqualityTest.html#methodCalls()" class="member-name-link">methodCalls()</a> - Method in class org.checkerframework.dataflow.expression.<a href="org/checkerframework/dataflow/expression/ReceiverEqualityTest.html" title="class in org.checkerframework.dataflow.expression">ReceiverEqualityTest</a></dt>
+<dd>
+<div class="block"><code>this.m()</code> and <code>super.m()</code> are the same call only in the same class and only if
+ <code>m</code> cannot be overridden there.</div>
+</dd>
 <dt><a href="org/checkerframework/afu/annotator/scanner/MethodCallScanner.html" class="type-name-link" title="class in org.checkerframework.afu.annotator.scanner">MethodCallScanner</a> - Class in <a href="org/checkerframework/afu/annotator/scanner/package-summary.html">org.checkerframework.afu.annotator.scanner</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="org/checkerframework/checker/signature/qual/MethodDescriptor.html" class="type-name-link" title="annotation interface in org.checkerframework.checker.signature.qual">MethodDescriptor</a> - Annotation Interface in <a href="org/checkerframework/checker/signature/qual/package-summary.html">org.checkerframework.checker.signature.qual</a></dt>
@@ -28916,11 +28966,13 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="org/checkerframework/checker/test/junit/NullnessNoDelombokTest.html" class="type-name-link" title="class in org.checkerframework.checker.test.junit">NullnessNoDelombokTest</a> - Class in <a href="org/checkerframework/checker/test/junit/package-summary.html">org.checkerframework.checker.test.junit</a></dt>
 <dd>
-<div class="block">This test suite exists to demonstrate and keep a record of the unsoundness that occurs when
- Lombok and the Checker Framework are run in the same invocation of javac.</div>
+<div class="block">Runs Lombok and the Nullness Checker in the same invocation of javac, without delombok, and
+ checks that the Nullness Checker reports the expected errors in code that Lombok changes.</div>
 </dd>
 <dt><a href="org/checkerframework/checker/test/junit/NullnessNoDelombokTest.html#%3Cinit%3E(java.util.List)" class="member-name-link">NullnessNoDelombokTest(List&lt;File&gt;)</a> - Constructor for class org.checkerframework.checker.test.junit.<a href="org/checkerframework/checker/test/junit/NullnessNoDelombokTest.html" title="class in org.checkerframework.checker.test.junit">NullnessNoDelombokTest</a></dt>
-<dd>&nbsp;</dd>
+<dd>
+<div class="block">Create a NullnessNoDelombokTest.</div>
+</dd>
 <dt><a href="org/checkerframework/checker/nullness/NullnessNoInitAnalysis.html" class="type-name-link" title="class in org.checkerframework.checker.nullness">NullnessNoInitAnalysis</a> - Class in <a href="org/checkerframework/checker/nullness/package-summary.html">org.checkerframework.checker.nullness</a></dt>
 <dd>
 <div class="block">The analysis class for the non-null type system (serves as factory for the transfer function,
@@ -32649,6 +32701,14 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">The ReceiverDependentQual qualifier.</div>
 </dd>
+<dt><a href="org/checkerframework/dataflow/expression/ReceiverEqualityTest.html" class="type-name-link" title="class in org.checkerframework.dataflow.expression">ReceiverEqualityTest</a> - Class in <a href="org/checkerframework/dataflow/expression/package-summary.html">org.checkerframework.dataflow.expression</a></dt>
+<dd>
+<div class="block">Tests that <a href="org/checkerframework/dataflow/expression/ThisReference.html" title="class in org.checkerframework.dataflow.expression"><code>ThisReference</code></a>, <a href="org/checkerframework/dataflow/expression/SuperReference.html" title="class in org.checkerframework.dataflow.expression"><code>SuperReference</code></a>, <a href="org/checkerframework/dataflow/expression/FieldAccess.html" title="class in org.checkerframework.dataflow.expression"><code>FieldAccess</code></a>, and <a href="org/checkerframework/dataflow/expression/MethodCall.html" title="class in org.checkerframework.dataflow.expression"><code>MethodCall</code></a> treat <code>this</code> and <code>super</code> as the same object only within one class, that
+ <code>equals</code> is an equivalence relation consistent with <code>hashCode</code>, and that <code>
+ syntacticEquals</code> agrees with <code>equals</code> for these expressions.</div>
+</dd>
+<dt><a href="org/checkerframework/dataflow/expression/ReceiverEqualityTest.html#%3Cinit%3E()" class="member-name-link">ReceiverEqualityTest()</a> - Constructor for class org.checkerframework.dataflow.expression.<a href="org/checkerframework/dataflow/expression/ReceiverEqualityTest.html" title="class in org.checkerframework.dataflow.expression">ReceiverEqualityTest</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="org/checkerframework/afu/annotator/find/ReceiverInsertion.html" class="type-name-link" title="class in org.checkerframework.afu.annotator.find">ReceiverInsertion</a> - Class in <a href="org/checkerframework/afu/annotator/find/package-summary.html">org.checkerframework.afu.annotator.find</a></dt>
 <dd>
 <div class="block">An insertion for a method receiver.</div>
@@ -33305,6 +33365,11 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Adds multiple annotations to this type, removing any existing primary annotations from the
  same qualifier hierarchy first.</div>
+</dd>
+<dt><a href="org/checkerframework/framework/util/dependenttypes/DependentTypesHelper.html#replaceInexpressibleAnnotationsWithTop(org.checkerframework.framework.type.AnnotatedTypeMirror)" class="member-name-link">replaceInexpressibleAnnotationsWithTop(AnnotatedTypeMirror)</a> - Method in class org.checkerframework.framework.util.dependenttypes.<a href="org/checkerframework/framework/util/dependenttypes/DependentTypesHelper.html" title="class in org.checkerframework.framework.util.dependenttypes">DependentTypesHelper</a></dt>
+<dd>
+<div class="block">Replaces each primary dependent type annotation of <code>type</code> that contains an expression
+ that cannot be expressed here with the top qualifier of its hierarchy.</div>
 </dd>
 <dt><a href="org/checkerframework/framework/source/SuggestedFixData.Replacement.html#%3Cinit%3E(int,int,java.lang.String)" class="member-name-link">Replacement(int, int, String)</a> - Constructor for class org.checkerframework.framework.source.<a href="org/checkerframework/framework/source/SuggestedFixData.Replacement.html" title="class in org.checkerframework.framework.source">SuggestedFixData.Replacement</a></dt>
 <dd>
@@ -34850,18 +34915,8 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="org/checkerframework/checker/test/junit/ainferrunners/AinferNullnessJaifsValidationTest.html#run()" class="member-name-link">run()</a> - Method in class org.checkerframework.checker.test.junit.ainferrunners.<a href="org/checkerframework/checker/test/junit/ainferrunners/AinferNullnessJaifsValidationTest.html" title="class in org.checkerframework.checker.test.junit.ainferrunners">AinferNullnessJaifsValidationTest</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="org/checkerframework/checker/test/junit/CalledMethodsNoDelombokTest.html#run()" class="member-name-link">run()</a> - Method in class org.checkerframework.checker.test.junit.<a href="org/checkerframework/checker/test/junit/CalledMethodsNoDelombokTest.html" title="class in org.checkerframework.checker.test.junit">CalledMethodsNoDelombokTest</a></dt>
-<dd>
-<div class="block">copy-pasted code from <a href="org/checkerframework/framework/test/CheckerFrameworkPerDirectoryTest.html#run()"><code>CheckerFrameworkPerDirectoryTest.run()</code></a>, except that we change
- the annotation processors to <code>CalledMethodsNoDelombokTest.ANNOTATION_PROCS</code></div>
-</dd>
 <dt><a href="org/checkerframework/checker/test/junit/NullnessGenericWildcardTest.html#run()" class="member-name-link">run()</a> - Method in class org.checkerframework.checker.test.junit.<a href="org/checkerframework/checker/test/junit/NullnessGenericWildcardTest.html" title="class in org.checkerframework.checker.test.junit">NullnessGenericWildcardTest</a></dt>
 <dd>&nbsp;</dd>
-<dt><a href="org/checkerframework/checker/test/junit/NullnessNoDelombokTest.html#run()" class="member-name-link">run()</a> - Method in class org.checkerframework.checker.test.junit.<a href="org/checkerframework/checker/test/junit/NullnessNoDelombokTest.html" title="class in org.checkerframework.checker.test.junit">NullnessNoDelombokTest</a></dt>
-<dd>
-<div class="block">copy-pasted code from <a href="org/checkerframework/framework/test/CheckerFrameworkPerDirectoryTest.html#run()"><code>CheckerFrameworkPerDirectoryTest.run()</code></a>, except that we change
- the annotation processors to <code>NullnessNoDelombokTest.ANNOTATION_PROCS</code></div>
-</dd>
 <dt><a href="org/checkerframework/checker/test/junit/NullnessNullMarkedOnlyAnnotatedForTest.html#run()" class="member-name-link">run()</a> - Method in class org.checkerframework.checker.test.junit.<a href="org/checkerframework/checker/test/junit/NullnessNullMarkedOnlyAnnotatedForTest.html" title="class in org.checkerframework.checker.test.junit">NullnessNullMarkedOnlyAnnotatedForTest</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="org/checkerframework/checker/test/junit/NullnessNullMarkedTest.html#run()" class="member-name-link">run()</a> - Method in class org.checkerframework.checker.test.junit.<a href="org/checkerframework/checker/test/junit/NullnessNullMarkedTest.html" title="class in org.checkerframework.checker.test.junit">NullnessNullMarkedTest</a></dt>
@@ -35689,6 +35744,10 @@ loadScripts(document, 'script');</script>
 <div class="block">Builds a minimal <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.compiler/javax/annotation/processing/ProcessingEnvironment.html" title="class or interface in javax.annotation.processing" class="external-link"><code>ProcessingEnvironment</code></a> (following the same approach as <code>
  AnnotationBuilderTest</code>) so that a real <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.compiler/javax/lang/model/type/TypeMirror.html" title="class or interface in javax.lang.model.type" class="external-link"><code>TypeMirror</code></a> is available for the operands and
  result type of the <a href="org/checkerframework/dataflow/expression/BinaryOperation.html" title="class in org.checkerframework.dataflow.expression"><code>BinaryOperation</code></a>s under test.</div>
+</dd>
+<dt><a href="org/checkerframework/dataflow/expression/ReceiverEqualityTest.html#setUp()" class="member-name-link">setUp()</a> - Method in class org.checkerframework.dataflow.expression.<a href="org/checkerframework/dataflow/expression/ReceiverEqualityTest.html" title="class in org.checkerframework.dataflow.expression">ReceiverEqualityTest</a></dt>
+<dd>
+<div class="block">Builds a minimal <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.compiler/javax/annotation/processing/ProcessingEnvironment.html" title="class or interface in javax.annotation.processing" class="external-link"><code>ProcessingEnvironment</code></a>, as <code>BinaryOperationTest</code> does.</div>
 </dd>
 <dt><a href="org/checkerframework/javacutil/ResolverTest.html#setUp()" class="member-name-link">setUp()</a> - Method in class org.checkerframework.javacutil.<a href="org/checkerframework/javacutil/ResolverTest.html" title="class in org.checkerframework.javacutil">ResolverTest</a></dt>
 <dd>
@@ -36712,6 +36771,10 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="org/checkerframework/dataflow/cfg/node/SynchronizedNode.html#startOfBlock" class="member-name-link">startOfBlock</a> - Variable in class org.checkerframework.dataflow.cfg.node.<a href="org/checkerframework/dataflow/cfg/node/SynchronizedNode.html" title="class in org.checkerframework.dataflow.cfg.node">SynchronizedNode</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="org/checkerframework/javacutil/TreeUtilsAfterJava11.JCVariableDeclUtils.html#startPos(com.sun.tools.javac.tree.JCTree.JCVariableDecl)" class="member-name-link">startPos(JCTree.JCVariableDecl)</a> - Static method in class org.checkerframework.javacutil.<a href="org/checkerframework/javacutil/TreeUtilsAfterJava11.JCVariableDeclUtils.html" title="class in org.checkerframework.javacutil">TreeUtilsAfterJava11.JCVariableDeclUtils</a></dt>
+<dd>
+<div class="block">For Java 25, returns the start position that javac records for <code>variableTree</code>.</div>
+</dd>
 <dt><a href="org/checkerframework/framework/source/SuggestedFixData.Replacement.html#startPosition" class="member-name-link">startPosition</a> - Variable in class org.checkerframework.framework.source.<a href="org/checkerframework/framework/source/SuggestedFixData.Replacement.html" title="class in org.checkerframework.framework.source">SuggestedFixData.Replacement</a></dt>
 <dd>
 <div class="block">Start source offset, inclusive.</div>
@@ -37359,7 +37422,7 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">A use of <code>super</code>.</div>
 </dd>
-<dt><a href="org/checkerframework/dataflow/expression/SuperReference.html#%3Cinit%3E(javax.lang.model.type.TypeMirror)" class="member-name-link">SuperReference(TypeMirror)</a> - Constructor for class org.checkerframework.dataflow.expression.<a href="org/checkerframework/dataflow/expression/SuperReference.html" title="class in org.checkerframework.dataflow.expression">SuperReference</a></dt>
+<dt><a href="org/checkerframework/dataflow/expression/SuperReference.html#%3Cinit%3E(javax.lang.model.type.TypeMirror,javax.lang.model.element.TypeElement)" class="member-name-link">SuperReference(TypeMirror, TypeElement)</a> - Constructor for class org.checkerframework.dataflow.expression.<a href="org/checkerframework/dataflow/expression/SuperReference.html" title="class in org.checkerframework.dataflow.expression">SuperReference</a></dt>
 <dd>
 <div class="block">Creates a new <a href="org/checkerframework/dataflow/expression/SuperReference.html" title="class in org.checkerframework.dataflow.expression"><code>SuperReference</code></a>.</div>
 </dd>
@@ -38313,6 +38376,10 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Write <code>@This</code> on the return type of a method that always returns its receiver (<code>
  this</code>).</div>
+</dd>
+<dt><a href="org/checkerframework/dataflow/expression/ReceiverEqualityTest.html#thisAndSuperReferences()" class="member-name-link">thisAndSuperReferences()</a> - Method in class org.checkerframework.dataflow.expression.<a href="org/checkerframework/dataflow/expression/ReceiverEqualityTest.html" title="class in org.checkerframework.dataflow.expression">ReceiverEqualityTest</a></dt>
+<dd>
+<div class="block"><code>this</code> and <code>super</code> are equal only to themselves of the same class.</div>
 </dd>
 <dt><a href="org/checkerframework/dataflow/cfg/node/ThisNode.html" class="type-name-link" title="class in org.checkerframework.dataflow.cfg.node">ThisNode</a> - Class in <a href="org/checkerframework/dataflow/cfg/node/package-summary.html">org.checkerframework.dataflow.cfg.node</a></dt>
 <dd>
@@ -44575,6 +44642,8 @@ the order they are declared.</div>
 <dd>
 <div class="block">Case 1: Check for null dereferencing.</div>
 </dd>
+<dt><a href="org/checkerframework/common/basetype/BaseTypeVisitor.html#visitMemberSelect(com.sun.source.tree.MemberSelectTree,java.lang.Void)" class="member-name-link">visitMemberSelect(MemberSelectTree, Void)</a> - Method in class org.checkerframework.common.basetype.<a href="org/checkerframework/common/basetype/BaseTypeVisitor.html" title="class in org.checkerframework.common.basetype">BaseTypeVisitor</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="org/checkerframework/common/util/debug/TreeDebug.Visitor.html#visitMemberSelect(com.sun.source.tree.MemberSelectTree,java.lang.Void)" class="member-name-link">visitMemberSelect(MemberSelectTree, Void)</a> - Method in class org.checkerframework.common.util.debug.<a href="org/checkerframework/common/util/debug/TreeDebug.Visitor.html" title="class in org.checkerframework.common.util.debug">TreeDebug.Visitor</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="org/checkerframework/common/util/report/ReportVisitor.html#visitMemberSelect(com.sun.source.tree.MemberSelectTree,java.lang.Void)" class="member-name-link">visitMemberSelect(MemberSelectTree, Void)</a> - Method in class org.checkerframework.common.util.report.<a href="org/checkerframework/common/util/report/ReportVisitor.html" title="class in org.checkerframework.common.util.report">ReportVisitor</a></dt>
@@ -44638,6 +44707,8 @@ the order they are declared.</div>
 <dt><a href="org/checkerframework/common/value/JavaExpressionOptimizer.html#visitMethodCall(org.checkerframework.dataflow.expression.MethodCall,java.lang.Void)" class="member-name-link">visitMethodCall(MethodCall, Void)</a> - Method in class org.checkerframework.common.value.<a href="org/checkerframework/common/value/JavaExpressionOptimizer.html" title="class in org.checkerframework.common.value">JavaExpressionOptimizer</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="org/checkerframework/dataflow/expression/JavaExpressionConverter.html#visitMethodCall(org.checkerframework.dataflow.expression.MethodCall,java.lang.Void)" class="member-name-link">visitMethodCall(MethodCall, Void)</a> - Method in class org.checkerframework.dataflow.expression.<a href="org/checkerframework/dataflow/expression/JavaExpressionConverter.html" title="class in org.checkerframework.dataflow.expression">JavaExpressionConverter</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="org/checkerframework/dataflow/expression/ViewpointAdaptJavaExpression.html#visitMethodCall(org.checkerframework.dataflow.expression.MethodCall,java.lang.Void)" class="member-name-link">visitMethodCall(MethodCall, Void)</a> - Method in class org.checkerframework.dataflow.expression.<a href="org/checkerframework/dataflow/expression/ViewpointAdaptJavaExpression.html" title="class in org.checkerframework.dataflow.expression">ViewpointAdaptJavaExpression</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="org/checkerframework/dataflow/expression/JavaExpressionScanner.html#visitMethodCall(org.checkerframework.dataflow.expression.MethodCall,P)" class="member-name-link">visitMethodCall(MethodCall, P)</a> - Method in class org.checkerframework.dataflow.expression.<a href="org/checkerframework/dataflow/expression/JavaExpressionScanner.html" title="class in org.checkerframework.dataflow.expression">JavaExpressionScanner</a></dt>
 <dd>&nbsp;</dd>
