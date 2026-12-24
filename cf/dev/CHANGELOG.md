@@ -3,7 +3,7 @@
 <!-- markdownlint-disable no-duplicate-heading -->
 <!-- pyml disable no-duplicate-heading -->
 
-## Version 3.55.1-eisop2 (December 22, 2026)
+## Version 3.55.1-eisop2 (December 24, 2026)
 
 ### User-visible changes
 
@@ -788,7 +788,111 @@ an explicit type: where a later pass over a loop weakens the type of the initial
 reported at the declaration. The type of a `var` variable initialized by a `switch` expression keeps
 the refinements of the result expressions.
 
+The checkers no longer crash when they compare the capture of a `? super` wildcard with a type
+variable that has no lower bound, as for an argument of a generic method whose type argument is
+inferred from both a `? super` wildcard and `null`.
+
+A generic record pattern without type arguments, as `L(var v)`, that is matched against a value
+whose type is a parameterized supertype of the record, as `S<@Nullable String>` for
+`record L<T>(T v) implements S<T>`, gets the qualifiers of its type arguments from that supertype.
+Previously the checkers used the type arguments that javac infers, with defaulted
+annotations, and could miss errors for the pattern variables.
+
+Without `-AatfDoNotCache`, the parameters of an implicitly typed lambda in a loop or a `finally`
+block could keep types inferred in another pass of the dataflow analysis. Errors in the body of the
+lambda, and in expressions that use its result, were missed, such as `e.toString()` in
+`single(s).stream().map(e -> e.toString())` in a loop in which `s` becomes null, or `t.length()`
+after `t = apply(single(s), e -> e)`. They could also keep types inferred before the method was
+analyzed again because the result type of a lambda changed.
+
+The time to type a chain of generic method invocations with implicitly typed lambda arguments, such
+as `strings.stream().map(e -> e.trim()).map(e -> e.trim())`, no longer doubles with each link of
+the chain.
+
+The dataflow analysis now visits a node again when the value of one of its operands in another basic
+block changes, even if the input of the node's block does not change. Errors were missed in loops:
+for example, `single(f, compute()).get(0).toString()`, where `compute()` removes the refinement of
+the field `f` in every pass, was not an error in a loop in which `f` becomes null.
+
+The Nullness Checker no longer crashes on `m.keySet()` for a receiver `m` whose type is a type
+variable bounded by a map, such as `<M extends HashMap<T, Integer>>`. The `@KeyFor` annotation of
+the key type of `m` is now added to the element type of the result also if one of them is not the
+first type argument, unless a class passes its type parameter to its supertype with another
+`@KeyFor` annotation, as in `class C<K, V> extends HashMap<@KeyFor("C.map") K, V>`. Previously, for
+`class StrMap<V> extends HashMap<String, V>`, the keys of a `StrMap<@KeyFor("other") String>` were
+treated as keys of `other`, so `other.get(k).toString()` was accepted for such a key.
+
+The Nullness Checker propagates `@KeyFor` from the type of a variable to the type arguments of a
+class instance creation in its initializer also if the two types are more than one step apart in the
+class hierarchy, as in `Collection<@KeyFor("m") String> c = new ArrayList<String>()`.
+
+The checkers no longer crash when comparing two union types, such as a type argument inferred from a
+multi-catch exception parameter.
+
+The Nullness Checker no longer treats `m.get(k)` as non-null for a key `k` of `m` if the value type
+of `m` may be null, but is not declared `@Nullable`: a type variable or wildcard that may be
+instantiated with a `@Nullable` type, such as `V` in `Map<K, V>` or `?` in `Map<K, ?>`, or a type
+with another qualifier, such as `@PolyNull` or `@MonotonicNonNull`.  The result now has the value
+type itself: `V v = m.get(k);` is still accepted, but `m.get(k).toString()` gets
+`dereference.of.nullable`.
+
+Under `-AonlyUses` and `-AskipUses`, an anonymous class creation is selected by the class or
+interface that the anonymous class extends or implements, not by the enclosing class.  Previously,
+its arguments, its inferred type arguments, and an assignment of it were not checked under
+`-AonlyUses`, and were checked under `-AskipUses`, unless the pattern matched the enclosing class.
+
+The type arguments in the `extends` and `implements` clauses of a class now get the defaults of that
+class, such as those of a `@DefaultQualifier` annotation on it, wherever the class comes from.
+Previously, the defaults were ignored for a class from a class file, for a class in another source
+file, for a class that javac had already generated, and for a qualified name such as
+`Outer<String>.Inner`, so the diagnostics depended on the order of the classes in the compilation.
+The type arguments are now also checked against the bounds of the type parameters with these
+defaults.  For an anonymous class with an explicit enclosing instance, as in `outer.new Inner() {}`,
+the enclosing type is that of `outer` and gets no defaults.
+
+A stub file can now contain a class with an `extends` or `implements` clause that is also compiled
+from source.  Previously, the whole stub file was ignored with a "Parse problem" warning.
+
+A contract that names the `this` of an enclosing class, such as `@EnsuresNonNull("Outer.this.f")`,
+is no longer applied to the receiver of a call `i.m()`, where `i` is not `this` or `super`. The
+contract is about the enclosing instance of `i`, which cannot be named. Such a postcondition is
+ignored, and such a precondition is reported as not satisfied. The same holds for a dependent type
+annotation in the type of a method, such as `@KeyFor("Outer.this.map")`. In `o.new Inner()`, the
+enclosing instance is `o`.
+
+A constructor contract about the new object, such as `@EnsuresNonNull("this.f")`, is no longer
+applied to `this` or to the enclosing instance at an invocation such as `new C()` or `i.new
+Inner()`. The new object cannot be named there.
+
+A contract on a method or constructor of a local class that names the `this` of an enclosing class
+is applied to that instance, also in a subclass of the enclosing class.
+
+The Resource Leak Checker now gives the same results with `-AatfDoNotCache` as without it.
+Previously, it crashed or gave wrong results, because the checkers that it runs did not share their
+control flow graphs when caching was disabled.
+
+The Aliasing Checker reports `unique.leaked` for a `@Unique` reference that initializes a variable
+declared using `var`, as it does for a variable with an explicit type.
+
+The type of a variable declared using `var` whose initializer has a captured type, such as `var x =
+l.get(0)` for a `List<? extends List<String>> l`, is the upper bound of the capture, as for javac.
+An assignment to the variable is checked against that bound.  Previously, unsafe assignments such as
+`x = o` for a `List<@Nullable String> o` were accepted, and safe assignments to a variable whose
+initializer is an array of a captured type were rejected.
+
+A pattern variable with an explicit type in a record pattern, such as `List<String> l` in
+`Box(List<String> l)`, is checked against the type of the record component if the pattern matches
+every value of the component.  Previously, a mismatch in the type arguments, as for a component of
+type `List<@Nullable String>`, was missed, and only the Nullness Checker reported a mismatch in the
+primary qualifier.
+
 ### Implementation details
+
+`AbstractAnalysis#updateNodeValues` calls the new method `AbstractAnalysis#postNodeValueChange`
+when the value of a node changes.  `ForwardAnalysisImpl` uses it to analyze again the nodes in
+other blocks that have the node as a transitive operand.
+
+`TypeArgumentMapper` now follows type parameters through more than one supertype, as documented.
 
 A `ThisReference` equals another only if both are the `this` of the same class.  A checker that
 compares a `JavaExpression` for a tree with the expressions in a store must pass the type of the
@@ -870,6 +974,9 @@ element frozen and, when it is cached, without the deep copy that `getAnnotatedT
 
 New method `TreeUtils.getOutermostAnnotatedTypeTree`.
 
+New method `TreeUtils.getEnclosingExpression`, which returns the enclosing expression of a class
+instance creation on all Java versions.
+
 New methods `TreeUtils.containsInnerClassNamedThroughSubclass` and
 `ElementAnnotationApplier.containsInnerClassNamedThroughSubclass`.
 
@@ -923,7 +1030,9 @@ eisop#2860, eisop#2863, eisop#2864, eisop#2870, eisop#2871, eisop#2873, eisop#28
 eisop#2877, eisop#2893, eisop#2894, eisop#2896, eisop#2900, eisop#2903, eisop#2904, eisop#2905,
 eisop#2907, eisop#2910, eisop#2911, eisop#2913, eisop#2915, eisop#2916, eisop#2918, eisop#2921,
 eisop#2922, eisop#2939, eisop#2940, eisop#2941, eisop#2942, eisop#2943, eisop#2945, eisop#2974,
-eisop#2981, eisop#2984, eisop#2988, eisop#3017, eisop#3023.
+eisop#2981, eisop#2984, eisop#2988, eisop#3002, eisop#3003, eisop#3012, eisop#3015, eisop#3017,
+eisop#3019, eisop#3021, eisop#3023, eisop#3024, eisop#3025, eisop#3026, eisop#3038, eisop#3039,
+eisop#3040.
 
 ## Version 3.55.1-eisop1 (November 24, 2026)
 

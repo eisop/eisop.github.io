@@ -80,7 +80,7 @@ Custom pluggable types for Java
 <!--CUT STYLE book--><!--CUT DEF chapter 1 --><div class="center">
 <img src="CFLogo.png">
 </div><table class="title"><tr><td style="padding:1ex"><h1 class="titlemain">The Checker Framework Manual: <br>
-Custom pluggable types for Java</h1><h3 class="titlerest"><a href="https://eisop.github.io/"><span style="font-family:monospace">https://eisop.github.io/</span></a></h3><h3 class="titlerest">Version 3.55.1-eisop2 (22 Dec 2026)</h3></td></tr>
+Custom pluggable types for Java</h1><h3 class="titlerest"><a href="https://eisop.github.io/"><span style="font-family:monospace">https://eisop.github.io/</span></a></h3><h3 class="titlerest">Version 3.55.1-eisop2 (24 Dec 2026)</h3></td></tr>
 </table><p><span style="font-weight:bold">For the impatient:</span>
 Section <a href="#installation">1.3</a>
 describes how to <span style="font-weight:bold">install and use</span> pluggable type-checkers.</p><p>This manual is also available in <a href="https://eisop.github.io/cf/manual/checker-framework-manual.pdf">PDF</a>.</p><!--TOC chapter id="sec1" Contents-->
@@ -1879,7 +1879,11 @@ local variable, you generally do not need to write the
 <span style="font-family:monospace">@KeyFor("mymap")</span> type qualifier, because it can be inferred.
 </li></ol><p>
 If either of these two conditions is violated, then <span style="font-family:monospace">mymap.get(mykey)</span> has
-the possibility of returning <span style="font-family:monospace">null</span>.</p><p>If the key type of <span style="font-family:monospace">mymap</span> is non-<span style="font-family:monospace">null</span>, as in
+the possibility of returning <span style="font-family:monospace">null</span>.</p><p>If the value type of <span style="font-family:monospace">mymap</span> is a type variable or wildcard that may be
+instantiated with a <span style="font-family:monospace">@Nullable</span> type, such as <span style="font-family:monospace">V</span> in <span style="font-family:monospace">Map&lt;K, V&gt;</span> or
+<span style="font-family:monospace">?</span> in <span style="font-family:monospace">Map&lt;K, ?&gt;</span>, and <span style="font-family:monospace">mykey</span> is a key in <span style="font-family:monospace">mymap</span>, then
+<span style="font-family:monospace">mymap.get(mykey)</span> has the value type itself, <span style="font-family:monospace">V</span> or the capture of <span style="font-family:monospace">?</span>:
+it is <span style="font-family:monospace">null</span> only if the map’s values may be <span style="font-family:monospace">null</span>.</p><p>If the key type of <span style="font-family:monospace">mymap</span> is non-<span style="font-family:monospace">null</span>, as in
 <span style="font-family:monospace">HashMap&lt;String, Integer&gt;</span>, then <span style="font-family:monospace">null</span> is not a key of <span style="font-family:monospace">mymap</span>.
 A <span style="font-family:monospace">null</span> can nonetheless have a <span style="font-family:monospace">@KeyFor("mymap")</span> type, as the result of
 <span style="font-family:monospace">Deque.poll()</span> on a <span style="font-family:monospace">Deque&lt;@KeyFor("mymap") String&gt;</span> or a field that
@@ -17479,6 +17483,7 @@ bug, then you should contribute to the project in other ways. Thanks!</p>
 in the <span style="font-family:monospace">docs/CHANGELOG.md</span> file. This file is included in the
 Checker Framework distribution and is also available on the web at
 <a href="https://eisop.github.io/cf/CHANGELOG.md"><span style="font-family:monospace">https://eisop.github.io/cf/CHANGELOG.md</span></a>.</p><p>Developers who have contributed code to the Checker Framework include
+Werner Dietl.
 </p><p>In addition, too many users to list have provided valuable feedback, which
 has improved the toolset’s design and implementation.
 Thanks for your help!</p>

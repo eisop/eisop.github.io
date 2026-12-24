@@ -2414,7 +2414,11 @@ implements <a href="../util/OptionConfiguration.html" title="interface in org.ch
 <h3>shouldSkipUses</h3>
 <div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">shouldSkipUses</span><wbr><span class="parameters">(<a href="../../checker/nullness/qual/Nullable.html" title="annotation interface in org.checkerframework.checker.nullness.qual">@Nullable</a> <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.compiler/javax/lang/model/element/Element.html" title="class or interface in javax.lang.model.element" class="external-link">Element</a>&nbsp;element)</span></div>
 <div class="block">Tests whether the class owner of the passed element matches the pattern specified in the
- <code>checker.skipUses</code> property.</div>
+ <code>checker.skipUses</code> property.
+
+ <p>For the constructor of an anonymous class, this tests the class or interface that the
+ anonymous class extends or implements: the only use of the constructor is the class instance
+ creation, which names that class or interface.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>element</code> - the element</dd>

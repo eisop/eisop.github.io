@@ -359,30 +359,37 @@ implements <a href="Analysis.html" title="interface in org.checkerframework.data
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Is the analysis currently running?</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>protected abstract void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#propagateStoresTo(org.checkerframework.dataflow.cfg.block.Block,org.checkerframework.dataflow.cfg.node.Node,org.checkerframework.dataflow.analysis.TransferInput,org.checkerframework.dataflow.analysis.Store.FlowRule,boolean)" class="member-name-link">propagateStoresTo</a><wbr>(<a href="../cfg/block/Block.html" title="interface in org.checkerframework.dataflow.cfg.block">Block</a>&nbsp;nextBlock,
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#postNodeValueChange(org.checkerframework.dataflow.cfg.node.Node,V)" class="member-name-link">postNodeValueChange</a><wbr>(<a href="../cfg/node/Node.html" title="class in org.checkerframework.dataflow.cfg.node">Node</a>&nbsp;node,
+ <a href="../../checker/nullness/qual/Nullable.html" title="annotation interface in org.checkerframework.checker.nullness.qual">@Nullable</a> <a href="AbstractAnalysis.html" title="type parameter in AbstractAnalysis">V</a>&nbsp;oldValue)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Called by <a href="#updateNodeValues(org.checkerframework.dataflow.cfg.node.Node,org.checkerframework.dataflow.analysis.TransferResult)"><code>updateNodeValues(org.checkerframework.dataflow.cfg.node.Node, org.checkerframework.dataflow.analysis.TransferResult&lt;V, S&gt;)</code></a> when the value of <code>node</code> in <a href="#nodeValues"><code>nodeValues</code></a>
+ changed.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code>protected abstract void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3"><code><a href="#propagateStoresTo(org.checkerframework.dataflow.cfg.block.Block,org.checkerframework.dataflow.cfg.node.Node,org.checkerframework.dataflow.analysis.TransferInput,org.checkerframework.dataflow.analysis.Store.FlowRule,boolean)" class="member-name-link">propagateStoresTo</a><wbr>(<a href="../cfg/block/Block.html" title="interface in org.checkerframework.dataflow.cfg.block">Block</a>&nbsp;nextBlock,
  <a href="../cfg/node/Node.html" title="class in org.checkerframework.dataflow.cfg.node">Node</a>&nbsp;node,
  <a href="TransferInput.html" title="class in org.checkerframework.dataflow.analysis">TransferInput</a>&lt;<a href="AbstractAnalysis.html" title="type parameter in AbstractAnalysis">V</a>,<wbr><a href="AbstractAnalysis.html" title="type parameter in AbstractAnalysis">S</a>&gt;&nbsp;currentInput,
  <a href="Store.FlowRule.html" title="enum class in org.checkerframework.dataflow.analysis">Store.FlowRule</a>&nbsp;flowRule,
  boolean&nbsp;addToWorklistAgain)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab3">
 <div class="block">Propagate the stores in <code>currentInput</code> to the next block in the direction of analysis,
  according to the <code>flowRule</code>.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setCurrentNode(org.checkerframework.dataflow.cfg.node.Node)" class="member-name-link">setCurrentNode</a><wbr>(<a href="../../checker/nullness/qual/Nullable.html" title="annotation interface in org.checkerframework.checker.nullness.qual">@Nullable</a> <a href="../cfg/node/Node.html" title="class in org.checkerframework.dataflow.cfg.node">Node</a>&nbsp;currentNode)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setCurrentNode(org.checkerframework.dataflow.cfg.node.Node)" class="member-name-link">setCurrentNode</a><wbr>(<a href="../../checker/nullness/qual/Nullable.html" title="annotation interface in org.checkerframework.checker.nullness.qual">@Nullable</a> <a href="../cfg/node/Node.html" title="class in org.checkerframework.dataflow.cfg.node">Node</a>&nbsp;currentNode)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Set the node that is currently being looked at.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setCurrentTree(com.sun.source.tree.Tree)" class="member-name-link">setCurrentTree</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/jdk.compiler/com/sun/source/tree/Tree.html" title="class or interface in com.sun.source.tree" class="external-link">Tree</a>&nbsp;currentTree)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#setCurrentTree(com.sun.source.tree.Tree)" class="member-name-link">setCurrentTree</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/jdk.compiler/com/sun/source/tree/Tree.html" title="class or interface in com.sun.source.tree" class="external-link">Tree</a>&nbsp;currentTree)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Set the tree that is currently being looked at.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected boolean</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#updateNodeValues(org.checkerframework.dataflow.cfg.node.Node,org.checkerframework.dataflow.analysis.TransferResult)" class="member-name-link">updateNodeValues</a><wbr>(<a href="../cfg/node/Node.html" title="class in org.checkerframework.dataflow.cfg.node">Node</a>&nbsp;node,
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected boolean</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#updateNodeValues(org.checkerframework.dataflow.cfg.node.Node,org.checkerframework.dataflow.analysis.TransferResult)" class="member-name-link">updateNodeValues</a><wbr>(<a href="../cfg/node/Node.html" title="class in org.checkerframework.dataflow.cfg.node">Node</a>&nbsp;node,
  <a href="TransferResult.html" title="class in org.checkerframework.dataflow.analysis">TransferResult</a>&lt;<a href="AbstractAnalysis.html" title="type parameter in AbstractAnalysis">V</a>,<wbr><a href="AbstractAnalysis.html" title="type parameter in AbstractAnalysis">S</a>&gt;&nbsp;transferResult)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Updates the value of node <code>node</code> in <a href="#nodeValues"><code>nodeValues</code></a> to the value of the <code>
  transferResult</code>.</div>
 </div>
@@ -926,6 +933,21 @@ implements <a href="Analysis.html" title="interface in org.checkerframework.data
 <dd><code>transferResult</code> - the transfer result being updated</dd>
 <dt>Returns:</dt>
 <dd>true if the node's value changed, or a store was updated</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="postNodeValueChange(org.checkerframework.dataflow.cfg.node.Node,V)">
+<h3 id="postNodeValueChange(org.checkerframework.dataflow.cfg.node.Node,org.checkerframework.dataflow.analysis.AbstractValue)">postNodeValueChange</h3>
+<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">postNodeValueChange</span><wbr><span class="parameters">(<a href="../cfg/node/Node.html" title="class in org.checkerframework.dataflow.cfg.node">Node</a>&nbsp;node,
+ <a href="../../checker/nullness/qual/Nullable.html" title="annotation interface in org.checkerframework.checker.nullness.qual">@Nullable</a> <a href="AbstractAnalysis.html" title="type parameter in AbstractAnalysis">V</a>&nbsp;oldValue)</span></div>
+<div class="block">Called by <a href="#updateNodeValues(org.checkerframework.dataflow.cfg.node.Node,org.checkerframework.dataflow.analysis.TransferResult)"><code>updateNodeValues(org.checkerframework.dataflow.cfg.node.Node, org.checkerframework.dataflow.analysis.TransferResult&lt;V, S&gt;)</code></a> when the value of <code>node</code> in <a href="#nodeValues"><code>nodeValues</code></a>
+ changed. A transfer result without a value does not change the value of a node. This
+ implementation does nothing.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>node</code> - the node whose value changed</dd>
+<dd><code>oldValue</code> - the previous value of <code>node</code>, or null if it had none</dd>
 </dl>
 </section>
 </li>

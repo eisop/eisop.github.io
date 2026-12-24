@@ -98,22 +98,39 @@ loadScripts(document, 'script');</script>
 <span class="extends-implements">extends <a href="JavaExpressionConverter.html" title="class in org.checkerframework.dataflow.expression">JavaExpressionConverter</a></span></div>
 <div class="block">This class has methods to viewpoint-adapt <a href="JavaExpression.html" title="class in org.checkerframework.dataflow.expression"><code>JavaExpression</code></a> by replacing <a href="ThisReference.html" title="class in org.checkerframework.dataflow.expression"><code>ThisReference</code></a> and <a href="FormalParameter.html" title="class in org.checkerframework.dataflow.expression"><code>FormalParameter</code></a> expressions with the given <a href="JavaExpression.html" title="class in org.checkerframework.dataflow.expression"><code>JavaExpression</code></a>s.
 
- <p>If the expression that replaces <a href="ThisReference.html" title="class in org.checkerframework.dataflow.expression"><code>ThisReference</code></a>s is a <a href="SuperReference.html" title="class in org.checkerframework.dataflow.expression"><code>SuperReference</code></a>, as for a
- call <code>super.m()</code>, a field access and a call of a final or private method keep <code>
- super</code>: <code>super</code> names a field also where a field of the subclass hides it, and selects
- methods as in the declaration. A call of another method dispatches dynamically, so its receiver
- is the <code>this</code> of the class in which <code>super</code> is used; if that class or one of its
- interfaces declares a method of the same name, which <code>this</code> could select instead, the call
- is replaced by an <a href="Unknown.html" title="class in org.checkerframework.dataflow.expression"><code>Unknown</code></a>, which equals no other expression; in a dependent type
- annotation, an expression that contains it is an error. For the enclosing instances described
- next, a <a href="SuperReference.html" title="class in org.checkerframework.dataflow.expression"><code>SuperReference</code></a> is treated as that <code>this</code>.
+ <p>A <a href="ThisReference.html" title="class in org.checkerframework.dataflow.expression"><code>ThisReference</code></a> in an expression denotes either the receiver or an enclosing instance
+ of it, such as <code>Outer.this</code>. If the class whose declaration the expression belongs to is
+ known, the <code>this</code> of a class that encloses it is an enclosing instance. So is the <code>
+ this</code> of a class that is not a superclass of the class of the receiver.
 
- <p>If the expression that replaces <a href="ThisReference.html" title="class in org.checkerframework.dataflow.expression"><code>ThisReference</code></a>s is itself a <a href="ThisReference.html" title="class in org.checkerframework.dataflow.expression"><code>ThisReference</code></a>, some
- <a href="ThisReference.html" title="class in org.checkerframework.dataflow.expression"><code>ThisReference</code></a>s denote an enclosing instance, such as <code>Outer.this</code>: if the class
- whose declaration the expression belongs to is known, the <code>this</code> of a class that encloses
- it; otherwise, the <code>this</code> of a class that is not a superclass of the class of the
- replacement. Such a <a href="ThisReference.html" title="class in org.checkerframework.dataflow.expression"><code>ThisReference</code></a> is replaced by the <code>this</code> of the corresponding
- class that encloses the class of the replacement, or kept if that is the same class.</div>
+ <p>A <a href="ThisReference.html" title="class in org.checkerframework.dataflow.expression"><code>ThisReference</code></a> that denotes the receiver is replaced by the expression for the
+ receiver. The replacement of an enclosing instance depends on that expression:
+
+ <ul>
+   <li><a href="ThisReference.html" title="class in org.checkerframework.dataflow.expression"><code>ThisReference</code></a>: the <code>this</code> of the corresponding class that encloses the class
+       of the receiver. For a declaration in a local class, that is the same class; for one in a
+       member class, it can be a subclass. This assumes the lexically enclosing instance.
+   <li><a href="SuperReference.html" title="class in org.checkerframework.dataflow.expression"><code>SuperReference</code></a>: the same, for the <code>this</code> of the class in which <code>super</code>
+       is used.
+   <li>Any other expression, such as a local variable <code>i</code>: an <a href="Unknown.html" title="class in org.checkerframework.dataflow.expression"><code>Unknown</code></a>, because the
+       enclosing instance of <code>i</code> cannot be named.
+ </ul>
+
+ <p>An <a href="Unknown.html" title="class in org.checkerframework.dataflow.expression"><code>Unknown</code></a> equals no other expression. In a dependent type annotation, an expression
+ that contains it is an error.
+
+ <p>In a constructor invocation, such as <code>o.new Inner()</code> or <code>new Inner()</code>, the given
+ expression is not the new object, but its enclosing instance. The <code>this</code> of the constructed
+ class denotes the new object, which cannot be named at the invocation, so it is replaced by an
+ <a href="Unknown.html" title="class in org.checkerframework.dataflow.expression"><code>Unknown</code></a>. Any other <a href="ThisReference.html" title="class in org.checkerframework.dataflow.expression"><code>ThisReference</code></a> is adapted as in the declaration of a member of
+ the class that encloses the constructed class.
+
+ <p>If the receiver is a <a href="SuperReference.html" title="class in org.checkerframework.dataflow.expression"><code>SuperReference</code></a>, as for a call <code>super.m()</code>, a field access
+ and a call of a final or private method keep <code>super</code>: <code>super</code> names a field also
+ where a field of the subclass hides it, and selects methods as in the declaration. A call of
+ another method dispatches dynamically, so its receiver is the <code>this</code> of the class in which
+ <code>super</code> is used. If that class or one of its interfaces declares a method of the same name,
+ which <code>this</code> could select instead, the call is replaced by an <a href="Unknown.html" title="class in org.checkerframework.dataflow.expression"><code>Unknown</code></a>.</div>
 </section>
 <section class="summary">
 <ul class="summary-list">

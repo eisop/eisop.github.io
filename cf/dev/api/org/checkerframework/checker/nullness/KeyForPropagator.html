@@ -210,7 +210,8 @@ loadScripts(document, 'script');</script>
  source and destination of the annotations depends on the direction parameter. Only @KeyFor
  annotations are propagated and only if the type to which it would be propagated contains
  an @UnknownKeyFor or contains no key for annotations of any kind. If any of the type
- arguments are wildcards than they are ignored.
+ arguments are wildcards than they are ignored. Annotations are propagated only between type
+ arguments that correspond as described at <code>forwardedTypeParameters(javax.lang.model.element.TypeElement, javax.lang.model.element.TypeElement, org.checkerframework.framework.type.AnnotatedTypeFactory)</code>.
 
  <p>Note the primary annotations of subtype/supertype are not used.
 
