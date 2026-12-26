@@ -115,10 +115,10 @@ loadScripts(document, 'script');</script>
 <div class="col-last odd-row-color">
 <div class="block">First index of the subsequence in the backing sequence.</div>
 </div>
-<div class="col-first even-row-color"><code>final <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
+<div class="col-first even-row-color"><code>final <a href="../nullness/qual/Nullable.html" title="annotation interface in org.checkerframework.checker.nullness.qual">@Nullable</a> <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></code></div>
 <div class="col-second even-row-color"><code><a href="#to" class="member-name-link">to</a></code></div>
 <div class="col-last even-row-color">
-<div class="block">Last index of the subsequence in the backing sequence.</div>
+<div class="block">Index in the backing sequence immediately past the end of the subsequence.</div>
 </div>
 </div>
 </section>
@@ -139,7 +139,7 @@ loadScripts(document, 'script');</script>
  <a href="BaseAnnotatedTypeFactoryForIndexChecker.html" title="class in org.checkerframework.checker.index">BaseAnnotatedTypeFactoryForIndexChecker</a>&nbsp;factory)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Returns a Subsequence representing the <a href="qual/HasSubsequence.html" title="annotation interface in org.checkerframework.checker.index.qual"><code>HasSubsequence</code></a> annotation on the declaration
- of <code>rec</code> or null if there is not such annotation.</div>
+ of the field that <code>expr</code> accesses, viewpoint-adapted to that access.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="../nullness/qual/Nullable.html" title="annotation interface in org.checkerframework.checker.nullness.qual">@Nullable</a> <a href="Subsequence.html" title="class in org.checkerframework.checker.index">Subsequence</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#getSubsequenceFromTree(com.sun.source.tree.Tree,org.checkerframework.checker.index.BaseAnnotatedTypeFactoryForIndexChecker)" class="member-name-link">getSubsequenceFromTree</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/jdk.compiler/com/sun/source/tree/Tree.html" title="class or interface in com.sun.source.tree" class="external-link">Tree</a>&nbsp;varTree,
@@ -197,8 +197,9 @@ loadScripts(document, 'script');</script>
 <li>
 <section class="detail" id="to">
 <h3>to</h3>
-<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">to</span></div>
-<div class="block">Last index of the subsequence in the backing sequence.</div>
+<div class="member-signature"><span class="modifiers">public final</span>&nbsp;<span class="return-type"><a href="../nullness/qual/Nullable.html" title="annotation interface in org.checkerframework.checker.nullness.qual">@Nullable</a> <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a></span>&nbsp;<span class="element-name">to</span></div>
+<div class="block">Index in the backing sequence immediately past the end of the subsequence. Null if <a href="#getSubsequenceFromReceiver(org.checkerframework.dataflow.expression.JavaExpression,org.checkerframework.checker.index.BaseAnnotatedTypeFactoryForIndexChecker)"><code>getSubsequenceFromReceiver(org.checkerframework.dataflow.expression.JavaExpression, org.checkerframework.checker.index.BaseAnnotatedTypeFactoryForIndexChecker)</code></a> cannot express it at the field access; never null for a result
+ of <a href="#getSubsequenceFromTree(com.sun.source.tree.Tree,org.checkerframework.checker.index.BaseAnnotatedTypeFactoryForIndexChecker)"><code>getSubsequenceFromTree(com.sun.source.tree.Tree, org.checkerframework.checker.index.BaseAnnotatedTypeFactoryForIndexChecker)</code></a>.</div>
 </section>
 </li>
 </ul>
@@ -253,13 +254,16 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="../nullness/qual/Nullable.html" title="annotation interface in org.checkerframework.checker.nullness.qual">@Nullable</a> <a href="Subsequence.html" title="class in org.checkerframework.checker.index">Subsequence</a></span>&nbsp;<span class="element-name">getSubsequenceFromReceiver</span><wbr><span class="parameters">(<a href="../../dataflow/expression/JavaExpression.html" title="class in org.checkerframework.dataflow.expression">JavaExpression</a>&nbsp;expr,
  <a href="BaseAnnotatedTypeFactoryForIndexChecker.html" title="class in org.checkerframework.checker.index">BaseAnnotatedTypeFactoryForIndexChecker</a>&nbsp;factory)</span></div>
 <div class="block">Returns a Subsequence representing the <a href="qual/HasSubsequence.html" title="annotation interface in org.checkerframework.checker.index.qual"><code>HasSubsequence</code></a> annotation on the declaration
- of <code>rec</code> or null if there is not such annotation.</div>
+ of the field that <code>expr</code> accesses, viewpoint-adapted to that access. Returns null if
+ there is no such annotation or if its array or first index cannot be expressed at <code>
+ expr</code>. If only its end cannot be expressed, <a href="#to"><code>to</code></a> is null.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
-<dd><code>expr</code> - some tree</dd>
+<dd><code>expr</code> - an expression</dd>
 <dd><code>factory</code> - an AnnotatedTypeFactory</dd>
 <dt>Returns:</dt>
-<dd>null or a new Subsequence from the declaration of <code>varTree</code></dd>
+<dd>a new Subsequence from the declaration of the field that <code>expr</code> accesses, or
+     null if there is none or its array or first index cannot be expressed at <code>expr</code></dd>
 </dl>
 </section>
 </li>

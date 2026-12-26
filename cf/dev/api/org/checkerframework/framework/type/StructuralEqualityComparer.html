@@ -295,12 +295,7 @@ loadScripts(document, 'script');</script>
    Their alternatives of the same class are equal
    The primary annotations of any other alternative are equal to those of the other union
        type
- 
-
- The alternatives are not compared in order, and neither are their classes: in a type
- argument, javac treats a union type as the least upper bound of its alternatives, so it
- considers <code>List&lt;E1 | E2&gt;</code> and <code>List&lt;E2 | E1 | E3&gt;</code> to be the same type if those
- bounds are.</div>
+   The least upper bounds of their alternatives are equal.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Boolean.html" title="class or interface in java.lang" class="external-link">Boolean</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#visitWildcard_Wildcard(org.checkerframework.framework.type.AnnotatedTypeMirror.AnnotatedWildcardType,org.checkerframework.framework.type.AnnotatedTypeMirror.AnnotatedWildcardType,java.lang.Void)" class="member-name-link">visitWildcard_Wildcard</a><wbr>(<a href="AnnotatedTypeMirror.AnnotatedWildcardType.html" title="class in org.checkerframework.framework.type">AnnotatedTypeMirror.AnnotatedWildcardType</a>&nbsp;type1,
@@ -552,6 +547,8 @@ loadScripts(document, 'script');</script>
    <li>Their alternatives of the same class are equal
    <li>The primary annotations of any other alternative are equal to those of the other union
        type
+   <li>The least upper bounds of their alternatives are equal. That only matters if they have
+       type arguments, such as <code>RuntimeException &amp; Iterable&lt;String&gt;</code>.
  </ul>
 
  The alternatives are not compared in order, and neither are their classes: in a type
