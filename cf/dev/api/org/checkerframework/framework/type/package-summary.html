@@ -305,7 +305,10 @@ loadScripts(document, 'script');</script>
 </div>
 <div class="col-first even-row-color class-summary class-summary-tab2"><a href="StructuralEqualityComparerTest.html" title="class in org.checkerframework.framework.type">StructuralEqualityComparerTest</a></div>
 <div class="col-last even-row-color class-summary class-summary-tab2">
-<div class="block">Tests <a href="StructuralEqualityComparer.html" title="class in org.checkerframework.framework.type"><code>StructuralEqualityComparer</code></a> on the null type and on union types.</div>
+<div class="block">Tests <a href="StructuralEqualityComparer.html" title="class in org.checkerframework.framework.type"><code>StructuralEqualityComparer</code></a> on the null type, which is the lower bound of a type
+ variable or wildcard without one: such a bound differs from any other lower bound in both operand
+ orders, for wildcards and for captured type variables, and two null types are equal if their
+ qualifiers are.</div>
 </div>
 <div class="col-first odd-row-color class-summary class-summary-tab2"><a href="StructuralEqualityVisitHistory.html" title="class in org.checkerframework.framework.type">StructuralEqualityVisitHistory</a></div>
 <div class="col-last odd-row-color class-summary class-summary-tab2">

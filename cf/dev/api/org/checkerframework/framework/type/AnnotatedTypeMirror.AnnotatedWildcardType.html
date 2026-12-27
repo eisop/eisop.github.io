@@ -126,7 +126,7 @@ loadScripts(document, 'script');</script>
 <h2>Field Summary</h2>
 <div class="inherited-list">
 <h3 id="fields-inherited-from-class-org.checkerframework.framework.type.AnnotatedTypeMirror">Fields inherited from class&nbsp;org.checkerframework.framework.type.<a href="AnnotatedTypeMirror.html" title="class in org.checkerframework.framework.type">AnnotatedTypeMirror</a></h3>
-<code><a href="AnnotatedTypeMirror.html#atypeFactory">atypeFactory</a>, <a href="AnnotatedTypeMirror.html#primaryAnnotations">primaryAnnotations</a>, <a href="AnnotatedTypeMirror.html#underlyingType">underlyingType</a></code></div>
+<code><a href="AnnotatedTypeMirror.html#atypeFactory">atypeFactory</a>, <a href="AnnotatedTypeMirror.html#EQUALITY_COMPARER">EQUALITY_COMPARER</a>, <a href="AnnotatedTypeMirror.html#HASHCODE_VISITOR">HASHCODE_VISITOR</a>, <a href="AnnotatedTypeMirror.html#primaryAnnotations">primaryAnnotations</a>, <a href="AnnotatedTypeMirror.html#underlyingType">underlyingType</a></code></div>
 </section>
 </li>
 <!-- ========== METHOD SUMMARY =========== -->
@@ -290,10 +290,7 @@ P&gt;&nbsp;R</code></div>
  <a href="AnnotatedTypeFactory.html#asSupportedQualifier(javax.lang.model.element.AnnotationMirror)"><code>AnnotatedTypeFactory.asSupportedQualifier(javax.lang.model.element.AnnotationMirror)</code></a>.) If the canonical version of <code>
  annotation</code> is not a supported qualifier, then no annotation is added. If this type already
  has annotation in the same hierarchy as <code>annotation</code>, the behavior of this method is
- undefined.
-
- <p>For an <a href="AnnotatedTypeMirror.AnnotatedUnionType.html" title="class in org.checkerframework.framework.type"><code>AnnotatedTypeMirror.AnnotatedUnionType</code></a>, also adds the annotation to every alternative that has
- none in the same hierarchy.</div>
+ undefined.</div>
 <dl class="notes">
 <dt>Overrides:</dt>
 <dd><code><a href="AnnotatedTypeMirror.html#addAnnotation(javax.lang.model.element.AnnotationMirror)">addAnnotation</a></code>&nbsp;in class&nbsp;<code><a href="AnnotatedTypeMirror.html" title="class in org.checkerframework.framework.type">AnnotatedTypeMirror</a></code></dd>
@@ -323,8 +320,7 @@ P&gt;&nbsp;R</code></div>
 <h3>clearAnnotations</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">clearAnnotations</span>()</div>
 <div class="block">Removes all primary annotations on this type and, in the case of <a href="AnnotatedTypeMirror.AnnotatedTypeVariable.html" title="class in org.checkerframework.framework.type"><code>AnnotatedTypeMirror.AnnotatedTypeVariable</code></a>s, <a href="AnnotatedTypeMirror.AnnotatedWildcardType.html" title="class in org.checkerframework.framework.type"><code>AnnotatedTypeMirror.AnnotatedWildcardType</code></a>s, and <a href="AnnotatedTypeMirror.AnnotatedIntersectionType.html" title="class in org.checkerframework.framework.type"><code>AnnotatedTypeMirror.AnnotatedIntersectionType</code></a>s, clears all bounds too, matching <a href="AnnotatedTypeMirror.html#addAnnotation(javax.lang.model.element.AnnotationMirror)"><code>AnnotatedTypeMirror.addAnnotation(javax.lang.model.element.AnnotationMirror)</code></a> and
- <a href="AnnotatedTypeMirror.html#removeAnnotation(javax.lang.model.element.AnnotationMirror)"><code>AnnotatedTypeMirror.removeAnnotation(javax.lang.model.element.AnnotationMirror)</code></a>, which already propagate to bounds for those three kinds. For an
- <a href="AnnotatedTypeMirror.AnnotatedUnionType.html" title="class in org.checkerframework.framework.type"><code>AnnotatedTypeMirror.AnnotatedUnionType</code></a>, clears all alternatives.
+ <a href="AnnotatedTypeMirror.html#removeAnnotation(javax.lang.model.element.AnnotationMirror)"><code>AnnotatedTypeMirror.removeAnnotation(javax.lang.model.element.AnnotationMirror)</code></a>, which already propagate to bounds for those three kinds.
 
  <p>Also clears both bounds' annotations, for the same reason <a href="#removeAnnotation(javax.lang.model.element.AnnotationMirror)"><code>removeAnnotation(AnnotationMirror)</code></a> does: leaving a bound's annotations in place while
  clearing only this wildcard's own primary annotation would let a bound keep a stale

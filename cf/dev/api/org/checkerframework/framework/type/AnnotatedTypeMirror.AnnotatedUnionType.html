@@ -105,19 +105,27 @@ loadScripts(document, 'script');</script>
 <div class="block">Represents a union type, the type of a multi-catch parameter (for example, <code>catch
  (IOException | SQLException e)</code>).
 
- <p>The primary annotation of this type should be a supertype of the qualifiers of its
- alternatives (<a href="#getAlternatives()"><code>getAlternatives()</code></a>), since every alternative must be assignable to a
- catch parameter of this union type; this class does not enforce that. The subtype relation
- compares the alternatives, so they follow a change of the primary annotation: <a href="AnnotatedTypeMirror.html#replaceAnnotation(javax.lang.model.element.AnnotationMirror)"><code>AnnotatedTypeMirror.replaceAnnotation(javax.lang.model.element.AnnotationMirror)</code></a>, <a href="#removeAnnotation(javax.lang.model.element.AnnotationMirror)"><code>removeAnnotation(javax.lang.model.element.AnnotationMirror)</code></a>, <a href="#removeAnnotationInHierarchy(javax.lang.model.element.AnnotationMirror)"><code>removeAnnotationInHierarchy(javax.lang.model.element.AnnotationMirror)</code></a>, and
- <a href="#clearAnnotations()"><code>clearAnnotations()</code></a> also apply to every alternative. Otherwise, for example, the
- alternatives of the substitute for <code>@Nullable T</code> would keep the qualifiers of the type
- argument.
+ <p>Unlike <a href="AnnotatedTypeMirror.AnnotatedIntersectionType.html" title="class in org.checkerframework.framework.type"><code>AnnotatedTypeMirror.AnnotatedIntersectionType</code></a>, <a href="AnnotatedTypeMirror.AnnotatedTypeVariable.html" title="class in org.checkerframework.framework.type"><code>AnnotatedTypeMirror.AnnotatedTypeVariable</code></a>, and <a href="AnnotatedTypeMirror.AnnotatedWildcardType.html" title="class in org.checkerframework.framework.type"><code>AnnotatedTypeMirror.AnnotatedWildcardType</code></a>, this class does not override <code>addAnnotation</code>, <code>
+ removeAnnotation</code>, or <code>clearAnnotations</code> to propagate to its components (<a href="#getAlternatives()"><code>getAlternatives()</code></a>), and must not: those three types' bounds are meant to be homogenized
+ (every bound shares the same qualifier per hierarchy, since the type IS-A each of its bounds
+ simultaneously), but a union's alternatives are meant to stay heterogeneous -- the example
+ above can legitimately have a different qualifier on <code>IOException</code> than on <code>
+ SQLException</code>. <a href="../../common/basetype/BaseTypeVisitor.html#checkExceptionParameter(com.sun.source.tree.CatchTree)"><code>BaseTypeVisitor.checkExceptionParameter(com.sun.source.tree.CatchTree)</code></a> and <a href="../../common/basetype/BaseTypeVisitor.html#checkThrownExpression(com.sun.source.tree.ThrowTree)"><code>BaseTypeVisitor.checkThrownExpression(com.sun.source.tree.ThrowTree)</code></a> both validate
+ this type's own primary annotation and each alternative independently rather than assuming
+ they agree. Propagating like the other three types would forcibly overwrite (on <code>
+ addAnnotation</code>) or erase (on <code>removeAnnotation</code>/<code>clearAnnotations</code>) that
+ per-alternative information instead of preserving it.
 
- <p>Unlike <a href="AnnotatedTypeMirror.AnnotatedIntersectionType.html" title="class in org.checkerframework.framework.type"><code>AnnotatedTypeMirror.AnnotatedIntersectionType</code></a>, <a href="AnnotatedTypeMirror.AnnotatedTypeVariable.html" title="class in org.checkerframework.framework.type"><code>AnnotatedTypeMirror.AnnotatedTypeVariable</code></a>, and <a href="AnnotatedTypeMirror.AnnotatedWildcardType.html" title="class in org.checkerframework.framework.type"><code>AnnotatedTypeMirror.AnnotatedWildcardType</code></a>, <a href="#addAnnotation(javax.lang.model.element.AnnotationMirror)"><code>addAnnotation(javax.lang.model.element.AnnotationMirror)</code></a> does not overwrite the qualifier of a
- component: it adds the annotation only to an alternative that has no annotation in the same
- hierarchy, so that a default for the parameter does not overwrite a qualifier that is written
- on an alternative. <a href="../../common/basetype/BaseTypeVisitor.html#checkExceptionParameter(com.sun.source.tree.CatchTree)"><code>BaseTypeVisitor.checkExceptionParameter(com.sun.source.tree.CatchTree)</code></a> and <a href="../../common/basetype/BaseTypeVisitor.html#checkThrownExpression(com.sun.source.tree.ThrowTree)"><code>BaseTypeVisitor.checkThrownExpression(com.sun.source.tree.ThrowTree)</code></a> validate this
- type's own primary annotation and, if that is valid, each alternative.</div>
+ <p>This type's own primary annotation is instead a <em>derived</em> summary of the
+ alternatives -- the least upper bound of their qualifiers, not a value that gets pushed down
+ onto them -- computed by <code>AsSuperVisitor.ensurePrimaryIsCorrectForUnions</code>, since every
+ alternative must be assignable to a catch parameter of this union type. A caller that does
+ need to push one qualifier onto every alternative -- for example, applying the same default
+ to an entirely unannotated <code>catch</code> parameter -- does so with <code>
+ addMissingAnnotation(s)</code>, which only fills a hierarchy an alternative doesn't already have an
+ opinion on, rather than <code>addAnnotation</code>, which would overwrite one it does. See <code>
+ AsSuperVisitor#copyPrimaryAnnos</code>'s union case and <code>QualifierDefaults</code>'s <code>
+ EXCEPTION_PARAMETER</code> case.</div>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -147,7 +155,7 @@ loadScripts(document, 'script');</script>
 </div>
 <div class="inherited-list">
 <h3 id="fields-inherited-from-class-org.checkerframework.framework.type.AnnotatedTypeMirror">Fields inherited from class&nbsp;org.checkerframework.framework.type.<a href="AnnotatedTypeMirror.html" title="class in org.checkerframework.framework.type">AnnotatedTypeMirror</a></h3>
-<code><a href="AnnotatedTypeMirror.html#atypeFactory">atypeFactory</a>, <a href="AnnotatedTypeMirror.html#primaryAnnotations">primaryAnnotations</a>, <a href="AnnotatedTypeMirror.html#underlyingType">underlyingType</a></code></div>
+<code><a href="AnnotatedTypeMirror.html#atypeFactory">atypeFactory</a>, <a href="AnnotatedTypeMirror.html#EQUALITY_COMPARER">EQUALITY_COMPARER</a>, <a href="AnnotatedTypeMirror.html#HASHCODE_VISITOR">HASHCODE_VISITOR</a>, <a href="AnnotatedTypeMirror.html#primaryAnnotations">primaryAnnotations</a>, <a href="AnnotatedTypeMirror.html#underlyingType">underlyingType</a></code></div>
 </section>
 </li>
 <!-- ========== METHOD SUMMARY =========== -->
@@ -167,18 +175,6 @@ P&gt;&nbsp;R</code></div>
  P&nbsp;p)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Applies a visitor to this type.</div>
-</div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#addAnnotation(javax.lang.model.element.AnnotationMirror)" class="member-name-link">addAnnotation</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.compiler/javax/lang/model/element/AnnotationMirror.html" title="class or interface in javax.lang.model.element" class="external-link">AnnotationMirror</a>&nbsp;annotation)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Adds the canonical version of <code>annotation</code> as a primary annotation of this type and, in
- the case of <a href="AnnotatedTypeMirror.AnnotatedTypeVariable.html" title="class in org.checkerframework.framework.type"><code>AnnotatedTypeMirror.AnnotatedTypeVariable</code></a>s, <a href="AnnotatedTypeMirror.AnnotatedWildcardType.html" title="class in org.checkerframework.framework.type"><code>AnnotatedTypeMirror.AnnotatedWildcardType</code></a>s, and <a href="AnnotatedTypeMirror.AnnotatedIntersectionType.html" title="class in org.checkerframework.framework.type"><code>AnnotatedTypeMirror.AnnotatedIntersectionType</code></a>s, adds it to all bounds.</div>
-</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#clearAnnotations()" class="member-name-link">clearAnnotations</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Removes all primary annotations on this type and, in the case of <a href="AnnotatedTypeMirror.AnnotatedTypeVariable.html" title="class in org.checkerframework.framework.type"><code>AnnotatedTypeMirror.AnnotatedTypeVariable</code></a>s, <a href="AnnotatedTypeMirror.AnnotatedWildcardType.html" title="class in org.checkerframework.framework.type"><code>AnnotatedTypeMirror.AnnotatedWildcardType</code></a>s, and <a href="AnnotatedTypeMirror.AnnotatedIntersectionType.html" title="class in org.checkerframework.framework.type"><code>AnnotatedTypeMirror.AnnotatedIntersectionType</code></a>s, clears all bounds too, matching <a href="AnnotatedTypeMirror.html#addAnnotation(javax.lang.model.element.AnnotationMirror)"><code>AnnotatedTypeMirror.addAnnotation(javax.lang.model.element.AnnotationMirror)</code></a> and
- <a href="AnnotatedTypeMirror.html#removeAnnotation(javax.lang.model.element.AnnotationMirror)"><code>AnnotatedTypeMirror.removeAnnotation(javax.lang.model.element.AnnotationMirror)</code></a>, which already propagate to bounds for those three kinds.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="AnnotatedTypeMirror.AnnotatedUnionType.html" title="class in org.checkerframework.framework.type">AnnotatedTypeMirror.AnnotatedUnionType</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#deepCopy()" class="member-name-link">deepCopy</a>()</code></div>
@@ -200,16 +196,6 @@ P&gt;&nbsp;R</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns the <code>kind</code> of this type.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#removeAnnotation(javax.lang.model.element.AnnotationMirror)" class="member-name-link">removeAnnotation</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.compiler/javax/lang/model/element/AnnotationMirror.html" title="class or interface in javax.lang.model.element" class="external-link">AnnotationMirror</a>&nbsp;a)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Removes a primary annotation from the type.</div>
-</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#removeAnnotationInHierarchy(javax.lang.model.element.AnnotationMirror)" class="member-name-link">removeAnnotationInHierarchy</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.compiler/javax/lang/model/element/AnnotationMirror.html" title="class or interface in javax.lang.model.element" class="external-link">AnnotationMirror</a>&nbsp;a)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Remove any primary annotation that is in the same qualifier hierarchy as the parameter.</div>
-</div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="AnnotatedTypeMirror.AnnotatedUnionType.html" title="class in org.checkerframework.framework.type">AnnotatedTypeMirror.AnnotatedUnionType</a></code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#shallowCopy()" class="member-name-link">shallowCopy</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
@@ -225,7 +211,7 @@ P&gt;&nbsp;R</code></div>
 </div>
 <div class="inherited-list">
 <h3 id="methods-inherited-from-class-org.checkerframework.framework.type.AnnotatedTypeMirror">Methods inherited from class&nbsp;org.checkerframework.framework.type.<a href="AnnotatedTypeMirror.html" title="class in org.checkerframework.framework.type">AnnotatedTypeMirror</a></h3>
-<code><a href="AnnotatedTypeMirror.html#addAnnotations(java.lang.Iterable)">addAnnotations</a>, <a href="AnnotatedTypeMirror.html#addAnnotations(org.checkerframework.javacutil.AnnotationMirrorSet)">addAnnotations</a>, <a href="AnnotatedTypeMirror.html#addMissingAnnotation(javax.lang.model.element.AnnotationMirror)">addMissingAnnotation</a>, <a href="AnnotatedTypeMirror.html#addMissingAnnotations(java.lang.Iterable)">addMissingAnnotations</a>, <a href="AnnotatedTypeMirror.html#addMissingAnnotations(org.checkerframework.javacutil.AnnotationMirrorSet)">addMissingAnnotations</a>, <a href="AnnotatedTypeMirror.html#asUse()">asUse</a>, <a href="AnnotatedTypeMirror.html#checkMutable()">checkMutable</a>, <a href="AnnotatedTypeMirror.html#containsCapturedTypes()">containsCapturedTypes</a>, <a href="AnnotatedTypeMirror.html#createType(javax.lang.model.type.TypeMirror,org.checkerframework.framework.type.AnnotatedTypeFactory,boolean)">createType</a>, <a href="AnnotatedTypeMirror.html#createTypeOfObject(org.checkerframework.framework.type.AnnotatedTypeFactory)">createTypeOfObject</a>, <a href="AnnotatedTypeMirror.html#createTypeOfRecord(org.checkerframework.framework.type.AnnotatedTypeFactory)">createTypeOfRecord</a>, <a href="AnnotatedTypeMirror.html#directSupertypes()">directSupertypes</a>, <a href="AnnotatedTypeMirror.html#equals(java.lang.Object)">equals</a>, <a href="AnnotatedTypeMirror.html#freeze()">freeze</a>, <a href="AnnotatedTypeMirror.html#getAnnotation(java.lang.Class)">getAnnotation</a>, <a href="AnnotatedTypeMirror.html#getAnnotation(java.lang.String)">getAnnotation</a>, <a href="AnnotatedTypeMirror.html#getAnnotationInHierarchy(javax.lang.model.element.AnnotationMirror)">getAnnotationInHierarchy</a>, <a href="AnnotatedTypeMirror.html#getAnnotations()">getAnnotations</a>, <a href="AnnotatedTypeMirror.html#getAnnotationsField()">getAnnotationsField</a>, <a href="AnnotatedTypeMirror.html#getEffectiveAnnotation(java.lang.Class)">getEffectiveAnnotation</a>, <a href="AnnotatedTypeMirror.html#getEffectiveAnnotationInHierarchy(javax.lang.model.element.AnnotationMirror)">getEffectiveAnnotationInHierarchy</a>, <a href="AnnotatedTypeMirror.html#getEffectiveAnnotations()">getEffectiveAnnotations</a>, <a href="AnnotatedTypeMirror.html#getErased()">getErased</a>, <a href="AnnotatedTypeMirror.html#getExplicitAnnotations()">getExplicitAnnotations</a>, <a href="AnnotatedTypeMirror.html#getPrimitiveKind()">getPrimitiveKind</a>, <a href="AnnotatedTypeMirror.html#getUnderlyingType()">getUnderlyingType</a>, <a href="AnnotatedTypeMirror.html#getUnderlyingTypeHashCode()">getUnderlyingTypeHashCode</a>, <a href="AnnotatedTypeMirror.html#hasAnnotation(java.lang.Class)">hasAnnotation</a>, <a href="AnnotatedTypeMirror.html#hasAnnotation(javax.lang.model.element.AnnotationMirror)">hasAnnotation</a>, <a href="AnnotatedTypeMirror.html#hasAnnotationInHierarchy(javax.lang.model.element.AnnotationMirror)">hasAnnotationInHierarchy</a>, <a href="AnnotatedTypeMirror.html#hasAnnotationRelaxed(javax.lang.model.element.AnnotationMirror)">hasAnnotationRelaxed</a>, <a href="AnnotatedTypeMirror.html#hasEffectiveAnnotation(java.lang.Class)">hasEffectiveAnnotation</a>, <a href="AnnotatedTypeMirror.html#hasEffectiveAnnotation(javax.lang.model.element.AnnotationMirror)">hasEffectiveAnnotation</a>, <a href="AnnotatedTypeMirror.html#hasEffectiveAnnotationRelaxed(javax.lang.model.element.AnnotationMirror)">hasEffectiveAnnotationRelaxed</a>, <a href="AnnotatedTypeMirror.html#hasExplicitAnnotation(java.lang.Class)">hasExplicitAnnotation</a>, <a href="AnnotatedTypeMirror.html#hasExplicitAnnotation(javax.lang.model.element.AnnotationMirror)">hasExplicitAnnotation</a>, <a href="AnnotatedTypeMirror.html#hasExplicitAnnotationRelaxed(javax.lang.model.element.AnnotationMirror)">hasExplicitAnnotationRelaxed</a>, <a href="AnnotatedTypeMirror.html#hashCode()">hashCode</a>, <a href="AnnotatedTypeMirror.html#isDeclaration()">isDeclaration</a>, <a href="AnnotatedTypeMirror.html#isFrozen()">isFrozen</a>, <a href="AnnotatedTypeMirror.html#removeAnnotationByClass(java.lang.Class)">removeAnnotationByClass</a>, <a href="AnnotatedTypeMirror.html#removeAnnotations(java.lang.Iterable)">removeAnnotations</a>, <a href="AnnotatedTypeMirror.html#replaceAnnotation(javax.lang.model.element.AnnotationMirror)">replaceAnnotation</a>, <a href="AnnotatedTypeMirror.html#replaceAnnotations(java.lang.Iterable)">replaceAnnotations</a>, <a href="AnnotatedTypeMirror.html#replaceAnnotations(org.checkerframework.javacutil.AnnotationMirrorSet)">replaceAnnotations</a>, <a href="AnnotatedTypeMirror.html#toString()">toString</a>, <a href="AnnotatedTypeMirror.html#toString(boolean)">toString</a></code></div>
+<code><a href="AnnotatedTypeMirror.html#addAnnotation(javax.lang.model.element.AnnotationMirror)">addAnnotation</a>, <a href="AnnotatedTypeMirror.html#addAnnotations(java.lang.Iterable)">addAnnotations</a>, <a href="AnnotatedTypeMirror.html#addAnnotations(org.checkerframework.javacutil.AnnotationMirrorSet)">addAnnotations</a>, <a href="AnnotatedTypeMirror.html#addMissingAnnotation(javax.lang.model.element.AnnotationMirror)">addMissingAnnotation</a>, <a href="AnnotatedTypeMirror.html#addMissingAnnotations(java.lang.Iterable)">addMissingAnnotations</a>, <a href="AnnotatedTypeMirror.html#addMissingAnnotations(org.checkerframework.javacutil.AnnotationMirrorSet)">addMissingAnnotations</a>, <a href="AnnotatedTypeMirror.html#asUse()">asUse</a>, <a href="AnnotatedTypeMirror.html#checkMutable()">checkMutable</a>, <a href="AnnotatedTypeMirror.html#clearAnnotations()">clearAnnotations</a>, <a href="AnnotatedTypeMirror.html#containsCapturedTypes()">containsCapturedTypes</a>, <a href="AnnotatedTypeMirror.html#createType(javax.lang.model.type.TypeMirror,org.checkerframework.framework.type.AnnotatedTypeFactory,boolean)">createType</a>, <a href="AnnotatedTypeMirror.html#createTypeOfObject(org.checkerframework.framework.type.AnnotatedTypeFactory)">createTypeOfObject</a>, <a href="AnnotatedTypeMirror.html#createTypeOfRecord(org.checkerframework.framework.type.AnnotatedTypeFactory)">createTypeOfRecord</a>, <a href="AnnotatedTypeMirror.html#directSupertypes()">directSupertypes</a>, <a href="AnnotatedTypeMirror.html#equals(java.lang.Object)">equals</a>, <a href="AnnotatedTypeMirror.html#freeze()">freeze</a>, <a href="AnnotatedTypeMirror.html#getAnnotation(java.lang.Class)">getAnnotation</a>, <a href="AnnotatedTypeMirror.html#getAnnotation(java.lang.String)">getAnnotation</a>, <a href="AnnotatedTypeMirror.html#getAnnotationInHierarchy(javax.lang.model.element.AnnotationMirror)">getAnnotationInHierarchy</a>, <a href="AnnotatedTypeMirror.html#getAnnotations()">getAnnotations</a>, <a href="AnnotatedTypeMirror.html#getAnnotationsField()">getAnnotationsField</a>, <a href="AnnotatedTypeMirror.html#getEffectiveAnnotation(java.lang.Class)">getEffectiveAnnotation</a>, <a href="AnnotatedTypeMirror.html#getEffectiveAnnotationInHierarchy(javax.lang.model.element.AnnotationMirror)">getEffectiveAnnotationInHierarchy</a>, <a href="AnnotatedTypeMirror.html#getEffectiveAnnotations()">getEffectiveAnnotations</a>, <a href="AnnotatedTypeMirror.html#getErased()">getErased</a>, <a href="AnnotatedTypeMirror.html#getExplicitAnnotations()">getExplicitAnnotations</a>, <a href="AnnotatedTypeMirror.html#getPrimitiveKind()">getPrimitiveKind</a>, <a href="AnnotatedTypeMirror.html#getUnderlyingType()">getUnderlyingType</a>, <a href="AnnotatedTypeMirror.html#getUnderlyingTypeHashCode()">getUnderlyingTypeHashCode</a>, <a href="AnnotatedTypeMirror.html#hasAnnotation(java.lang.Class)">hasAnnotation</a>, <a href="AnnotatedTypeMirror.html#hasAnnotation(javax.lang.model.element.AnnotationMirror)">hasAnnotation</a>, <a href="AnnotatedTypeMirror.html#hasAnnotationInHierarchy(javax.lang.model.element.AnnotationMirror)">hasAnnotationInHierarchy</a>, <a href="AnnotatedTypeMirror.html#hasAnnotationRelaxed(javax.lang.model.element.AnnotationMirror)">hasAnnotationRelaxed</a>, <a href="AnnotatedTypeMirror.html#hasEffectiveAnnotation(java.lang.Class)">hasEffectiveAnnotation</a>, <a href="AnnotatedTypeMirror.html#hasEffectiveAnnotation(javax.lang.model.element.AnnotationMirror)">hasEffectiveAnnotation</a>, <a href="AnnotatedTypeMirror.html#hasEffectiveAnnotationRelaxed(javax.lang.model.element.AnnotationMirror)">hasEffectiveAnnotationRelaxed</a>, <a href="AnnotatedTypeMirror.html#hasExplicitAnnotation(java.lang.Class)">hasExplicitAnnotation</a>, <a href="AnnotatedTypeMirror.html#hasExplicitAnnotation(javax.lang.model.element.AnnotationMirror)">hasExplicitAnnotation</a>, <a href="AnnotatedTypeMirror.html#hasExplicitAnnotationRelaxed(javax.lang.model.element.AnnotationMirror)">hasExplicitAnnotationRelaxed</a>, <a href="AnnotatedTypeMirror.html#hashCode()">hashCode</a>, <a href="AnnotatedTypeMirror.html#isDeclaration()">isDeclaration</a>, <a href="AnnotatedTypeMirror.html#isFrozen()">isFrozen</a>, <a href="AnnotatedTypeMirror.html#removeAnnotation(javax.lang.model.element.AnnotationMirror)">removeAnnotation</a>, <a href="AnnotatedTypeMirror.html#removeAnnotationByClass(java.lang.Class)">removeAnnotationByClass</a>, <a href="AnnotatedTypeMirror.html#removeAnnotationInHierarchy(javax.lang.model.element.AnnotationMirror)">removeAnnotationInHierarchy</a>, <a href="AnnotatedTypeMirror.html#removeAnnotations(java.lang.Iterable)">removeAnnotations</a>, <a href="AnnotatedTypeMirror.html#replaceAnnotation(javax.lang.model.element.AnnotationMirror)">replaceAnnotation</a>, <a href="AnnotatedTypeMirror.html#replaceAnnotations(java.lang.Iterable)">replaceAnnotations</a>, <a href="AnnotatedTypeMirror.html#replaceAnnotations(org.checkerframework.javacutil.AnnotationMirrorSet)">replaceAnnotations</a>, <a href="AnnotatedTypeMirror.html#toString()">toString</a>, <a href="AnnotatedTypeMirror.html#toString(boolean)">toString</a></code></div>
 <div class="inherited-list">
 <h3 id="methods-inherited-from-class-java.lang.Object">Methods inherited from class&nbsp;java.lang.<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></h3>
 <code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html#clone()" title="class or interface in java.lang" class="external-link">clone</a>, <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html#finalize()" title="class or interface in java.lang" class="external-link">finalize</a>, <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html#getClass()" title="class or interface in java.lang" class="external-link">getClass</a>, <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html#notify()" title="class or interface in java.lang" class="external-link">notify</a>, <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html#notifyAll()" title="class or interface in java.lang" class="external-link">notifyAll</a>, <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html#wait()" title="class or interface in java.lang" class="external-link">wait</a>, <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html#wait(long)" title="class or interface in java.lang" class="external-link">wait</a>, <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html#wait(long,int)" title="class or interface in java.lang" class="external-link">wait</a></code></div>
@@ -274,81 +260,6 @@ P&gt;&nbsp;R</code></div>
 <dd><code><a href="AnnotatedTypeMirror.html#getKind()">getKind</a></code>&nbsp;in class&nbsp;<code><a href="AnnotatedTypeMirror.html" title="class in org.checkerframework.framework.type">AnnotatedTypeMirror</a></code></dd>
 <dt>Returns:</dt>
 <dd>the kind of this type</dd>
-</dl>
-</section>
-</li>
-<li>
-<section class="detail" id="addAnnotation(javax.lang.model.element.AnnotationMirror)">
-<h3>addAnnotation</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">addAnnotation</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.compiler/javax/lang/model/element/AnnotationMirror.html" title="class or interface in javax.lang.model.element" class="external-link">AnnotationMirror</a>&nbsp;annotation)</span></div>
-<div class="block">Adds the canonical version of <code>annotation</code> as a primary annotation of this type and, in
- the case of <a href="AnnotatedTypeMirror.AnnotatedTypeVariable.html" title="class in org.checkerframework.framework.type"><code>AnnotatedTypeMirror.AnnotatedTypeVariable</code></a>s, <a href="AnnotatedTypeMirror.AnnotatedWildcardType.html" title="class in org.checkerframework.framework.type"><code>AnnotatedTypeMirror.AnnotatedWildcardType</code></a>s, and <a href="AnnotatedTypeMirror.AnnotatedIntersectionType.html" title="class in org.checkerframework.framework.type"><code>AnnotatedTypeMirror.AnnotatedIntersectionType</code></a>s, adds it to all bounds. (The canonical version is found via
- <a href="AnnotatedTypeFactory.html#asSupportedQualifier(javax.lang.model.element.AnnotationMirror)"><code>AnnotatedTypeFactory.asSupportedQualifier(javax.lang.model.element.AnnotationMirror)</code></a>.) If the canonical version of <code>
- annotation</code> is not a supported qualifier, then no annotation is added. If this type already
- has annotation in the same hierarchy as <code>annotation</code>, the behavior of this method is
- undefined.
-
- <p>For an <a href="AnnotatedTypeMirror.AnnotatedUnionType.html" title="class in org.checkerframework.framework.type"><code>AnnotatedTypeMirror.AnnotatedUnionType</code></a>, also adds the annotation to every alternative that has
- none in the same hierarchy.
-
- <p>Also adds <code>annotation</code> to every alternative that has no annotation in the same
- hierarchy.</div>
-<dl class="notes">
-<dt>Overrides:</dt>
-<dd><code><a href="AnnotatedTypeMirror.html#addAnnotation(javax.lang.model.element.AnnotationMirror)">addAnnotation</a></code>&nbsp;in class&nbsp;<code><a href="AnnotatedTypeMirror.html" title="class in org.checkerframework.framework.type">AnnotatedTypeMirror</a></code></dd>
-<dt>Parameters:</dt>
-<dd><code>annotation</code> - the annotation to add</dd>
-</dl>
-</section>
-</li>
-<li>
-<section class="detail" id="removeAnnotationInHierarchy(javax.lang.model.element.AnnotationMirror)">
-<h3>removeAnnotationInHierarchy</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">removeAnnotationInHierarchy</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.compiler/javax/lang/model/element/AnnotationMirror.html" title="class or interface in javax.lang.model.element" class="external-link">AnnotationMirror</a>&nbsp;a)</span></div>
-<div class="block">Remove any primary annotation that is in the same qualifier hierarchy as the parameter.
-
- <p>Also removes the annotation in the hierarchy of <code>a</code> from every alternative, even
- if it differs from the primary annotation of this type. Therefore, <a href="AnnotatedTypeMirror.html#replaceAnnotation(javax.lang.model.element.AnnotationMirror)"><code>AnnotatedTypeMirror.replaceAnnotation(javax.lang.model.element.AnnotationMirror)</code></a> replaces the annotation of every alternative.</div>
-<dl class="notes">
-<dt>Overrides:</dt>
-<dd><code><a href="AnnotatedTypeMirror.html#removeAnnotationInHierarchy(javax.lang.model.element.AnnotationMirror)">removeAnnotationInHierarchy</a></code>&nbsp;in class&nbsp;<code><a href="AnnotatedTypeMirror.html" title="class in org.checkerframework.framework.type">AnnotatedTypeMirror</a></code></dd>
-<dt>Parameters:</dt>
-<dd><code>a</code> - an annotation from the same qualifier hierarchy</dd>
-<dt>Returns:</dt>
-<dd>if an annotation was removed</dd>
-</dl>
-</section>
-</li>
-<li>
-<section class="detail" id="removeAnnotation(javax.lang.model.element.AnnotationMirror)">
-<h3>removeAnnotation</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">removeAnnotation</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.compiler/javax/lang/model/element/AnnotationMirror.html" title="class or interface in javax.lang.model.element" class="external-link">AnnotationMirror</a>&nbsp;a)</span></div>
-<div class="block">Removes a primary annotation from the type.
-
- <p>Also removes <code>a</code> from every alternative. An alternative with a different
- annotation in the same hierarchy keeps it; see <a href="#removeAnnotationInHierarchy(javax.lang.model.element.AnnotationMirror)"><code>removeAnnotationInHierarchy(javax.lang.model.element.AnnotationMirror)</code></a>.</div>
-<dl class="notes">
-<dt>Overrides:</dt>
-<dd><code><a href="AnnotatedTypeMirror.html#removeAnnotation(javax.lang.model.element.AnnotationMirror)">removeAnnotation</a></code>&nbsp;in class&nbsp;<code><a href="AnnotatedTypeMirror.html" title="class in org.checkerframework.framework.type">AnnotatedTypeMirror</a></code></dd>
-<dt>Parameters:</dt>
-<dd><code>a</code> - the annotation to remove</dd>
-<dt>Returns:</dt>
-<dd>true if the annotation was removed, false if the type's annotations were unchanged</dd>
-</dl>
-</section>
-</li>
-<li>
-<section class="detail" id="clearAnnotations()">
-<h3>clearAnnotations</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">clearAnnotations</span>()</div>
-<div class="block">Removes all primary annotations on this type and, in the case of <a href="AnnotatedTypeMirror.AnnotatedTypeVariable.html" title="class in org.checkerframework.framework.type"><code>AnnotatedTypeMirror.AnnotatedTypeVariable</code></a>s, <a href="AnnotatedTypeMirror.AnnotatedWildcardType.html" title="class in org.checkerframework.framework.type"><code>AnnotatedTypeMirror.AnnotatedWildcardType</code></a>s, and <a href="AnnotatedTypeMirror.AnnotatedIntersectionType.html" title="class in org.checkerframework.framework.type"><code>AnnotatedTypeMirror.AnnotatedIntersectionType</code></a>s, clears all bounds too, matching <a href="AnnotatedTypeMirror.html#addAnnotation(javax.lang.model.element.AnnotationMirror)"><code>AnnotatedTypeMirror.addAnnotation(javax.lang.model.element.AnnotationMirror)</code></a> and
- <a href="AnnotatedTypeMirror.html#removeAnnotation(javax.lang.model.element.AnnotationMirror)"><code>AnnotatedTypeMirror.removeAnnotation(javax.lang.model.element.AnnotationMirror)</code></a>, which already propagate to bounds for those three kinds. For an
- <a href="AnnotatedTypeMirror.AnnotatedUnionType.html" title="class in org.checkerframework.framework.type"><code>AnnotatedTypeMirror.AnnotatedUnionType</code></a>, clears all alternatives.
-
- <p>Also clears the annotations of every alternative.</div>
-<dl class="notes">
-<dt>Overrides:</dt>
-<dd><code><a href="AnnotatedTypeMirror.html#clearAnnotations()">clearAnnotations</a></code>&nbsp;in class&nbsp;<code><a href="AnnotatedTypeMirror.html" title="class in org.checkerframework.framework.type">AnnotatedTypeMirror</a></code></dd>
 </dl>
 </section>
 </li>

@@ -340,8 +340,7 @@ loadScripts(document, 'script');</script>
  <p>The method adheres to all the rules of Java's scoping (while also considering the imports)
  for name resolution.
 
- <p>As JLS 15.12.2 specifies, a method that is applicable by strict invocation is preferred
- over one that is only applicable by loose invocation, that is, with autoboxing.
+ <p>(This method takes into account autoboxing.)
 
  <p>This method is a wrapper around <code>com.sun.tools.javac.comp.Resolve.findMethod</code>.</div>
 <dl class="notes">

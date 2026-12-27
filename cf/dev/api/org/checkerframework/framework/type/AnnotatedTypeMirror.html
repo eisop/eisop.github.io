@@ -215,6 +215,16 @@ implements <a href="../../javacutil/DeepCopyable.html" title="interface in org.c
 <div class="col-last even-row-color">
 <div class="block">The factory to use for lazily creating annotated types.</div>
 </div>
+<div class="col-first odd-row-color"><code>protected static final <a href="EqualityAtmComparer.html" title="class in org.checkerframework.framework.type">EqualityAtmComparer</a></code></div>
+<div class="col-second odd-row-color"><code><a href="#EQUALITY_COMPARER" class="member-name-link">EQUALITY_COMPARER</a></code></div>
+<div class="col-last odd-row-color">
+<div class="block">An EqualityAtmComparer.</div>
+</div>
+<div class="col-first even-row-color"><code>protected static final <a href="HashcodeAtmVisitor.html" title="class in org.checkerframework.framework.type">HashcodeAtmVisitor</a></code></div>
+<div class="col-second even-row-color"><code><a href="#HASHCODE_VISITOR" class="member-name-link">HASHCODE_VISITOR</a></code></div>
+<div class="col-last even-row-color">
+<div class="block">A HashcodeAtmVisitor.</div>
+</div>
 <div class="col-first odd-row-color"><code>protected final <a href="../../javacutil/AnnotationMirrorSet.html" title="class in org.checkerframework.javacutil">AnnotationMirrorSet</a></code></div>
 <div class="col-second odd-row-color"><code><a href="#primaryAnnotations" class="member-name-link">primaryAnnotations</a></code></div>
 <div class="col-last odd-row-color">
@@ -565,6 +575,20 @@ P&gt;&nbsp;R</code></div>
 <section class="field-details" id="field-detail">
 <h2>Field Details</h2>
 <ul class="member-list">
+<li>
+<section class="detail" id="EQUALITY_COMPARER">
+<h3>EQUALITY_COMPARER</h3>
+<div class="member-signature"><span class="modifiers">protected static final</span>&nbsp;<span class="return-type"><a href="EqualityAtmComparer.html" title="class in org.checkerframework.framework.type">EqualityAtmComparer</a></span>&nbsp;<span class="element-name">EQUALITY_COMPARER</span></div>
+<div class="block">An EqualityAtmComparer.</div>
+</section>
+</li>
+<li>
+<section class="detail" id="HASHCODE_VISITOR">
+<h3>HASHCODE_VISITOR</h3>
+<div class="member-signature"><span class="modifiers">protected static final</span>&nbsp;<span class="return-type"><a href="HashcodeAtmVisitor.html" title="class in org.checkerframework.framework.type">HashcodeAtmVisitor</a></span>&nbsp;<span class="element-name">HASHCODE_VISITOR</span></div>
+<div class="block">A HashcodeAtmVisitor.</div>
+</section>
+</li>
 <li>
 <section class="detail" id="atypeFactory">
 <h3>atypeFactory</h3>
@@ -1050,10 +1074,7 @@ P&gt;</span>&nbsp;<span class="return-type">R</span>&nbsp;<span class="element-n
  <a href="AnnotatedTypeFactory.html#asSupportedQualifier(javax.lang.model.element.AnnotationMirror)"><code>AnnotatedTypeFactory.asSupportedQualifier(javax.lang.model.element.AnnotationMirror)</code></a>.) If the canonical version of <code>
  annotation</code> is not a supported qualifier, then no annotation is added. If this type already
  has annotation in the same hierarchy as <code>annotation</code>, the behavior of this method is
- undefined.
-
- <p>For an <a href="AnnotatedTypeMirror.AnnotatedUnionType.html" title="class in org.checkerframework.framework.type"><code>AnnotatedTypeMirror.AnnotatedUnionType</code></a>, also adds the annotation to every alternative that has
- none in the same hierarchy.</div>
+ undefined.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>annotation</code> - the annotation to add</dd>
@@ -1238,8 +1259,7 @@ P&gt;</span>&nbsp;<span class="return-type">R</span>&nbsp;<span class="element-n
 <h3>clearAnnotations</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">clearAnnotations</span>()</div>
 <div class="block">Removes all primary annotations on this type and, in the case of <a href="AnnotatedTypeMirror.AnnotatedTypeVariable.html" title="class in org.checkerframework.framework.type"><code>AnnotatedTypeMirror.AnnotatedTypeVariable</code></a>s, <a href="AnnotatedTypeMirror.AnnotatedWildcardType.html" title="class in org.checkerframework.framework.type"><code>AnnotatedTypeMirror.AnnotatedWildcardType</code></a>s, and <a href="AnnotatedTypeMirror.AnnotatedIntersectionType.html" title="class in org.checkerframework.framework.type"><code>AnnotatedTypeMirror.AnnotatedIntersectionType</code></a>s, clears all bounds too, matching <a href="#addAnnotation(javax.lang.model.element.AnnotationMirror)"><code>addAnnotation(javax.lang.model.element.AnnotationMirror)</code></a> and
- <a href="#removeAnnotation(javax.lang.model.element.AnnotationMirror)"><code>removeAnnotation(javax.lang.model.element.AnnotationMirror)</code></a>, which already propagate to bounds for those three kinds. For an
- <a href="AnnotatedTypeMirror.AnnotatedUnionType.html" title="class in org.checkerframework.framework.type"><code>AnnotatedTypeMirror.AnnotatedUnionType</code></a>, clears all alternatives.</div>
+ <a href="#removeAnnotation(javax.lang.model.element.AnnotationMirror)"><code>removeAnnotation(javax.lang.model.element.AnnotationMirror)</code></a>, which already propagate to bounds for those three kinds.</div>
 </section>
 </li>
 <li>

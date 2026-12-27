@@ -3077,9 +3077,7 @@ implements <a href="../../javacutil/AnnotationProvider.html" title="interface in
 <div class="block">Returns the type of the extends or implements clause.
 
  <p>The primary qualifier is either an explicit annotation on <code>clause</code>, or it is the
- qualifier upper bounds for uses of the type of the clause. The type arguments, including
- those of enclosing types, get the defaults of the class that declares the clause, as in
- <code>getAnnotatedTypeFromHeaderTypeTree(com.sun.source.tree.Tree, javax.lang.model.element.TypeElement)</code>, which computes the supertypes of that class.</div>
+ qualifier upper bounds for uses of the type of the clause.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>clause</code> - tree that represents an extends or implements clause</dd>
@@ -3233,9 +3231,7 @@ implements <a href="../../javacutil/AnnotationProvider.html" title="interface in
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>elt</code> - an element</dd>
-<dd><code>type</code> - the type obtained from <code>elt</code>, or, if <code>elt</code> is a class, a supertype
-     that is written in its extends or implements clause; then <code>elt</code> determines the
-     defaults, but is not the element of <code>type</code></dd>
+<dd><code>type</code> - the type obtained from <code>elt</code></dd>
 </dl>
 </section>
 </li>

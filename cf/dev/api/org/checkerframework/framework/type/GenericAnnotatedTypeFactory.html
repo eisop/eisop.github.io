@@ -1134,14 +1134,9 @@ loadScripts(document, 'script');</script>
  any checker for which getParentChecker() returns non-null). This map is also unused (and
  therefore null) for a checker with no subcheckers with which it can share CFGs.
 
- <p>This is not a cache, so it is used even if <a href="AnnotatedTypeFactory.html#shouldCache"><code>AnnotatedTypeFactory.shouldCache</code></a> is false. A checker can
- use the results of a subchecker by looking them up by the blocks of its own CFG, as the
- Resource Leak Checker does for the Must Call Checker. That works only if both use the same
- CFG.
-
  <p>The initial capacity of the map is set by <a href="AnnotatedTypeFactory.html#getCacheSize()"><code>AnnotatedTypeFactory.getCacheSize()</code></a>.
 
- <p>This field is intentionally not final; it is only assigned by <a href="#addSharedCFGForTree(com.sun.source.tree.Tree,org.checkerframework.dataflow.cfg.ControlFlowGraph)"><code>addSharedCFGForTree(Tree, ControlFlowGraph)</code></a>, when the first CFG is added.</div>
+ <p>This field is intentionally not final; it should only be re-assigned by <a href="#setRoot(com.sun.source.tree.CompilationUnitTree)"><code>setRoot(CompilationUnitTree)</code></a>.</div>
 </section>
 </li>
 <li>
@@ -1215,8 +1210,7 @@ loadScripts(document, 'script');</script>
 <h3>parsePhasePrimaryDefaultsCache</h3>
 <div class="member-signature"><span class="modifiers">protected final</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/IdentityHashMap.html" title="class or interface in java.util" class="external-link">IdentityHashMap</a>&lt;<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.compiler/javax/lang/model/element/Element.html" title="class or interface in javax.lang.model.element" class="external-link">Element</a>,<wbr><a href="../../javacutil/AnnotationMirrorSet.html" title="class in org.checkerframework.javacutil">AnnotationMirrorSet</a>&gt;</span>&nbsp;<span class="element-name">parsePhasePrimaryDefaultsCache</span></div>
 <div class="block">Cache used exclusively during stub parsing to memoize the primary defaults of parameter-less
- declared types (like <code>java.lang.Object</code>). It does not contain the supertypes of a
- class, which get their defaults in the scope of the class.
+ declared types (like <code>java.lang.Object</code>).
 
  <p>Standard factory caches are disabled during parsing to prevent caching partially loaded
  stub annotations. This targeted cache bridges the performance gap by preventing heavy
@@ -2760,9 +2754,7 @@ loadScripts(document, 'script');</script>
 <dd><code><a href="AnnotatedTypeFactory.html#addComputedTypeAnnotations(javax.lang.model.element.Element,org.checkerframework.framework.type.AnnotatedTypeMirror)">addComputedTypeAnnotations</a></code>&nbsp;in class&nbsp;<code><a href="AnnotatedTypeFactory.html" title="class in org.checkerframework.framework.type">AnnotatedTypeFactory</a></code></dd>
 <dt>Parameters:</dt>
 <dd><code>elt</code> - an element</dd>
-<dd><code>type</code> - the type obtained from <code>elt</code>, or, if <code>elt</code> is a class, a supertype
-     that is written in its extends or implements clause; then <code>elt</code> determines the
-     defaults, but is not the element of <code>type</code></dd>
+<dd><code>type</code> - the type obtained from <code>elt</code></dd>
 </dl>
 </section>
 </li>

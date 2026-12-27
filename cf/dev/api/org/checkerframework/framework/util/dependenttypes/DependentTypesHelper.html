@@ -302,12 +302,13 @@ loadScripts(document, 'script');</script>
  class declaration AnnotatedTypeMirror that is an expression error string.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#checkFieldAccessForInexpressibleExpressions(java.util.function.Supplier,com.sun.source.tree.ExpressionTree,boolean)" class="member-name-link">checkFieldAccessForInexpressibleExpressions</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/function/Supplier.html" title="class or interface in java.util.function" class="external-link">Supplier</a>&lt;? extends <a href="../../type/AnnotatedTypeMirror.html" title="class in org.checkerframework.framework.type">AnnotatedTypeMirror</a>&gt;&nbsp;typeSupplier,
- <a href="https://docs.oracle.com/en/java/javase/21/docs/api/jdk.compiler/com/sun/source/tree/ExpressionTree.html" title="class or interface in com.sun.source.tree" class="external-link">ExpressionTree</a>&nbsp;tree,
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#checkFieldAccessForInexpressibleExpressions(java.util.function.Supplier,com.sun.source.tree.MemberSelectTree,boolean)" class="member-name-link">checkFieldAccessForInexpressibleExpressions</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/function/Supplier.html" title="class or interface in java.util.function" class="external-link">Supplier</a>&lt;? extends <a href="../../type/AnnotatedTypeMirror.html" title="class in org.checkerframework.framework.type">AnnotatedTypeMirror</a>&gt;&nbsp;typeSupplier,
+ <a href="https://docs.oracle.com/en/java/javase/21/docs/api/jdk.compiler/com/sun/source/tree/MemberSelectTree.html" title="class or interface in com.sun.source.tree" class="external-link">MemberSelectTree</a>&nbsp;tree,
  boolean&nbsp;isAssigned)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Reports an error at <code>tree</code> for each dependent type annotation in the type of the field
- access <code>tree</code> with an expression that cannot be expressed at <code>tree</code>.</div>
+ access <code>tree</code>, whose receiver is <code>super</code>, with an expression that cannot be
+ expressed at <code>tree</code>.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#checkMethodForErrorExpressions(com.sun.source.tree.MethodTree,org.checkerframework.framework.type.AnnotatedTypeMirror.AnnotatedExecutableType)" class="member-name-link">checkMethodForErrorExpressions</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/jdk.compiler/com/sun/source/tree/MethodTree.html" title="class or interface in com.sun.source.tree" class="external-link">MethodTree</a>&nbsp;methodDeclTree,
@@ -404,42 +405,28 @@ loadScripts(document, 'script');</script>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns true if <code>atm</code> has any dependent type annotations.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>boolean</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#isExpressionAnno(javax.lang.model.element.AnnotationMirror)" class="member-name-link">isExpressionAnno</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.compiler/javax/lang/model/element/AnnotationMirror.html" title="class or interface in javax.lang.model.element" class="external-link">AnnotationMirror</a>&nbsp;am)</code></div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#replaceInexpressibleAnnotationsWithTop(org.checkerframework.framework.type.AnnotatedTypeMirror)" class="member-name-link">replaceInexpressibleAnnotationsWithTop</a><wbr>(<a href="../../type/AnnotatedTypeMirror.html" title="class in org.checkerframework.framework.type">AnnotatedTypeMirror</a>&nbsp;type)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Returns true if <code>am</code> is an expression annotation, that is, an annotation whose element
- is a Java expression.</div>
-</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#replaceInexpressibleAnnotationsWithTop(org.checkerframework.framework.type.AnnotatedTypeMirror)" class="member-name-link">replaceInexpressibleAnnotationsWithTop</a><wbr>(<a href="../../type/AnnotatedTypeMirror.html" title="class in org.checkerframework.framework.type">AnnotatedTypeMirror</a>&nbsp;type)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Replaces each primary dependent type annotation of <code>type</code> that contains an expression
  that cannot be expressed here with the top qualifier of its hierarchy.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#reportErrors(com.sun.source.tree.Tree,java.util.List)" class="member-name-link">reportErrors</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/jdk.compiler/com/sun/source/tree/Tree.html" title="class or interface in com.sun.source.tree" class="external-link">Tree</a>&nbsp;errorTree,
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#reportErrors(com.sun.source.tree.Tree,java.util.List)" class="member-name-link">reportErrors</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/jdk.compiler/com/sun/source/tree/Tree.html" title="class or interface in com.sun.source.tree" class="external-link">Tree</a>&nbsp;errorTree,
  <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/List.html" title="class or interface in java.util" class="external-link">List</a>&lt;<a href="DependentTypesError.html" title="class in org.checkerframework.framework.util.dependenttypes">DependentTypesError</a>&gt;&nbsp;errors)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Report the given errors as "expression.unparsable.type.invalid".</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected boolean</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#shouldPassThroughExpression(java.lang.String)" class="member-name-link">shouldPassThroughExpression</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;expression)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected boolean</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#shouldPassThroughExpression(java.lang.String)" class="member-name-link">shouldPassThroughExpression</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;expression)</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns true if <code>expression</code> should be passed to the new annotation unchanged.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected <a href="../../../checker/nullness/qual/Nullable.html" title="annotation interface in org.checkerframework.checker.nullness.qual">@Nullable</a> <a href="../../../dataflow/expression/JavaExpression.html" title="class in org.checkerframework.dataflow.expression">JavaExpression</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#transform(org.checkerframework.dataflow.expression.JavaExpression)" class="member-name-link">transform</a><wbr>(<a href="../../../dataflow/expression/JavaExpression.html" title="class in org.checkerframework.dataflow.expression">JavaExpression</a>&nbsp;javaExpr)</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected <a href="../../../checker/nullness/qual/Nullable.html" title="annotation interface in org.checkerframework.checker.nullness.qual">@Nullable</a> <a href="../../../dataflow/expression/JavaExpression.html" title="class in org.checkerframework.dataflow.expression">JavaExpression</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#transform(org.checkerframework.dataflow.expression.JavaExpression)" class="member-name-link">transform</a><wbr>(<a href="../../../dataflow/expression/JavaExpression.html" title="class in org.checkerframework.dataflow.expression">JavaExpression</a>&nbsp;javaExpr)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">This method is for subclasses to override to change JavaExpressions in some way before they
  are inserted into new annotations.</div>
-</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>protected <a href="../StringToJavaExpression.html" title="interface in org.checkerframework.framework.util">StringToJavaExpression</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#writableAt(org.checkerframework.framework.util.StringToJavaExpression,com.sun.source.tree.ExpressionTree)" class="member-name-link">writableAt</a><wbr>(<a href="../StringToJavaExpression.html" title="interface in org.checkerframework.framework.util">StringToJavaExpression</a>&nbsp;stringToJavaExpr,
- <a href="https://docs.oracle.com/en/java/javase/21/docs/api/jdk.compiler/com/sun/source/tree/ExpressionTree.html" title="class or interface in com.sun.source.tree" class="external-link">ExpressionTree</a>&nbsp;useSite)</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Returns a view of <code>stringToJavaExpr</code>, which viewpoint-adapts an expression to <code>
- useSite</code>, that returns an <a href="../../../dataflow/expression/Unknown.html" title="class in org.checkerframework.dataflow.expression"><code>Unknown</code></a> for an expression whose string denotes something
- else at <code>useSite</code>.</div>
 </div>
 </div>
 </div>
@@ -660,12 +647,11 @@ loadScripts(document, 'script');</script>
  <a href="https://docs.oracle.com/en/java/javase/21/docs/api/jdk.compiler/com/sun/source/tree/Tree.html" title="class or interface in com.sun.source.tree" class="external-link">Tree</a>&nbsp;declarationTree,
  <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.compiler/javax/lang/model/element/VariableElement.html" title="class or interface in javax.lang.model.element" class="external-link">VariableElement</a>&nbsp;variableElt)</span></div>
 <div class="block">Standardize the Java expressions in annotations in a variable declaration. Converts the
- parameter syntax, e.g "#1", to the parameter name. For an unqualified use of an instance
- field, also viewpoint-adapts them to the implicit receiver.</div>
+ parameter syntax, e.g "#1", to the parameter name.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>type</code> - the type of the variable declaration; is side-effected by this method</dd>
-<dd><code>declarationTree</code> - the variable declaration, or an identifier that is a use of a field</dd>
+<dd><code>declarationTree</code> - the variable declaration</dd>
 <dd><code>variableElt</code> - the element of the variable declaration</dd>
 </dl>
 </section>
@@ -954,20 +940,6 @@ loadScripts(document, 'script');</script>
 </section>
 </li>
 <li>
-<section class="detail" id="isExpressionAnno(javax.lang.model.element.AnnotationMirror)">
-<h3>isExpressionAnno</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">isExpressionAnno</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.compiler/javax/lang/model/element/AnnotationMirror.html" title="class or interface in javax.lang.model.element" class="external-link">AnnotationMirror</a>&nbsp;am)</span></div>
-<div class="block">Returns true if <code>am</code> is an expression annotation, that is, an annotation whose element
- is a Java expression.</div>
-<dl class="notes">
-<dt>Parameters:</dt>
-<dd><code>am</code> - an annotation</dd>
-<dt>Returns:</dt>
-<dd>true if <code>am</code> is an expression annotation</dd>
-</dl>
-</section>
-</li>
-<li>
 <section class="detail" id="containsUnwritableUnknown(org.checkerframework.dataflow.expression.JavaExpression)">
 <h3>containsUnwritableUnknown</h3>
 <div class="member-signature"><span class="modifiers">protected static</span>&nbsp;<span class="return-type">boolean</span>&nbsp;<span class="element-name">containsUnwritableUnknown</span><wbr><span class="parameters">(<a href="../../../dataflow/expression/JavaExpression.html" title="class in org.checkerframework.dataflow.expression">JavaExpression</a>&nbsp;expr)</span></div>
@@ -981,24 +953,6 @@ loadScripts(document, 'script');</script>
 <dt>Returns:</dt>
 <dd>true if <code>expr</code> contains an <a href="../../../dataflow/expression/Unknown.html" title="class in org.checkerframework.dataflow.expression"><code>Unknown</code></a> that was not created from an
      expression</dd>
-</dl>
-</section>
-</li>
-<li>
-<section class="detail" id="writableAt(org.checkerframework.framework.util.StringToJavaExpression,com.sun.source.tree.ExpressionTree)">
-<h3>writableAt</h3>
-<div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type"><a href="../StringToJavaExpression.html" title="interface in org.checkerframework.framework.util">StringToJavaExpression</a></span>&nbsp;<span class="element-name">writableAt</span><wbr><span class="parameters">(<a href="../StringToJavaExpression.html" title="interface in org.checkerframework.framework.util">StringToJavaExpression</a>&nbsp;stringToJavaExpr,
- <a href="https://docs.oracle.com/en/java/javase/21/docs/api/jdk.compiler/com/sun/source/tree/ExpressionTree.html" title="class or interface in com.sun.source.tree" class="external-link">ExpressionTree</a>&nbsp;useSite)</span></div>
-<div class="block">Returns a view of <code>stringToJavaExpr</code>, which viewpoint-adapts an expression to <code>
- useSite</code>, that returns an <a href="../../../dataflow/expression/Unknown.html" title="class in org.checkerframework.dataflow.expression"><code>Unknown</code></a> for an expression whose string denotes something
- else at <code>useSite</code>.</div>
-<dl class="notes">
-<dt>Parameters:</dt>
-<dd><code>stringToJavaExpr</code> - parses a string and viewpoint-adapts the result to <code>useSite</code></dd>
-<dd><code>useSite</code> - an invocation or a field access</dd>
-<dt>Returns:</dt>
-<dd>a view of <code>stringToJavaExpr</code> that returns only expressions that can be written
-     at <code>useSite</code></dd>
 </dl>
 </section>
 </li>
@@ -1028,34 +982,29 @@ loadScripts(document, 'script');</script>
  <p>Only the annotations written on the declaration of the invoked method are
  viewpoint-adapted at <code>tree</code>, so this method reports nothing if that declaration has
  none. An annotation that comes from type variable substitution is reported where it was
- viewpoint-adapted, such as at the field access or method invocation that is the receiver.
-
- <p>A primary annotation of a parameter type is not reported if the corresponding argument has
- the bottom qualifier in the hierarchy of the annotation, as <code>null</code> does in most
- hierarchies: such an argument satisfies every requirement. An annotation on a component of a
- parameter type, such as a type argument or an array component type, is reported whatever the
- argument is.</div>
+ viewpoint-adapted, such as at the field access or method invocation that is the receiver.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
-<dd><code>methodType</code> - the type of the invoked method; not modified</dd>
+<dd><code>methodType</code> - the type of the invoked method</dd>
 <dd><code>tree</code> - a method invocation</dd>
 </dl>
 </section>
 </li>
 <li>
-<section class="detail" id="checkFieldAccessForInexpressibleExpressions(java.util.function.Supplier,com.sun.source.tree.ExpressionTree,boolean)">
+<section class="detail" id="checkFieldAccessForInexpressibleExpressions(java.util.function.Supplier,com.sun.source.tree.MemberSelectTree,boolean)">
 <h3>checkFieldAccessForInexpressibleExpressions</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">checkFieldAccessForInexpressibleExpressions</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/function/Supplier.html" title="class or interface in java.util.function" class="external-link">Supplier</a>&lt;? extends <a href="../../type/AnnotatedTypeMirror.html" title="class in org.checkerframework.framework.type">AnnotatedTypeMirror</a>&gt;&nbsp;typeSupplier,
- <a href="https://docs.oracle.com/en/java/javase/21/docs/api/jdk.compiler/com/sun/source/tree/ExpressionTree.html" title="class or interface in com.sun.source.tree" class="external-link">ExpressionTree</a>&nbsp;tree,
+ <a href="https://docs.oracle.com/en/java/javase/21/docs/api/jdk.compiler/com/sun/source/tree/MemberSelectTree.html" title="class or interface in com.sun.source.tree" class="external-link">MemberSelectTree</a>&nbsp;tree,
  boolean&nbsp;isAssigned)</span></div>
 <div class="block">Reports an error at <code>tree</code> for each dependent type annotation in the type of the field
- access <code>tree</code> with an expression that cannot be expressed at <code>tree</code>. The caller
- checks that <a href="#hasDependentAnnotations()"><code>hasDependentAnnotations()</code></a>. Each of its annotations, except the primary
- annotation if the field is only read, can be a requirement that no type is known to satisfy.
+ access <code>tree</code>, whose receiver is <code>super</code>, with an expression that cannot be
+ expressed at <code>tree</code>. The caller checks that <a href="#hasDependentAnnotations()"><code>hasDependentAnnotations()</code></a>. Each of
+ its annotations, except the primary annotation if the field is only read, can be a
+ requirement that no type is known to satisfy.
 
- <p><a href="#atFieldAccess(org.checkerframework.framework.type.AnnotatedTypeMirror,com.sun.source.tree.MemberSelectTree)"><code>atFieldAccess(org.checkerframework.framework.type.AnnotatedTypeMirror, com.sun.source.tree.MemberSelectTree)</code></a> and <a href="#atVariableDeclaration(org.checkerframework.framework.type.AnnotatedTypeMirror,com.sun.source.tree.Tree,javax.lang.model.element.VariableElement)"><code>atVariableDeclaration(org.checkerframework.framework.type.AnnotatedTypeMirror, com.sun.source.tree.Tree, javax.lang.model.element.VariableElement)</code></a> viewpoint-adapt both the
- annotations written on the declaration of the field and those that replace a type variable in
- it, so this method reports nothing only if the declared type of the field has neither.</div>
+ <p><a href="#atFieldAccess(org.checkerframework.framework.type.AnnotatedTypeMirror,com.sun.source.tree.MemberSelectTree)"><code>atFieldAccess(org.checkerframework.framework.type.AnnotatedTypeMirror, com.sun.source.tree.MemberSelectTree)</code></a> viewpoint-adapts both the annotations written on the declaration of
+ the field and those that replace a type variable in it, so this method reports nothing only
+ if the declared type of the field has neither.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>typeSupplier</code> - supplies the type of <code>tree</code>; it is called only if there can be

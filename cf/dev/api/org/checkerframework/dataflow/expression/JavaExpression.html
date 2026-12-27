@@ -182,11 +182,9 @@ P&gt;&nbsp;R</code></div>
 <div class="block">Viewpoint-adapts <code>this</code> to the <code>newClassTree</code>.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="JavaExpression.html" title="class in org.checkerframework.dataflow.expression">JavaExpression</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#atFieldAccess(org.checkerframework.dataflow.expression.JavaExpression,javax.lang.model.element.VariableElement)" class="member-name-link">atFieldAccess</a><wbr>(<a href="JavaExpression.html" title="class in org.checkerframework.dataflow.expression">JavaExpression</a>&nbsp;receiver,
- <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.compiler/javax/lang/model/element/VariableElement.html" title="class or interface in javax.lang.model.element" class="external-link">VariableElement</a>&nbsp;field)</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#atFieldAccess(org.checkerframework.dataflow.expression.JavaExpression)" class="member-name-link">atFieldAccess</a><wbr>(<a href="JavaExpression.html" title="class in org.checkerframework.dataflow.expression">JavaExpression</a>&nbsp;receiver)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
-<div class="block">Viewpoint-adapts <code>this</code>, an expression in the declaration of <code>field</code>, to an
- access of <code>field</code> with receiver <code>receiver</code>.</div>
+<div class="block">Viewpoint-adapts <code>this</code> to a field access with receiver <code>receiver</code>.</div>
 </div>
 <div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>final <a href="JavaExpression.html" title="class in org.checkerframework.dataflow.expression">JavaExpression</a></code></div>
 <div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#atMethodBody(com.sun.source.tree.MethodTree)" class="member-name-link">atMethodBody</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/jdk.compiler/com/sun/source/tree/MethodTree.html" title="class or interface in com.sun.source.tree" class="external-link">MethodTree</a>&nbsp;methodTree)</code></div>
@@ -843,16 +841,13 @@ P&gt;</span>&nbsp;<span class="return-type">R</span>&nbsp;<span class="element-n
 </section>
 </li>
 <li>
-<section class="detail" id="atFieldAccess(org.checkerframework.dataflow.expression.JavaExpression,javax.lang.model.element.VariableElement)">
+<section class="detail" id="atFieldAccess(org.checkerframework.dataflow.expression.JavaExpression)">
 <h3>atFieldAccess</h3>
-<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="JavaExpression.html" title="class in org.checkerframework.dataflow.expression">JavaExpression</a></span>&nbsp;<span class="element-name">atFieldAccess</span><wbr><span class="parameters">(<a href="JavaExpression.html" title="class in org.checkerframework.dataflow.expression">JavaExpression</a>&nbsp;receiver,
- <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.compiler/javax/lang/model/element/VariableElement.html" title="class or interface in javax.lang.model.element" class="external-link">VariableElement</a>&nbsp;field)</span></div>
-<div class="block">Viewpoint-adapts <code>this</code>, an expression in the declaration of <code>field</code>, to an
- access of <code>field</code> with receiver <code>receiver</code>.</div>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="JavaExpression.html" title="class in org.checkerframework.dataflow.expression">JavaExpression</a></span>&nbsp;<span class="element-name">atFieldAccess</span><wbr><span class="parameters">(<a href="JavaExpression.html" title="class in org.checkerframework.dataflow.expression">JavaExpression</a>&nbsp;receiver)</span></div>
+<div class="block">Viewpoint-adapts <code>this</code> to a field access with receiver <code>receiver</code>.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>receiver</code> - receiver of the field access</dd>
-<dd><code>field</code> - the accessed field</dd>
 <dt>Returns:</dt>
 <dd>viewpoint-adapted version of this</dd>
 </dl>
