@@ -118,18 +118,29 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="../bound/BoundSet.html" title="class in org.checkerframework.framework.util.typeinference8.bound">BoundSet</a></code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#resolve(java.util.Collection,org.checkerframework.framework.util.typeinference8.bound.BoundSet,org.checkerframework.framework.util.typeinference8.util.Java8InferenceContext)" class="member-name-link">resolve</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Collection.html" title="class or interface in java.util" class="external-link">Collection</a>&lt;<a href="../types/Variable.html" title="class in org.checkerframework.framework.util.typeinference8.types">Variable</a>&gt;&nbsp;as,
- <a href="../bound/BoundSet.html" title="class in org.checkerframework.framework.util.typeinference8.bound">BoundSet</a>&nbsp;boundSet,
- <a href="Java8InferenceContext.html" title="class in org.checkerframework.framework.util.typeinference8.util">Java8InferenceContext</a>&nbsp;context)</code></div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static &lt;T extends <a href="../types/AbstractType.html" title="class in org.checkerframework.framework.util.typeinference8.types">AbstractType</a>&gt;<br>T</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#boundQualifiers(org.checkerframework.framework.type.QualifierHierarchy,T,java.util.Set,org.checkerframework.framework.util.typeinference8.types.VariableBounds.BoundKind)" class="member-name-link">boundQualifiers</a><wbr>(<a href="../../../type/QualifierHierarchy.html" title="class in org.checkerframework.framework.type">QualifierHierarchy</a>&nbsp;qualHierarchy,
+ T&nbsp;type,
+ <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Set.html" title="class or interface in java.util" class="external-link">Set</a>&lt;? extends <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.compiler/javax/lang/model/element/AnnotationMirror.html" title="class or interface in javax.lang.model.element" class="external-link">AnnotationMirror</a>&gt;&nbsp;quals,
+ <a href="../types/VariableBounds.BoundKind.html" title="enum class in org.checkerframework.framework.util.typeinference8.types">VariableBounds.BoundKind</a>&nbsp;kind)</code></div>
 <div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
-<div class="block">Instantiates a set of variables, <code>as</code>.</div>
+<div class="block">Returns the nearest type to <code>type</code> that has <code>quals</code> as lower bounds, if <code>
+ kind</code> is <a href="../types/VariableBounds.BoundKind.html#LOWER"><code>VariableBounds.BoundKind.LOWER</code></a>, or as upper bounds, if it is <a href="../types/VariableBounds.BoundKind.html#UPPER"><code>VariableBounds.BoundKind.UPPER</code></a>: the
+ least type above <code>type</code> whose qualifiers are at least <code>quals</code>, or the greatest
+ type below it whose qualifiers are at most <code>quals</code>.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="../bound/BoundSet.html" title="class in org.checkerframework.framework.util.typeinference8.bound">BoundSet</a></code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#resolve(org.checkerframework.framework.util.typeinference8.types.Variable,org.checkerframework.framework.util.typeinference8.bound.BoundSet,org.checkerframework.framework.util.typeinference8.util.Java8InferenceContext)" class="member-name-link">resolve</a><wbr>(<a href="../types/Variable.html" title="class in org.checkerframework.framework.util.typeinference8.types">Variable</a>&nbsp;a,
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#resolve(java.util.Collection,org.checkerframework.framework.util.typeinference8.bound.BoundSet,org.checkerframework.framework.util.typeinference8.util.Java8InferenceContext)" class="member-name-link">resolve</a><wbr>(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Collection.html" title="class or interface in java.util" class="external-link">Collection</a>&lt;<a href="../types/Variable.html" title="class in org.checkerframework.framework.util.typeinference8.types">Variable</a>&gt;&nbsp;as,
  <a href="../bound/BoundSet.html" title="class in org.checkerframework.framework.util.typeinference8.bound">BoundSet</a>&nbsp;boundSet,
  <a href="Java8InferenceContext.html" title="class in org.checkerframework.framework.util.typeinference8.util">Java8InferenceContext</a>&nbsp;context)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="block">Instantiates a set of variables, <code>as</code>.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static <a href="../bound/BoundSet.html" title="class in org.checkerframework.framework.util.typeinference8.bound">BoundSet</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#resolve(org.checkerframework.framework.util.typeinference8.types.Variable,org.checkerframework.framework.util.typeinference8.bound.BoundSet,org.checkerframework.framework.util.typeinference8.util.Java8InferenceContext)" class="member-name-link">resolve</a><wbr>(<a href="../types/Variable.html" title="class in org.checkerframework.framework.util.typeinference8.types">Variable</a>&nbsp;a,
+ <a href="../bound/BoundSet.html" title="class in org.checkerframework.framework.util.typeinference8.bound">BoundSet</a>&nbsp;boundSet,
+ <a href="Java8InferenceContext.html" title="class in org.checkerframework.framework.util.typeinference8.util">Java8InferenceContext</a>&nbsp;context)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Instantiates the variable <code>a</code>.</div>
 </div>
 </div>
@@ -180,6 +191,45 @@ loadScripts(document, 'script');</script>
 <dd><code>context</code> - Java8InferenceContext</dd>
 <dt>Returns:</dt>
 <dd>bound set where <code>a</code> is instantiated</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="boundQualifiers(org.checkerframework.framework.type.QualifierHierarchy,T,java.util.Set,org.checkerframework.framework.util.typeinference8.types.VariableBounds.BoundKind)">
+<h3 id="boundQualifiers(org.checkerframework.framework.type.QualifierHierarchy,org.checkerframework.framework.util.typeinference8.types.AbstractType,java.util.Set,org.checkerframework.framework.util.typeinference8.types.VariableBounds.BoundKind)">boundQualifiers</h3>
+<div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="type-parameters">&lt;T extends <a href="../types/AbstractType.html" title="class in org.checkerframework.framework.util.typeinference8.types">AbstractType</a>&gt;</span>&nbsp;<span class="return-type">T</span>&nbsp;<span class="element-name">boundQualifiers</span><wbr><span class="parameters">(<a href="../../../type/QualifierHierarchy.html" title="class in org.checkerframework.framework.type">QualifierHierarchy</a>&nbsp;qualHierarchy,
+ T&nbsp;type,
+ <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/Set.html" title="class or interface in java.util" class="external-link">Set</a>&lt;? extends <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.compiler/javax/lang/model/element/AnnotationMirror.html" title="class or interface in javax.lang.model.element" class="external-link">AnnotationMirror</a>&gt;&nbsp;quals,
+ <a href="../types/VariableBounds.BoundKind.html" title="enum class in org.checkerframework.framework.util.typeinference8.types">VariableBounds.BoundKind</a>&nbsp;kind)</span></div>
+<div class="block">Returns the nearest type to <code>type</code> that has <code>quals</code> as lower bounds, if <code>
+ kind</code> is <a href="../types/VariableBounds.BoundKind.html#LOWER"><code>VariableBounds.BoundKind.LOWER</code></a>, or as upper bounds, if it is <a href="../types/VariableBounds.BoundKind.html#UPPER"><code>VariableBounds.BoundKind.UPPER</code></a>: the
+ least type above <code>type</code> whose qualifiers are at least <code>quals</code>, or the greatest
+ type below it whose qualifiers are at most <code>quals</code>. That is <code>type</code> itself if its
+ qualifiers already satisfy <code>quals</code>. Otherwise it is built on a copy of <code>type</code>:
+ for a declared type, the copy's primary qualifiers are the least upper (greatest lower) bound
+ with <code>quals</code>; for a use of a type variable, the copy is requalified, in each hierarchy
+ whose qualifier does not satisfy <code>quals</code>, to the least upper bound of the required
+ qualifier and the use's upper bound (the greatest lower bound with its lower bound), which is
+ the nearest requalified use that keeps the use a subtype (supertype) of the result.
+
+ <p>A type variable use may be the <code>T</code> in the capture of <code>? super T</code>, whose
+ primary annotations are absent or present in only some hierarchies, so this reads its
+ effective annotations. Nothing is written to <code>type</code> or its bounds: a qualifier written
+ onto a bound of a type variable would give a type that no source can express, and <code>
+ type</code> may be an argument's own type, which <a href="../types/InferenceFactory.html#lub(java.util.Set)"><code>InferenceFactory.lub(Set)</code></a> returns as is
+ when it is the only lower bound.</div>
+<dl class="notes">
+<dt>Type Parameters:</dt>
+<dd><code>T</code> - the kind of type</dd>
+<dt>Parameters:</dt>
+<dd><code>qualHierarchy</code> - the qualifier hierarchy</dd>
+<dd><code>type</code> - the least upper bound of an inference variable's lower bounds, or the greatest
+     lower bound of its upper bounds</dd>
+<dd><code>quals</code> - qualifiers that the result must have as lower or upper bounds, at most one per
+     hierarchy</dd>
+<dd><code>kind</code> - <a href="../types/VariableBounds.BoundKind.html#LOWER"><code>VariableBounds.BoundKind.LOWER</code></a> if <code>quals</code> are lower bounds, <a href="../types/VariableBounds.BoundKind.html#UPPER"><code>VariableBounds.BoundKind.UPPER</code></a> if they are upper bounds</dd>
+<dt>Returns:</dt>
+<dd><code>type</code>, or a copy of it with adjusted qualifiers</dd>
 </dl>
 </section>
 </li>

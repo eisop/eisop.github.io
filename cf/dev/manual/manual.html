@@ -80,7 +80,7 @@ Custom pluggable types for Java
 <!--CUT STYLE book--><!--CUT DEF chapter 1 --><div class="center">
 <img src="CFLogo.png">
 </div><table class="title"><tr><td style="padding:1ex"><h1 class="titlemain">The Checker Framework Manual: <br>
-Custom pluggable types for Java</h1><h3 class="titlerest"><a href="https://eisop.github.io/"><span style="font-family:monospace">https://eisop.github.io/</span></a></h3><h3 class="titlerest">Version 3.55.1-eisop2 (28 Dec 2026)</h3></td></tr>
+Custom pluggable types for Java</h1><h3 class="titlerest"><a href="https://eisop.github.io/"><span style="font-family:monospace">https://eisop.github.io/</span></a></h3><h3 class="titlerest">Version 3.55.1-eisop2 (29 Dec 2026)</h3></td></tr>
 </table><p><span style="font-weight:bold">For the impatient:</span>
 Section <a href="#installation">1.3</a>
 describes how to <span style="font-weight:bold">install and use</span> pluggable type-checkers.</p><p>This manual is also available in <a href="https://eisop.github.io/cf/manual/checker-framework-manual.pdf">PDF</a>.</p><!--TOC chapter id="sec1" Contents-->
@@ -16680,6 +16680,15 @@ type-checking by explicitly writing a few generic type arguments. To
 determine where to write them, temporarily set
 <span style="font-family:monospace">-AslowTypecheckingSeconds</span> to a small value, such as 1. Write type
 arguments where <span style="font-family:monospace">slow.typechecking</span> warnings are issued.
+</li><li class="li-itemize">When running the Nullness Checker, consider turning off the checks that you
+do not need. The Nullness Checker also runs the Initialization Checker and
+the Map Key Checker. <span style="font-family:monospace">-AassumeInitialized</span> turns off the former: the
+Nullness Checker then does not warn about using a field before it is
+initialized. <span style="font-family:monospace">-AassumeKeyFor</span> turns off the latter: the Nullness Checker
+then assumes that the argument to every call to <span style="font-family:monospace">Map.get</span> is a key for the
+map. On one project with 350,000 lines of code, each option reduced the
+compile time by about 20%, and both together reduced it by about 40%.
+Both options are unsound; see Section <a href="#nullness-lint">3.1.1</a>.
 </li></ul><p>If the Checker Framework is still too slow for you to run on every compilation,
 you can run it periodically, such as in a Git commit hook or in continuous
 integration.</p><p>The Checker Framework team does not currently have the resources to fix

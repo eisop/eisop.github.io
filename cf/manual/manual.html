@@ -80,7 +80,7 @@ Custom pluggable types for Java
 <!--CUT STYLE book--><!--CUT DEF chapter 1 --><div class="center">
 <img src="CFLogo.png">
 </div><table class="title"><tr><td style="padding:1ex"><h1 class="titlemain">The Checker Framework Manual: <br>
-Custom pluggable types for Java</h1><h3 class="titlerest"><a href="https://eisop.github.io/"><span style="font-family:monospace">https://eisop.github.io/</span></a></h3><h3 class="titlerest">Version 3.55.1-eisop1 (24 Nov 2026)</h3></td></tr>
+Custom pluggable types for Java</h1><h3 class="titlerest"><a href="https://eisop.github.io/"><span style="font-family:monospace">https://eisop.github.io/</span></a></h3><h3 class="titlerest">Version 3.55.1-eisop2 (29 Dec 2026)</h3></td></tr>
 </table><p><span style="font-weight:bold">For the impatient:</span>
 Section <a href="#installation">1.3</a>
 describes how to <span style="font-weight:bold">install and use</span> pluggable type-checkers.</p><p>This manual is also available in <a href="https://eisop.github.io/cf/manual/checker-framework-manual.pdf">PDF</a>.</p><!--TOC chapter id="sec1" Contents-->
@@ -559,7 +559,7 @@ integration built from it (Section <a href="#development-jars">40.3.1</a>).
 You must have a JDK (version 8 or later) installed.</p><p>The installation process has two required steps and one
 optional step.
 </p><ol class="enumerate" type=1><li class="li-enumerate">Download the Checker Framework distribution:
-<a href="https://eisop.github.io/cf/checker-framework-3.55.1-eisop1.zip"><span style="font-family:monospace">https://eisop.github.io/cf/checker-framework-3.55.1-eisop1.zip</span></a><p>For example, on Unix you can run: <span style="font-family:monospace">wget https://eisop.github.io/cf/checker-framework-3.55.1-eisop1.zip</span></p></li><li class="li-enumerate">Unzip it to create a <span style="font-family:monospace">checker-framework-3.55.1-eisop1</span> directory.<p>For example, on Unix you can run: <span style="font-family:monospace">unzip checker-framework-3.55.1-eisop1.zip</span></p></li><li class="li-enumerate"><a id="installation-configure-step"></a>Configure your IDE, build system, or command shell to include the Checker
+<a href="https://eisop.github.io/cf/checker-framework-3.55.1-eisop2.zip"><span style="font-family:monospace">https://eisop.github.io/cf/checker-framework-3.55.1-eisop2.zip</span></a><p>For example, on Unix you can run: <span style="font-family:monospace">wget https://eisop.github.io/cf/checker-framework-3.55.1-eisop2.zip</span></p></li><li class="li-enumerate">Unzip it to create a <span style="font-family:monospace">checker-framework-3.55.1-eisop2</span> directory.<p>For example, on Unix you can run: <span style="font-family:monospace">unzip checker-framework-3.55.1-eisop2.zip</span></p></li><li class="li-enumerate"><a id="installation-configure-step"></a>Configure your IDE, build system, or command shell to include the Checker
 Framework on the classpath. Choose the appropriate section of
 Chapter <a href="#external-tools">38</a>.</li></ol><p>Now you are ready to start using the checkers.</p><p>We recommend that you work through the
 <a href="https://eisop.github.io/cf/tutorial/">Checker
@@ -847,6 +847,8 @@ to differ, just as Java does. See Section <a href="#covariant-type-parameters">
 and Section <a href="#invariant-arrays">32.1</a>.
 </li><li class="li-itemize"><span style="font-family:monospace">-AcheckEnclosingExpr</span>
 Enables type checking for enclosing expression types of inner class instantiations.
+The type arguments of the enclosing instance of a superclass constructor
+invocation, as in <span style="font-family:monospace">o.super()</span>, are checked regardless of this option.
 </li><li class="li-itemize"><span style="font-family:monospace">-AuseConservativeDefaultsForUncheckedCode</span>
 Enables conservative defaults, and suppresses all type-checking warnings,
 in unchecked code. Takes arguments “source,bytecode”.
@@ -996,7 +998,8 @@ Format of diagnostic messages; see Section <a href="#creating-debugging-options
 <span style="font-family:monospace">-ApermitMissingJdk</span>,
 <span style="font-family:monospace">-AparseAllJdk</span>,
 <span style="font-family:monospace">-AstubDebug</span>
-Stub and JDK libraries; see Section <a href="#creating-debugging-options-libraries">36.12.3</a>.</li><li class="li-itemize"><span style="font-family:monospace">-Afilenames</span>,
+Stub and JDK libraries; see Section <a href="#creating-debugging-options-libraries">36.12.3</a>.
+<span style="font-family:monospace">-AparseAllJdk</span> needs a Checker Framework built from source.</li><li class="li-itemize"><span style="font-family:monospace">-Afilenames</span>,
 <span style="font-family:monospace">-Ashowchecks</span>,
 <span style="font-family:monospace">-AshowWpiFailedInferences</span>
 Progress tracing; see Section <a href="#creating-debugging-options-progress">36.12.4</a>.</li><li class="li-itemize"><span style="font-family:monospace">-AoutputArgsToFile</span>
@@ -1876,7 +1879,19 @@ local variable, you generally do not need to write the
 <span style="font-family:monospace">@KeyFor("mymap")</span> type qualifier, because it can be inferred.
 </li></ol><p>
 If either of these two conditions is violated, then <span style="font-family:monospace">mymap.get(mykey)</span> has
-the possibility of returning <span style="font-family:monospace">null</span>.</p><p>The command-line argument <span style="font-family:monospace">-AassumeKeyFor</span> makes the Nullness Checker not
+the possibility of returning <span style="font-family:monospace">null</span>.</p><p>If the value type of <span style="font-family:monospace">mymap</span> is a type variable or wildcard that may be
+instantiated with a <span style="font-family:monospace">@Nullable</span> type, such as <span style="font-family:monospace">V</span> in <span style="font-family:monospace">Map&lt;K, V&gt;</span> or
+<span style="font-family:monospace">?</span> in <span style="font-family:monospace">Map&lt;K, ?&gt;</span>, and <span style="font-family:monospace">mykey</span> is a key in <span style="font-family:monospace">mymap</span>, then
+<span style="font-family:monospace">mymap.get(mykey)</span> has the value type itself, <span style="font-family:monospace">V</span> or the capture of <span style="font-family:monospace">?</span>:
+it is <span style="font-family:monospace">null</span> only if the map’s values may be <span style="font-family:monospace">null</span>.</p><p>If the key type of <span style="font-family:monospace">mymap</span> is non-<span style="font-family:monospace">null</span>, as in
+<span style="font-family:monospace">HashMap&lt;String, Integer&gt;</span>, then <span style="font-family:monospace">null</span> is not a key of <span style="font-family:monospace">mymap</span>.
+A <span style="font-family:monospace">null</span> can nonetheless have a <span style="font-family:monospace">@KeyFor("mymap")</span> type, as the result of
+<span style="font-family:monospace">Deque.poll()</span> on a <span style="font-family:monospace">Deque&lt;@KeyFor("mymap") String&gt;</span> or a field that
+is not initialized, and <span style="font-family:monospace">HashMap.get</span> returns <span style="font-family:monospace">null</span> for it. So for such
+a map, the second condition also requires that <span style="font-family:monospace">mykey</span> is non-<span style="font-family:monospace">null</span>, by
+its type or because the Nullness Checker has established it, as after
+<span style="font-family:monospace">if (mykey != null)</span>. After <span style="font-family:monospace">mymap.containsKey(mykey)</span> returns <span style="font-family:monospace">true</span>,
+<span style="font-family:monospace">mykey</span> is non-<span style="font-family:monospace">null</span>.</p><p>The command-line argument <span style="font-family:monospace">-AassumeKeyFor</span> makes the Nullness Checker not
 run the Map Key Checker. The Nullness Checker will unsoundly assume that
 the argument to <span style="font-family:monospace">Map.get</span> is a key for the receiver map. That is, the
 second condition above is always considered to be <span style="font-family:monospace">true</span>.</p>
@@ -3150,12 +3165,15 @@ as in <span style="font-family:monospace">MySet2</span> (and <span style="font-f
 class Client {
   @Nullable Graph&lt;@KeyFor("g.nodes") String&gt; g;
 }
-</pre><p>The Nullness Checker issues this error message:</p><pre class="verbatim">Graph.java:14: error: [type.argument.type.incompatible] incompatible types in type argument.
+</pre><p>The Nullness Checker issues this error message:</p><pre class="verbatim">Graph.java:14: error: [type.argument.type.incompatible] incompatible type argument for type parameter N of Graph.
   @Nullable Graph&lt;@KeyFor("g.nodes") String&gt; g;
                   ^
   found   : @KeyFor("this.g.nodes") String
-  required: T [ extends @UnknownKeyFor Object super @UnknownKeyFor NullType ]
-</pre><p>Note that the upper and lower bounds are both <span style="font-family:monospace">@UnknownKeyFor</span>. You can
+  required: N [ extends Object super NullType ]
+</pre><p>The upper and lower bounds of <span style="font-family:monospace">N</span> are both <span style="font-family:monospace">@UnknownKeyFor</span>, which the
+message does not print by default; with <span style="font-family:monospace">-AprintAllQualifiers</span>, the
+required type is <span style="font-family:monospace">N [ extends @UnknownKeyFor Object super @UnknownKeyFor
+NullType ]</span>. You can
 make the code type-check by writing a lower bound, which is written before
 the type variable name (Section <a href="#generics-instantiation">31.1.2</a>):</p><pre class="verbatim">public class Graph&lt;@KeyForBottom N&gt; {
 ...
@@ -3729,11 +3747,13 @@ Section <a href="#called-methods-other">7.5</a>.
 the <a href="https://plugins.gradle.org/plugin/io.freefair.lombok">io.freefair.lombok</a> Gradle plugin automatically.
 However, note that the checker’s error messages refer to Lombok’s output, which is a variant of your source code
 that appears in a <span style="font-family:monospace">delombok</span> directory.
-To fix issues, you should edit your original source code, <span style="font-weight:bold">not</span> the files in the checker’s error messages.</p><p>If you use Lombok with a build system other than Gradle, you must configure it to do two tasks.
-If either of these is not done, the checker will not issue any errors on Lombok code.
+To fix issues, you should edit your original source code, <span style="font-weight:bold">not</span> the files in the checker’s error messages.</p><p>If you use Lombok with a build system other than Gradle, configure it to do two tasks:
 </p><ul class="itemize"><li class="li-itemize">set Lombok configuration option <span style="font-family:monospace">lombok.addLombokGeneratedAnnotation = true</span>
 </li><li class="li-itemize">delombok the code before passing it to the checker
-</li></ul>
+</li></ul><p>On JDK 9 and later, the checker also checks Lombok code when it runs after Lombok in the
+same <span style="font-family:monospace">javac</span> invocation, without delombok; for example, it reports a call to <span style="font-family:monospace">build()</span>
+of a Lombok <span style="font-family:monospace">@Builder</span> before the required setters. Delombok is the more reliable
+approach; see Section <a href="#lombok-typechecking">38.13.2</a>.</p>
 <!--TOC section id="called-methods-spec" Specifying your code-->
 <h2 id="called-methods-spec" class="section">7.3 Specifying your code <a href="#called-methods-spec"><img src="chainlink.svg" width="10" height="10"></a></h2><!--SEC END --><p>The Called Methods Checker reads method specifications (contracts) that
 state what a method requires when it is called. It warns if method
@@ -4698,7 +4718,10 @@ method itself rather than to some particular type.</p>
 <!--TOC paragraph id="lock-method-pre-post-conditions" Method pre-conditions and post-conditions-->
 <h5 id="lock-method-pre-post-conditions" class="paragraph">Method pre-conditions and post-conditions <a href="#lock-method-pre-post-conditions"><img src="chainlink.svg" width="10" height="10"></a></h5><!--SEC END --><dl class="description"><dt class="dt-description"><a href="../api/org/checkerframework/checker/lock/qual/Holding.html"><span style="font-weight:bold"><span style="font-family:monospace">@Holding</span></span></a><span style="font-weight:bold"><span style="font-size:small">(String[] locks)</span></span></dt><dd class="dd-description">
 All the given lock expressions
-are held at the method call site.</dd><dt class="dt-description"><a href="../api/org/checkerframework/checker/lock/qual/EnsuresLockHeld.html"><span style="font-weight:bold"><span style="font-family:monospace">@EnsuresLockHeld</span></span></a><span style="font-weight:bold"><span style="font-size:small">(String[] locks)</span></span></dt><dd class="dd-description">
+are held at the method call site.
+A method reference to such a method is an error, because the resulting
+function may be invoked when the locks are not held. Write a lambda
+expression that acquires the locks and calls the method instead.</dd><dt class="dt-description"><a href="../api/org/checkerframework/checker/lock/qual/EnsuresLockHeld.html"><span style="font-weight:bold"><span style="font-family:monospace">@EnsuresLockHeld</span></span></a><span style="font-weight:bold"><span style="font-size:small">(String[] locks)</span></span></dt><dd class="dd-description">
 The given lock
 expressions are
 locked upon method return if the method
@@ -4751,7 +4774,24 @@ identical <span style="font-family:monospace">@GuardSatisfied(</span><span style
 annotated with <span style="font-family:monospace">@GuardSatisfied</span> without an index, then that formal parameter
 type is unrelated to every other type in the <span style="font-family:monospace">@GuardedBy</span> hierarchy,
 including other occurrences of <span style="font-family:monospace">@GuardSatisfied</span> without an index.</p><p><span style="font-family:monospace">@GuardSatisfied</span> may not be used on formal parameters, receivers, or
-return types of a method annotated with <span style="font-family:monospace">@MayReleaseLocks</span>.
+return types of a method annotated with <span style="font-family:monospace">@MayReleaseLocks</span>.</p><p>A lambda expression, a method reference, and a local or anonymous class
+may not capture a <span style="font-family:monospace">@GuardSatisfied</span> reference: a local variable, a
+formal parameter, or the receiver of the enclosing method (for
+example, <span style="font-family:monospace">this::m</span> or <span style="font-family:monospace">() -</span> this.m()&gt; in a method whose receiver is
+<span style="font-family:monospace">@GuardSatisfied</span>). The function may be invoked after the method
+returns, when the locks that guard the value are no longer held. The
+Lock Checker reports a <span style="font-family:monospace">guardsatisfied.capture.disallowed</span> error.</p><p>The enclosing instance of a local or anonymous class is the receiver of
+the method that declares the class, and it has the type of that
+receiver, whether it is used as <span style="font-family:monospace">Outer.this</span> or through an implicit
+<span style="font-family:monospace">this</span>. If the receiver is <span style="font-family:monospace">@GuardedBy("</span><span style="font-family:monospace"><em>lock</em></span><span style="font-family:monospace">")</span>, the class
+may use its enclosing instance only where it holds the lock. A lock
+that is the receiver itself or one of its fields, as in
+<span style="font-family:monospace">@GuardedBy("this")</span>, is never known to be held in the class, because
+the Lock Checker does not track separately whether <span style="font-family:monospace">this</span> and
+<span style="font-family:monospace">Outer.this</span> are held.</p><p>A lambda expression and the code of a local or anonymous class start
+with no lock held, except for the preconditions of a method, such as
+<span style="font-family:monospace">@Holding</span>, and the lock of a <span style="font-family:monospace">synchronized</span> method: the code may run
+after the locks that are held where it is declared have been released.
 </p></dd></dl>
 <!--TOC subsection id="lock-type-checking-rules-dereferences" Dereferences-->
 <h3 id="lock-type-checking-rules-dereferences" class="subsection">10.3.2 Dereferences <a href="#lock-type-checking-rules-dereferences"><img src="chainlink.svg" width="10" height="10"></a></h3><!--SEC END --><dl class="description"><dt class="dt-description"><span style="font-weight:bold"><span style="font-family:monospace">@GuardedBy</span></span></dt><dd class="dd-description">
@@ -7443,7 +7483,11 @@ Signedness Checker permits both <code class="verb">((myInt &gt;&gt; 8) &amp; 0xF
 <span style="font-family:monospace">myInt</span>.</p><p>Likewise, right shift by 8 then cast to byte evaluates to the
 same value whether the argument is interpreted as signed or unsigned, so
 the Signedness Checker permits both <code class="verb">(byte) (myInt &gt;&gt; 8)</code> and
-<code class="verb">(byte) (myInt &gt;&gt;&gt; 8)</code>, regardless of the type of <span style="font-family:monospace">myInt</span>.</p>
+<code class="verb">(byte) (myInt &gt;&gt;&gt; 8)</code>, regardless of the type of <span style="font-family:monospace">myInt</span>.</p><p>These masked or casted right shifts have type
+<a href="../api/org/checkerframework/checker/signedness/qual/SignednessGlb.html"><span style="font-family:monospace">@SignednessGlb</span></a>. They are bit
+patterns that can be interpreted as either signed or unsigned values.
+If such a shift does not move any bits, as in <code class="verb">(myInt &gt;&gt; 32) | 1</code>,
+it has the type of its left operand instead.</p>
 <!--TOC section id="signedness-utilities" Utility routines for manipulating unsigned values-->
 <h2 id="signedness-utilities" class="section">21.3 Utility routines for manipulating unsigned values <a href="#signedness-utilities"><img src="chainlink.svg" width="10" height="10"></a></h2><!--SEC END --><p>Class <a href="../api/org/checkerframework/checker/signedness/util/SignednessUtil.html"><span style="font-family:monospace">SignednessUtil</span></a> provides static
 utility methods for working with unsigned values. They are
@@ -7802,7 +7846,7 @@ might include:
 </pre><p>
 or
 </p><pre class="verbatim">  -processor org.checkerframework.common.value.ValueChecker
-  -processorpath ${CHECKERFRAMEWORK}/checker/build/libs/checker-3.6.1-SNAPSHOT.jar:MY_PROJECT/build/
+  -processorpath ${CHECKERFRAMEWORK}/checker/dist/checker.jar:MY_PROJECT/build/
 </pre></li></ul>
 <!--TOC section id="value-checker-warnings" Warnings-->
 <h2 id="value-checker-warnings" class="section">23.3 Warnings <a href="#value-checker-warnings"><img src="chainlink.svg" width="10" height="10"></a></h2><!--SEC END --><p>If the option <span style="font-family:monospace">-AreportEvalWarns</span> options is used, the Constant Value Checker issues a warning if it cannot load and run, at
@@ -9281,7 +9325,14 @@ single type qualifier for a concrete Java class or interface. By contrast,
 a type variable use represents a set of possible types.</p><p>Similarly, an unannotated cast to a type variable does not change the
 qualifier of its operand, because Java checks the cast only against the
 erasure of the type variable. For example, if <span style="font-family:monospace">o</span> has type
-<span style="font-family:monospace">@Nullable Object</span>, then <span style="font-family:monospace">(T) o</span> has type <span style="font-family:monospace">@Nullable T</span>.</p>
+<span style="font-family:monospace">@Nullable Object</span>, then <span style="font-family:monospace">(T) o</span> has type <span style="font-family:monospace">@Nullable T</span>.
+Returning <span style="font-family:monospace">(T) o</span> from a method whose return type is <span style="font-family:monospace">T</span> is
+therefore an error, which the Nullness Checker reports with the found type
+<span style="font-family:monospace">@Nullable T</span> and the required type <span style="font-family:monospace">T</span>. If the method may
+return <span style="font-family:monospace">null</span> for every type argument, declare its return type as
+<span style="font-family:monospace">@Nullable T</span>; suppress the error only if the value is non-null
+whenever the type argument is. See
+Section <a href="#faq-nullable-type-variable-use">39.7.4</a> for examples.</p>
 <!--TOC subsection id="generics-receiver" Receivers of generic classes-->
 <h3 id="generics-receiver" class="subsection">31.1.4 Receivers of generic classes <a href="#generics-receiver"><img src="chainlink.svg" width="10" height="10"></a></h3><!--SEC END --><p>In a generic class, the type of a method’s receiver parameter <span style="font-family:monospace">this</span> is the
 class applied to its own type parameters: in <span style="font-family:monospace">class Box&lt;T&gt;</span>, it is
@@ -11774,7 +11825,11 @@ it and issues a warning. Section <a href="#suppresswarnings-command-line">33.3<
 to suppress that warning. The Checker Framework also text-parses the annotated
 JDK, without a warning, when <span style="font-family:monospace">-AparseAllJdk</span> or <span style="font-family:monospace">-AmergeStubsWithSource</span> is
 supplied. The binary stub file omits the JDK’s private classes, whose
-annotations <span style="font-family:monospace">-AmergeStubsWithSource</span> applies.</p>
+annotations <span style="font-family:monospace">-AmergeStubsWithSource</span> applies.</p><p>A released Checker Framework contains the annotated JDK only as its binary stub
+file. With it, <span style="font-family:monospace">-AmergeStubsWithSource</span> uses the binary stub file, which
+matters only when checking the JDK’s own source. <span style="font-family:monospace">-AparseAllJdk</span> needs the
+source files of the annotated JDK and therefore a Checker Framework built from
+source (Section <a href="#build-source">40.3</a>).</p>
 <!--TOC section id="compiling-libraries" Compiling partially-annotated libraries-->
 <h2 id="compiling-libraries" class="section">35.4 Compiling partially-annotated libraries <a href="#compiling-libraries"><img src="chainlink.svg" width="10" height="10"></a></h2><!--SEC END --><p>If you <em>completely</em> annotate a library, then you can compile it using a
 pluggable type-checker. You get a guarantee that the library contains no
@@ -12630,10 +12685,13 @@ using a built-in checker (Section <a href="#running">2.2</a>):
 simply pass the fully-qualified name of your <span style="font-family:monospace">BaseTypeChecker</span>
 subclass to the <span style="font-family:monospace">-processor</span> command-line option:
 </p><pre>
-  javac -processor <span style="font-style:italic">mypackage.MyPropChecker</span> -processorpath <span style="font-style:italic">mychecker.jar</span>:<span style="font-style:italic">framework-all.jar</span> SourceFile.java
+  javac -processor <span style="font-style:italic">mypackage.MyPropChecker</span> <span style="font-family:monospace">\</span>
+    -processorpath <span style="font-style:italic">mychecker.jar</span>:<span style="font-style:italic">framework-all.jar</span>:<span style="font-style:italic">checker-qual.jar</span> <span style="font-family:monospace">\</span>
+    SourceFile.java
 </pre><p>
 Note that your custom checker’s <span style="font-family:monospace">.class</span> files must be on the processorpath
-along with <span style="font-family:monospace">framework-all.jar</span> (or <span style="font-family:monospace">checker.jar</span>).
+along with <span style="font-family:monospace">framework-all.jar</span> and <span style="font-family:monospace">checker-qual.jar</span>, or along with the
+self-contained <span style="font-family:monospace">checker/dist/checker.jar</span> of the release zip.
 Invoking a custom checker that builds on
 the Subtyping Checker is slightly different (Section <a href="#subtyping-using">29.1</a>).</p>
 <!--TOC section id="creating-tips" Tips for creating a checker-->
@@ -13864,8 +13922,9 @@ example, <span style="font-family:monospace">-AexceptionLineSeparator=" "</span>
 <h3 id="creating-debugging-options-format" class="subsection">36.12.2 Format of output <a href="#creating-debugging-options-format"><img src="chainlink.svg" width="10" height="10"></a></h3><!--SEC END --><ul class="itemize"><li class="li-itemize"><span style="font-family:monospace">-Adetailedmsgtext</span>: Output error/warning messages in a
 stylized format that is easy for tools to parse. This is useful for
 tools that run the Checker Framework and parse its output, such as IDE
-plugins. See the source code of <span style="font-family:monospace">SourceChecker.java</span> for details about
-the format.</li></ul><p>The
+plugins. Each argument of the message, such as a found or required type,
+is printed on one line, with “ / ” between its lines. See the source
+code of <span style="font-family:monospace">SourceChecker.java</span> for details about the format.</li></ul><p>The
 <a href="https://github.com/eisopux/javac-diagnostics-wrapper">javac-diagnostics-wrapper</a>
 tool can transform javac’s textual output into other formats, such as JSON
 in LSP (Language Server Protocol) format or SARIF (Static Analysis Results
@@ -13876,7 +13935,9 @@ ignore the <span style="font-family:monospace">jdk.astub</span> and <span style=
 through the <span style="font-family:monospace">-Astubs</span> option are still processed. This is useful
 when experimenting with an alternative stub file.</li><li class="li-itemize"><span style="font-family:monospace">-ApermitMissingJdk</span>:
 don’t issue an error if no annotated JDK can be found.</li><li class="li-itemize"><span style="font-family:monospace">-AparseAllJdk</span>:
-parse all JDK files at startup rather than as needed.</li><li class="li-itemize"><span style="font-family:monospace">-AstubDebug</span>:
+parse all JDK files at startup rather than as needed. This requires a
+Checker Framework built from source, because a released Checker Framework
+contains the annotated JDK only as its binary stub file.</li><li class="li-itemize"><span style="font-family:monospace">-AstubDebug</span>:
 Print debugging messages while processing stub files.
 Section <a href="#stub-troubleshooting">35.5.8</a> describes more diagnostic command-line
 arguments.</li></ul>
@@ -14363,7 +14424,7 @@ compatibility to <span style="font-family:monospace">JavaVersion.VERSION_1_8</sp
 </div></li><li class="li-enumerate">Declare the Checker Framework dependencies:<div style="font-size:small;">
 <pre class="verbatim">dependencies {
     ... existing dependencies...
-    ext.checkerFrameworkVersion = "3.55.1-eisop1"
+    ext.checkerFrameworkVersion = "3.55.1-eisop2"
     implementation "io.github.eisop:checker-qual-android:${checkerFrameworkVersion}"
     // or if you use no annotations in source code the above line could be
     // compileOnly "io.github.eisop:checker-qual-android:${checkerFrameworkVersion}"
@@ -14413,7 +14474,7 @@ compatibility to <span style="font-family:monospace">JavaVersion.VERSION_1_8</sp
 </pre></li><li class="li-enumerate">Declare the Checker Framework dependencies:<div style="font-size:small;">
 <pre class="verbatim">dependencies {
     ... existing dependencies...
-    ext.checkerFrameworkVersion = "3.55.1-eisop1"
+    ext.checkerFrameworkVersion = "3.55.1-eisop2"
     implementation "io.github.eisop:checker-qual-android:${checkerFrameworkVersion}"
     // or if you use no annotations in source code the above line could be
     // compileOnly "io.github.eisop:checker-qual-android:${checkerFrameworkVersion}"
@@ -14492,13 +14553,13 @@ You only need to follow the instructions to use Error Prone javac on
 that page, not the instructions to enable Error Prone.</p><p>Here is an example <span style="font-family:monospace">BUCK</span> build
 file showing how to enable the Checker Framework:</p><pre class="verbatim">prebuilt_jar(
     name = 'checker-framework',
-    binary_jar = 'checker-3.55.1-eisop1.jar',
+    binary_jar = 'checker-3.55.1-eisop2-all.jar',
     visibility = [ 'PUBLIC' ]
 )
 
 prebuilt_jar(
     name = 'checker-qual',
-    binary_jar = 'checker-qual-3.55.1-eisop1.jar',
+    binary_jar = 'checker-qual-3.55.1-eisop2.jar',
     visibility = [ 'PUBLIC' ]
 )
 
@@ -14541,13 +14602,13 @@ line. You can use any
 one of them. However, if you are using the Windows command shell, you must
 use the last one.
 Adjust the pathnames if you have installed the Checker Framework somewhere
-other than <span style="font-family:monospace">$</span><span style="font-family:monospace">HOME</span><span style="font-family:monospace">/checker-framework-3.55.1-eisop1/</span>.</p><ul class="itemize"><li class="li-itemize">Option 1:
+other than <span style="font-family:monospace">$</span><span style="font-family:monospace">HOME</span><span style="font-family:monospace">/checker-framework-3.55.1-eisop2/</span>.</p><ul class="itemize"><li class="li-itemize">Option 1:
 Add directory
-<span style="font-family:monospace">.../checker-framework-3.55.1-eisop1/checker/bin</span> to your path, <em>before</em> any other
+<span style="font-family:monospace">.../checker-framework-3.55.1-eisop2/checker/bin</span> to your path, <em>before</em> any other
 directory that contains a <span style="font-family:monospace">javac</span> executable.<p>If you are
 using the bash shell, a way to do this is to add the following to your
 <code class="verb">~/.profile</code> (or alternately <code class="verb">~/.bash_profile</code> or <code class="verb">~/.bashrc</code>) file:
-</p><pre class="verbatim">  export CHECKERFRAMEWORK=${HOME}/checker-framework-3.55.1-eisop1
+</p><pre class="verbatim">  export CHECKERFRAMEWORK=${HOME}/checker-framework-3.55.1-eisop2
   export PATH=${CHECKERFRAMEWORK}/checker/bin:${PATH}
 </pre><p>After editing the file, log out and back in to ensure that the environment variable
 setting takes effect.</p></li><li class="li-itemize">
@@ -14559,7 +14620,7 @@ whenever this document tells you to run <span style="font-family:monospace">java
 <span style="font-family:monospace">javacheck</span>. Here is the syntax for your
 <code class="verb">~/.bashrc</code>, <code class="verb">~/.profile</code>, or <code class="verb">~/.bash_profile</code>
 file:
-</p><pre class="verbatim">  export CHECKERFRAMEWORK=${HOME}/checker-framework-3.55.1-eisop1
+</p><pre class="verbatim">  export CHECKERFRAMEWORK=${HOME}/checker-framework-3.55.1-eisop2
   alias javacheck='$CHECKERFRAMEWORK/checker/bin/javac'
 </pre><p>After editing the file, log out and back in to ensure that the environment variable
 setting and alias take effect.</p></li><li class="li-itemize">Option 3:
@@ -14568,11 +14629,11 @@ run <span style="font-family:monospace">checker.jar</span> via <span style="font
 </pre><p>You can simplify the above command by introducing an alias
 <span style="font-family:monospace">javacheck</span>. Then, whenever this document tells you to run
 <span style="font-family:monospace">javac</span>, instead run <span style="font-family:monospace">javacheck</span>. For example:</p><pre class="verbatim">  # Unix
-  export CHECKERFRAMEWORK=${HOME}/checker-framework-3.55.1-eisop1
+  export CHECKERFRAMEWORK=${HOME}/checker-framework-3.55.1-eisop2
   alias javacheck='java -jar "$CHECKERFRAMEWORK/checker/dist/checker.jar"'
 
   # Windows
-  set CHECKERFRAMEWORK = C:\Program Files\checker-framework-3.55.1-eisop1\
+  set CHECKERFRAMEWORK = C:\Program Files\checker-framework-3.55.1-eisop2\
   doskey javacheck=java -jar "%CHECKERFRAMEWORK%\checker\dist\checker.jar" $*
 </pre><p>(Explanation for advanced users:
 More generally, anywhere that you would use <span style="font-family:monospace">javac.jar</span>, you can substitute
@@ -14586,14 +14647,14 @@ Section <a href="#javac-wrapper">38.6</a>.</p><p>This
 section assumes you have downloaded the Checker Framework release zip and set
 the environment variable <span style="font-family:monospace">CHECKERFRAMEWORK</span> to point to the unzipped directory.
 Alternately, you can get all of the jars mentioned in this section from Maven Central:</p><ul class="itemize"><li class="li-itemize"><span style="font-family:monospace">javac.jar</span>: <a href="https://central.sonatype.com/artifact/com.google.errorprone/javac/9%2B181-r4173-1/jar"><span style="font-family:monospace">https://central.sonatype.com/artifact/com.google.errorprone/javac/9%2B181-r4173-1/jar</span></a>
-</li><li class="li-itemize"><span style="font-family:monospace">checker-qual.jar</span>: <a href="https://repo1.maven.org/maven2/io/github/eisop/checker-qual/3.55.1-eisop1/checker-qual-3.55.1-eisop1.jar"><span style="font-family:monospace">https://repo1.maven.org/maven2/io/github/eisop/checker-qual/3.55.1-eisop1/checker-qual-3.55.1-eisop1.jar</span></a>
-</li><li class="li-itemize"><span style="font-family:monospace">checker-util.jar</span>: <a href="https://repo1.maven.org/maven2/io/github/eisop/checker-util/3.55.1-eisop1/checker-util-3.55.1-eisop1.jar"><span style="font-family:monospace">https://repo1.maven.org/maven2/io/github/eisop/checker-util/3.55.1-eisop1/checker-util-3.55.1-eisop1.jar</span></a>
-</li><li class="li-itemize"><span style="font-family:monospace">checker.jar</span>: <a href="https://repo1.maven.org/maven2/io/github/eisop/checker/3.55.1-eisop1/checker-3.55.1-eisop1-all.jar"><span style="font-family:monospace">https://repo1.maven.org/maven2/io/github/eisop/checker/3.55.1-eisop1/checker-3.55.1-eisop1-all.jar</span></a>
+</li><li class="li-itemize"><span style="font-family:monospace">checker-qual.jar</span>: <a href="https://repo1.maven.org/maven2/io/github/eisop/checker-qual/3.55.1-eisop2/checker-qual-3.55.1-eisop2.jar"><span style="font-family:monospace">https://repo1.maven.org/maven2/io/github/eisop/checker-qual/3.55.1-eisop2/checker-qual-3.55.1-eisop2.jar</span></a>
+</li><li class="li-itemize"><span style="font-family:monospace">checker-util.jar</span>: <a href="https://repo1.maven.org/maven2/io/github/eisop/checker-util/3.55.1-eisop2/checker-util-3.55.1-eisop2.jar"><span style="font-family:monospace">https://repo1.maven.org/maven2/io/github/eisop/checker-util/3.55.1-eisop2/checker-util-3.55.1-eisop2.jar</span></a>
+</li><li class="li-itemize"><span style="font-family:monospace">checker.jar</span>: <a href="https://repo1.maven.org/maven2/io/github/eisop/checker/3.55.1-eisop2/checker-3.55.1-eisop2-all.jar"><span style="font-family:monospace">https://repo1.maven.org/maven2/io/github/eisop/checker/3.55.1-eisop2/checker-3.55.1-eisop2-all.jar</span></a>
 </li></ul><p>Note the <span style="font-family:monospace">-all</span> classifier on that last URL. On Maven Central,
 <span style="font-family:monospace">checker-</span><span style="font-family:monospace"><em>version</em></span><span style="font-family:monospace">-all.jar</span> is the self-contained jar, and it is the one
 that corresponds to <span style="font-family:monospace">checker/dist/checker.jar</span> in the release zip. The plain
-<span style="font-family:monospace">checker-</span><span style="font-family:monospace"><em>version</em></span><span style="font-family:monospace">.jar</span> artifact is <em>not</em> self-contained: it omits the
-qualifier and utility classes, declaring <span style="font-family:monospace">checker-qual</span> and <span style="font-family:monospace">checker-util</span> as
+<span style="font-family:monospace">checker-</span><span style="font-family:monospace"><em>version</em></span><span style="font-family:monospace">.jar</span> artifact is <em>not</em> self-contained: it contains only
+the checkers, declaring <span style="font-family:monospace">framework-all</span>, <span style="font-family:monospace">checker-qual</span>, and <span style="font-family:monospace">checker-util</span> as
 Maven dependencies instead, so on its own it does not work as a processor path.
 Build tools that read the Maven metadata resolve those dependencies for you; a
 manual download does not.</p><p>Different arguments to <span style="font-family:monospace">javac</span> are required for JDK 8
@@ -14744,7 +14805,7 @@ requires JDK 21 or later.</p>
 run all on Error Prone’s annotation processor path. The plugin loads each selected checker
 by name, so any Checker Framework checker on the path can be run.</p><p>The plugin is published to Maven Central as <span style="font-family:monospace">io.github.eisop:framework-errorprone</span>,
 with the same version as the other Checker Framework artifacts; replace <span style="font-family:monospace">VERSION</span> below
-with that version (currently 3.55.1-eisop1). The plugin’s POM does not bring in Error
+with that version (currently 3.55.1-eisop2). The plugin’s POM does not bring in Error
 Prone; the plugin runs with the <span style="font-family:monospace">error_prone_core</span> on the same path. It is built and
 tested with Error Prone 2.53.0, the version in the example below.</p><p>For example, with the
 <a href="https://github.com/tbroyer/gradle-errorprone-plugin">Gradle Error Prone plugin</a>, add
@@ -14922,7 +14983,7 @@ checkerFramework {
 
 ext {
     versions = [
-        eisopVersion: '3.55.1-eisop1',
+        eisopVersion: '3.55.1-eisop2',
     ]
 }
 
@@ -14999,18 +15060,35 @@ configuration key in your <span style="font-family:monospace">lombok.config</spa
 </pre><p>Directory <span style="font-family:monospace">docs/examples/lombok</span> contains an example Gradle project that
 augments the configuration key.</p>
 <!--TOC subsection id="lombok-typechecking" Type-checking code with Lombok annotations-->
-<h3 id="lombok-typechecking" class="subsection">38.13.2 Type-checking code with Lombok annotations <a href="#lombok-typechecking"><img src="chainlink.svg" width="10" height="10"></a></h3><!--SEC END --><p>If you run the Checker Framework and Lombok in the same <span style="font-family:monospace">javac</span>
-invocation, the Checker Framework cannot type-check a class that contains
-Lombok annotations. The way that Lombok changes the class prevents the
-Checker Framework from seeing any of the class. (The Checker Framework
-works fine on classes that do not contain Lombok annotations, including if
-they call Lombok-generated code.)</p><p>Therefore, you must run the Checker Framework in a postpass after the
-<span style="font-family:monospace">javac</span> that runs Lombok has completed. Use the
+<h3 id="lombok-typechecking" class="subsection">38.13.2 Type-checking code with Lombok annotations <a href="#lombok-typechecking"><img src="chainlink.svg" width="10" height="10"></a></h3><!--SEC END --><p>The most reliable way to type-check code that uses Lombok is to run the
+Checker Framework in a postpass after the <span style="font-family:monospace">javac</span> that runs Lombok has
+completed. Use the
 <a href="https://projectlombok.org/features/delombok">Delombok</a> tool
 (distributed with Lombok) to generate Java source code, then run the
 Checker Framework on that. The
 <a href="https://github.com/kelloggm/checkerframework-gradle-plugin">Checker
-Framework Gradle plugin</a> does this for you automatically.</p>
+Framework Gradle plugin</a> does this for you automatically.</p><p>You can also run the Checker Framework and Lombok in the same <span style="font-family:monospace">javac</span>
+invocation, with the checker after Lombok in the <span style="font-family:monospace">-processor</span> list.
+Lombok claims all annotations of the first round of annotation
+processing, so <span style="font-family:monospace">javac</span> does not run the checker in that round, and Lombok
+causes a second round, in which <span style="font-family:monospace">javac</span> runs the checker. On JDK 9 and
+later, the checker then still checks the classes declared in the source
+files given to <span style="font-family:monospace">javac</span>, both classes with Lombok annotations, including
+the code that Lombok adds to them, and classes without. For example, the
+Nullness Checker reports passing <span style="font-family:monospace">null</span> to a setter of a Lombok
+<span style="font-family:monospace">@Builder</span> for a <span style="font-family:monospace">@lombok.NonNull</span> field, and the Called Methods Checker
+reports a call to <span style="font-family:monospace">build()</span> before the required setters. Not every
+Lombok feature has been tested this way, so prefer Delombok where you
+can.</p><p>This does not work on JDK 8, where the checker checks only the root
+elements of the rounds in which <span style="font-family:monospace">javac</span> runs it: a class generated in
+one round is a root element of the next round, so it is checked only if
+<span style="font-family:monospace">javac</span> runs the checker in that next round. Nor does it help if
+<span style="font-family:monospace">javac</span> never runs the checker, as when a processor before it claims all
+annotations of the first round and no later round follows. A generated
+class that is a root element of a subsequent round in which <span style="font-family:monospace">javac</span> does
+not run the checker is not checked, either. A class in a source file
+that is not given to <span style="font-family:monospace">javac</span> but found on the source path is not
+checked, as without Lombok.</p>
 <!--TOC subsection id="lombok-maven" Maven Projects using Lombok-->
 <h3 id="lombok-maven" class="subsection">38.13.3 Maven Projects using Lombok <a href="#lombok-maven"><img src="chainlink.svg" width="10" height="10"></a></h3><!--SEC END --><p><a href="https://anthonywhitford.com/lombok.maven/lombok-maven-plugin/">Lombok Maven Plugin</a>
 can be used to delombok source code for Maven projects. The
@@ -15051,7 +15129,7 @@ existing <span style="font-family:monospace">&lt;dependencies&gt;</span> section
     &lt;dependency&gt;
       &lt;groupId&gt;io.github.eisop&lt;/groupId&gt;
       &lt;artifactId&gt;checker-qual&lt;/artifactId&gt;
-      &lt;version&gt;3.55.1-eisop1&lt;/version&gt;
+      &lt;version&gt;3.55.1-eisop2&lt;/version&gt;
     &lt;/dependency&gt;
   &lt;/dependencies&gt;
 </pre><p>Periodically update to the most recent version, to obtain the
@@ -15086,7 +15164,7 @@ or comment it out.</p><div style="font-size:small;">
                 &lt;path&gt;
                   &lt;groupId&gt;io.github.eisop&lt;/groupId&gt;
                   &lt;artifactId&gt;checker&lt;/artifactId&gt;
-                  &lt;version&gt;3.55.1-eisop1&lt;/version&gt;
+                  &lt;version&gt;3.55.1-eisop2&lt;/version&gt;
                 &lt;/path&gt;
               &lt;/annotationProcessorPaths&gt;
               &lt;annotationProcessors&gt;
@@ -15213,7 +15291,7 @@ disable animal sniffer by modifying your POM file’s properties:</p><div style=
 <h3 id="maven-locally-built" class="subsection">38.14.1 Maven, with a locally-built version of the Checker Framework <a href="#maven-locally-built"><img src="chainlink.svg" width="10" height="10"></a></h3><!--SEC END --><p>To use a locally-built version of the Checker Framework, first run:</p><pre>
 ./gradlew publishToMavenLocal
 </pre><p>Then use the Maven instructions, but modify the version number for the
-Checker Framework artifacts. Instead of <span style="font-family:monospace">3.55.1-eisop1</span>, use the
+Checker Framework artifacts. Instead of <span style="font-family:monospace">3.55.1-eisop2</span>, use the
 version number that is output when you run <span style="font-family:monospace">./gradlew version</span>.</p>
 <!--TOC subsection id="maven-troubleshooting" Maven troubleshooting-->
 <h3 id="maven-troubleshooting" class="subsection">38.14.2 Maven troubleshooting <a href="#maven-troubleshooting"><img src="chainlink.svg" width="10" height="10"></a></h3><!--SEC END --><p>If you get an error like “module jdk.compiler does not export
@@ -15472,9 +15550,11 @@ fully-qualified type name?
 <br>
 <a href="#faq-writing-generics">39.7.3</a>: How should I annotate code that uses generics?
 <br>
-<a href="#faq-runtime-retention">39.7.4</a>: Why are type annotations declared with <span style="font-family:monospace">@Retention(RetentionPolicy.RUNTIME)</span>?
+<a href="#faq-nullable-type-variable-use">39.7.4</a>: Why do I need <span style="font-family:monospace">@Nullable T</span> when the bound of <span style="font-family:monospace">T</span> is already <span style="font-family:monospace">@Nullable</span>?
 <br>
-<a href="#faq-annotatedfor-runtime-retention">39.7.5</a>: Why are <span style="font-family:monospace">@AnnotatedFor</span> and <span style="font-family:monospace">@UnannotatedFor</span> declared with <span style="font-family:monospace">@Retention(RetentionPolicy.RUNTIME)</span>?</p><p><a href="#faq-create-a-checker-section"><span style="font-weight:bold">39.8</span></a><span style="font-weight:bold">: Creating a new checker</span>
+<a href="#faq-runtime-retention">39.7.5</a>: Why are type annotations declared with <span style="font-family:monospace">@Retention(RetentionPolicy.RUNTIME)</span>?
+<br>
+<a href="#faq-annotatedfor-runtime-retention">39.7.6</a>: Why are <span style="font-family:monospace">@AnnotatedFor</span> and <span style="font-family:monospace">@UnannotatedFor</span> declared with <span style="font-family:monospace">@Retention(RetentionPolicy.RUNTIME)</span>?</p><p><a href="#faq-create-a-checker-section"><span style="font-weight:bold">39.8</span></a><span style="font-weight:bold">: Creating a new checker</span>
 <br>
 <a href="#faq-create-a-checker">39.8.1</a>: How do I create a new checker?
 <br>
@@ -15767,7 +15847,10 @@ not make sense to you, and what you have already done to try to understand it.</
 <!--TOC subsection id="faq-warnings-square-brackets" What do square brackets mean in a Checker Framework warning message?-->
 <h3 id="faq-warnings-square-brackets" class="subsection">39.4.4 What do square brackets mean in a Checker Framework warning message? <a href="#faq-warnings-square-brackets"><img src="chainlink.svg" width="10" height="10"></a></h3><!--SEC END --><p>In a message like this:</p><pre class="verbatim">  found   : ? extends T extends @UnknownKeyFor Object
   required: T [ extends @UnknownKeyFor Object super @UnknownKeyFor NullType ]
-</pre><p>the square brackets enclose the upper and lower bounds that the type parameter needs to be within.</p>
+</pre><p>the square brackets enclose the upper and lower bounds that the type parameter needs to be within.
+A qualifier before the name of a type variable, as in <span style="font-family:monospace">@Nullable T</span>, is
+on the use of the type variable, not on its bounds; see
+Section <a href="#faq-nullable-type-variable-use">39.7.4</a>.</p>
 <!--TOC subsection id="faq-no-absolute-guarantee" Can a pluggable type-checker guarantee that my code is correct?-->
 <h3 id="faq-no-absolute-guarantee" class="subsection">39.4.5 Can a pluggable type-checker guarantee that my code is correct? <a href="#faq-no-absolute-guarantee"><img src="chainlink.svg" width="10" height="10"></a></h3><!--SEC END --><p>Each checker looks for certain errors. You can use multiple checkers to
 detect more errors in your code, but you will never have a guarantee that
@@ -16369,7 +16452,9 @@ some IDEs will suggest removing it.
 </p></li></ul>
 <!--TOC subsection id="faq-writing-generics" How should I annotate code that uses generics?-->
 <h3 id="faq-writing-generics" class="subsection">39.7.3 How should I annotate code that uses generics? <a href="#faq-writing-generics"><img src="chainlink.svg" width="10" height="10"></a></h3><!--SEC END --><p>Suppose unannotated code contains a declaration of a type parameter
-<span style="font-family:monospace">&lt;T&gt;</span>. How should you annotate that declaration?</p><p>This is really a question about Java’s generic types, so if you understand
+<span style="font-family:monospace">&lt;T&gt;</span>. How should you annotate that declaration?
+For annotations on uses of a type variable, such as <span style="font-family:monospace">@Nullable T</span>, see
+Section <a href="#faq-nullable-type-variable-use">39.7.4</a>.</p><p>This is really a question about Java’s generic types, so if you understand
 Java generics, this question is moot. However, Java generics can be hard
 to understand, so here is a brief explanation of some concrete annotations,
 using nullness annotations for concreteness.</p><dl class="description"><dt class="dt-description"><span style="font-weight:bold"><span style="font-family:monospace">&lt;T&gt;</span></span></dt><dd class="dd-description">
@@ -16398,8 +16483,44 @@ qualifier is <span style="font-family:monospace">@Nullable</span>.</dd><dt class
 Since <span style="font-family:monospace">@NonNull</span> is the bottom type qualifier, the instantiating type
 can have any type qualifier.</dd></dl><p>For more details about how the Checker Framework supports generics and
 polymorphism, see Chapter <a href="#polymorphism">31</a>.</p>
+<!--TOC subsection id="faq-nullable-type-variable-use" Why do I need <span style="font-family:monospace">@Nullable T</span> when the bound of <span style="font-family:monospace">T</span> is already <span style="font-family:monospace">@Nullable</span>?-->
+<h3 id="faq-nullable-type-variable-use" class="subsection">39.7.4 Why do I need <span style="font-family:monospace">@Nullable T</span> when the bound of <span style="font-family:monospace">T</span> is already <span style="font-family:monospace">@Nullable</span>? <a href="#faq-nullable-type-variable-use"><img src="chainlink.svg" width="10" height="10"></a></h3><!--SEC END --><p>The bound and an annotation on a use of <span style="font-family:monospace">T</span> mean different things.
+The bound <span style="font-family:monospace">&lt;T extends @Nullable Object&gt;</span> <em>permits</em> a client to
+instantiate <span style="font-family:monospace">T</span> with a nullable type, such as <span style="font-family:monospace">@Nullable String</span>,
+but a client may also instantiate it with <span style="font-family:monospace">@NonNull String</span>. A use of
+<span style="font-family:monospace">T</span> without an annotation has exactly the nullness of the type
+argument: it is non-null for <span style="font-family:monospace">@NonNull String</span>. A use
+<span style="font-family:monospace">@Nullable T</span> is nullable for every type argument (see
+Section <a href="#type-variable-use">31.1.3</a>).</p><p>So a method whose result may be <span style="font-family:monospace">null</span> for every type argument must
+declare its result as <span style="font-family:monospace">@Nullable T</span>, even if the bound of <span style="font-family:monospace">T</span> is
+<span style="font-family:monospace">@Nullable</span>:</p><pre class="verbatim">  &lt;T extends @Nullable Object&gt; @Nullable T get(Property&lt;T&gt; key, @Nullable T defaultValue) {
+    return (T) map.getOrDefault(key, defaultValue);  // may be null even if T is non-null
+  }
+</pre><p>If the result were declared as <span style="font-family:monospace">T</span>, a client that instantiates
+<span style="font-family:monospace">T</span> with <span style="font-family:monospace">@NonNull String</span> would get a <span style="font-family:monospace">String</span> that may be
+<span style="font-family:monospace">null</span>. The Nullness Checker reports such a return as
+<span style="font-family:monospace">@Nullable T</span> versus <span style="font-family:monospace">T</span>. A cast to a type variable does not
+change the nullness of its operand (see Section <a href="#type-variable-use">31.1.3</a>),
+so the cast in the example does not make the error go away.</p><p>Before suppressing such an error, check whether the nullness of the value
+really depends on the type argument. In this example, it does not:</p><pre class="verbatim">  interface MyList&lt;T extends @Nullable Object&gt; extends Iterable&lt;T&gt; {
+    default &lt;S extends @Nullable Object&gt; S[] toArray(Class&lt;S&gt; type) {
+      S[] result = (S[]) Array.newInstance(type, size());
+      int pos = 0;
+      for (T element : this) {
+        result[pos++] = type.cast(element);  // error: found @Nullable S, required S
+      }
+      return result;
+    }
+  }
+</pre><p><span style="font-family:monospace">T</span> and <span style="font-family:monospace">S</span> are independent: a
+<span style="font-family:monospace">MyList&lt;@Nullable String&gt;</span> may call <span style="font-family:monospace">toArray(String.class)</span>,
+which would store <span style="font-family:monospace">null</span> into an array whose element type is
+<span style="font-family:monospace">@NonNull String</span>. The error is correct, and suppressing it is
+unsound. Declare the array as <span style="font-family:monospace">@Nullable S[]</span> instead, both the
+variable <span style="font-family:monospace">result</span> and the return type, or restrict the element type,
+for example to <span style="font-family:monospace">MyList&lt;T extends @NonNull Object&gt;</span>.</p>
 <!--TOC subsection id="faq-runtime-retention" Why are type annotations declared with <span style="font-family:monospace">@Retention(RetentionPolicy.RUNTIME)</span>?-->
-<h3 id="faq-runtime-retention" class="subsection">39.7.4 Why are type annotations declared with <span style="font-family:monospace">@Retention(RetentionPolicy.RUNTIME)</span>? <a href="#faq-runtime-retention"><img src="chainlink.svg" width="10" height="10"></a></h3><!--SEC END --><p>Annotations such as <a href="../api/org/checkerframework/checker/nullness/qual/NonNull.html"><span style="font-family:monospace">@NonNull</span></a> are
+<h3 id="faq-runtime-retention" class="subsection">39.7.5 Why are type annotations declared with <span style="font-family:monospace">@Retention(RetentionPolicy.RUNTIME)</span>? <a href="#faq-runtime-retention"><img src="chainlink.svg" width="10" height="10"></a></h3><!--SEC END --><p>Annotations such as <a href="../api/org/checkerframework/checker/nullness/qual/NonNull.html"><span style="font-family:monospace">@NonNull</span></a> are
 declared with
 <a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/annotation/Retention.html"><span style="font-family:monospace">@Retention</span></a><span style="font-family:monospace">(RetentionPolicy.</span><a href="https://docs.oracle.com/en/java/javase/25/docs/api/java.base/java/lang/annotation/RetentionPolicy.html#RUNTIME"><span style="font-family:monospace">RUNTIME</span></a><span style="font-family:monospace">)</span>. In other words,
 these type annotations are available to tools at run time. Such run-time
@@ -16422,7 +16543,7 @@ type-checking a class, the compiler needs to read the annotations on
 libraries that it uses, and separately-compiled libraries are available to
 the compiler only as class files.</p>
 <!--TOC subsection id="faq-annotatedfor-runtime-retention" Why are <span style="font-family:monospace">@AnnotatedFor</span> and <span style="font-family:monospace">@UnannotatedFor</span> declared with <span style="font-family:monospace">@Retention(RetentionPolicy.RUNTIME)</span>?-->
-<h3 id="faq-annotatedfor-runtime-retention" class="subsection">39.7.5 Why are <span style="font-family:monospace">@AnnotatedFor</span> and <span style="font-family:monospace">@UnannotatedFor</span> declared with <span style="font-family:monospace">@Retention(RetentionPolicy.RUNTIME)</span>? <a href="#faq-annotatedfor-runtime-retention"><img src="chainlink.svg" width="10" height="10"></a></h3><!--SEC END --><p><a href="../api/org/checkerframework/framework/qual/AnnotatedFor.html"><span style="font-family:monospace">@AnnotatedFor</span></a> and
+<h3 id="faq-annotatedfor-runtime-retention" class="subsection">39.7.6 Why are <span style="font-family:monospace">@AnnotatedFor</span> and <span style="font-family:monospace">@UnannotatedFor</span> declared with <span style="font-family:monospace">@Retention(RetentionPolicy.RUNTIME)</span>? <a href="#faq-annotatedfor-runtime-retention"><img src="chainlink.svg" width="10" height="10"></a></h3><!--SEC END --><p><a href="../api/org/checkerframework/framework/qual/AnnotatedFor.html"><span style="font-family:monospace">@AnnotatedFor</span></a> and
 <a href="../api/org/checkerframework/framework/qual/UnannotatedFor.html"><span style="font-family:monospace">@UnannotatedFor</span></a> are declaration annotations,
 not type annotations, but they are retained at run time for similar
 reasons. They record which code the authors have annotated for which type
@@ -16559,6 +16680,15 @@ type-checking by explicitly writing a few generic type arguments. To
 determine where to write them, temporarily set
 <span style="font-family:monospace">-AslowTypecheckingSeconds</span> to a small value, such as 1. Write type
 arguments where <span style="font-family:monospace">slow.typechecking</span> warnings are issued.
+</li><li class="li-itemize">When running the Nullness Checker, consider turning off the checks that you
+do not need. The Nullness Checker also runs the Initialization Checker and
+the Map Key Checker. <span style="font-family:monospace">-AassumeInitialized</span> turns off the former: the
+Nullness Checker then does not warn about using a field before it is
+initialized. <span style="font-family:monospace">-AassumeKeyFor</span> turns off the latter: the Nullness Checker
+then assumes that the argument to every call to <span style="font-family:monospace">Map.get</span> is a key for the
+map. On one project with 350,000 lines of code, each option reduced the
+compile time by about 20%, and both together reduced it by about 40%.
+Both options are unsound; see Section <a href="#nullness-lint">3.1.1</a>.
 </li></ul><p>If the Checker Framework is still too slow for you to run on every compilation,
 you can run it periodically, such as in a Git commit hook or in continuous
 integration.</p><p>The Checker Framework team does not currently have the resources to fix
@@ -17677,8 +17807,8 @@ typestate-oriented language (Master’s Thesis, 2021) [<a href="#daLuzMotaM2021
 </li><li class="li-itemize">Scalability and Precision by Combining Expressive Type Systems and
 Deductive Verification (OOPSLA 2021) [<a href="#LanzingerWUD2021">LWUD21</a>]
 </li><li class="li-itemize">Automatic Annotation of Confidential Data in Java Code (FPS 2021) [<a href="#BastysBRS2021">BBRS21</a>]</li><li class="li-itemize">Accumulation Analysis (ECOOP 2022) [<a href="#KelloggSSE2022">KSSE22</a>]
-</li><li class="li-itemize">Lightweight Verification via Specialized Typecheckers (PhD thesis, 2022) [<a href="#Kellogg2022">Kel22</a>]</li></ul><hr><!--TOC chapter id="sec688" References-->
-<h1 id="sec688" class="chapter">References</h1><!--SEC END --><dl class="thebibliography"><dt class="dt-thebibliography"><a id="AlmeidaBBCCGPPST2019">[ABB<sup>+</sup>19]</a></dt><dd class="dd-thebibliography">
+</li><li class="li-itemize">Lightweight Verification via Specialized Typecheckers (PhD thesis, 2022) [<a href="#Kellogg2022">Kel22</a>]</li></ul><hr><!--TOC chapter id="sec689" References-->
+<h1 id="sec689" class="chapter">References</h1><!--SEC END --><dl class="thebibliography"><dt class="dt-thebibliography"><a id="AlmeidaBBCCGPPST2019">[ABB<sup>+</sup>19]</a></dt><dd class="dd-thebibliography">
 José Bacelar Almeida, Manuel Barbosa, Gilles Barthe, Matthew Campagna,
 Ernie Cohen, Benjamin Gregoire, Vitor Pereira, Bernardo Portela, Pierre-Yves
 Strub, and Serdar Tasiran.

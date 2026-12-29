@@ -4559,6 +4559,13 @@ loadScripts(document, 'script');</script>
 <dd>&nbsp;</dd>
 <dt><a href="org/checkerframework/afu/annotator/find/BoundLocationCriterion.html#%3Cinit%3E(org.checkerframework.afu.scenelib.el.BoundLocation)" class="member-name-link">BoundLocationCriterion(BoundLocation)</a> - Constructor for class org.checkerframework.afu.annotator.find.<a href="org/checkerframework/afu/annotator/find/BoundLocationCriterion.html" title="class in org.checkerframework.afu.annotator.find">BoundLocationCriterion</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="org/checkerframework/framework/util/typeinference8/util/Resolution.html#boundQualifiers(org.checkerframework.framework.type.QualifierHierarchy,T,java.util.Set,org.checkerframework.framework.util.typeinference8.types.VariableBounds.BoundKind)" class="member-name-link">boundQualifiers(QualifierHierarchy, T, Set&lt;? extends AnnotationMirror&gt;, VariableBounds.BoundKind)</a> - Static method in class org.checkerframework.framework.util.typeinference8.util.<a href="org/checkerframework/framework/util/typeinference8/util/Resolution.html" title="class in org.checkerframework.framework.util.typeinference8.util">Resolution</a></dt>
+<dd>
+<div class="block">Returns the nearest type to <code>type</code> that has <code>quals</code> as lower bounds, if <code>
+ kind</code> is <a href="org/checkerframework/framework/util/typeinference8/types/VariableBounds.BoundKind.html#LOWER"><code>VariableBounds.BoundKind.LOWER</code></a>, or as upper bounds, if it is <a href="org/checkerframework/framework/util/typeinference8/types/VariableBounds.BoundKind.html#UPPER"><code>VariableBounds.BoundKind.UPPER</code></a>: the
+ least type above <code>type</code> whose qualifiers are at least <code>quals</code>, or the greatest
+ type below it whose qualifiers are at most <code>quals</code>.</div>
+</dd>
 <dt><a href="org/checkerframework/afu/scenelib/el/AClass.html#bounds" class="member-name-link">bounds</a> - Variable in class org.checkerframework.afu.scenelib.el.<a href="org/checkerframework/afu/scenelib/el/AClass.html" title="class in org.checkerframework.afu.scenelib.el">AClass</a></dt>
 <dd>
 <div class="block">The class's annotated type parameter bounds.</div>
@@ -6986,6 +6993,10 @@ loadScripts(document, 'script');</script>
 <div class="block">A <code>ClassFileReader </code> provides methods for reading in annotations from a class file into an
  <a href="org/checkerframework/afu/scenelib/el/AScene.html" title="class in org.checkerframework.afu.scenelib.el"><code>AScene</code></a>.</div>
 </dd>
+<dt><a href="org/checkerframework/framework/util/ElementUtilsEnclosedElementsByNameTest.html#classFiles" class="member-name-link">classFiles</a> - Variable in class org.checkerframework.framework.util.<a href="org/checkerframework/framework/util/ElementUtilsEnclosedElementsByNameTest.html" title="class in org.checkerframework.framework.util">ElementUtilsEnclosedElementsByNameTest</a></dt>
+<dd>
+<div class="block">Contains the class files for the tests that read elements from class files.</div>
+</dd>
 <dt><a href="org/checkerframework/afu/scenelib/io/classfile/ClassFileWriter.html" class="type-name-link" title="class in org.checkerframework.afu.scenelib.io.classfile">ClassFileWriter</a> - Class in <a href="org/checkerframework/afu/scenelib/io/classfile/package-summary.html">org.checkerframework.afu.scenelib.io.classfile</a></dt>
 <dd>
 <div class="block">A <code>ClassFileWriter</code> provides methods for inserting annotations from an <a href="org/checkerframework/afu/scenelib/el/AScene.html" title="class in org.checkerframework.afu.scenelib.el"><code>AScene</code></a> into
@@ -7021,6 +7032,10 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/checkerframework/framework/type/AnnotationClassLoader.html#classLoader" class="member-name-link">classLoader</a> - Variable in class org.checkerframework.framework.type.<a href="org/checkerframework/framework/type/AnnotationClassLoader.html" title="class in org.checkerframework.framework.type">AnnotationClassLoader</a></dt>
 <dd>
 <div class="block">The class loader used to load annotation classes.</div>
+</dd>
+<dt><a href="org/checkerframework/framework/util/ElementUtilsEnclosedElementsByNameTest.html#classMembers()" class="member-name-link">classMembers()</a> - Method in class org.checkerframework.framework.util.<a href="org/checkerframework/framework/util/ElementUtilsEnclosedElementsByNameTest.html" title="class in org.checkerframework.framework.util">ElementUtilsEnclosedElementsByNameTest</a></dt>
+<dd>
+<div class="block">Tests the members of classes from source code and from class files.</div>
 </dd>
 <dt><a href="org/checkerframework/afu/annotator/find/InClassCriterion.html#className" class="member-name-link">className</a> - Variable in class org.checkerframework.afu.annotator.find.<a href="org/checkerframework/afu/annotator/find/InClassCriterion.html" title="class in org.checkerframework.afu.annotator.find">InClassCriterion</a></dt>
 <dd>
@@ -9949,6 +9964,11 @@ loadScripts(document, 'script');</script>
 <dd>&nbsp;</dd>
 <dt><a href="org/checkerframework/framework/util/AtmCombo.html#DECLARED_WILDCARD" class="member-name-link">DECLARED_WILDCARD</a> - Enum constant in enum class org.checkerframework.framework.util.<a href="org/checkerframework/framework/util/AtmCombo.html" title="enum class in org.checkerframework.framework.util">AtmCombo</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="org/checkerframework/framework/util/typeinference8/constraint/TypeConstraint.html#declaredBoundOf" class="member-name-link">declaredBoundOf</a> - Variable in class org.checkerframework.framework.util.typeinference8.constraint.<a href="org/checkerframework/framework/util/typeinference8/constraint/TypeConstraint.html" title="class in org.checkerframework.framework.util.typeinference8.constraint">TypeConstraint</a></dt>
+<dd>
+<div class="block">If <a href="org/checkerframework/framework/util/typeinference8/constraint/TypeConstraint.html#T"><code>TypeConstraint.T</code></a> is a declared bound of a type parameter, possibly with instantiations applied
+ to it, the inference variable for that type parameter; otherwise null.</div>
+</dd>
 <dt><a href="org/checkerframework/dataflow/cfg/ControlFlowGraph.html#declaredClasses" class="member-name-link">declaredClasses</a> - Variable in class org.checkerframework.dataflow.cfg.<a href="org/checkerframework/dataflow/cfg/ControlFlowGraph.html" title="class in org.checkerframework.dataflow.cfg">ControlFlowGraph</a></dt>
 <dd>
 <div class="block">Class declarations that have been encountered when building the control-flow graph for a
@@ -10543,6 +10563,11 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/checkerframework/framework/util/typeinference8/types/InferenceFactory.html#describe(com.sun.source.tree.ExpressionTree)" class="member-name-link">describe(ExpressionTree)</a> - Static method in class org.checkerframework.framework.util.typeinference8.types.<a href="org/checkerframework/framework/util/typeinference8/types/InferenceFactory.html" title="class in org.checkerframework.framework.util.typeinference8.types">InferenceFactory</a></dt>
 <dd>
 <div class="block">Returns a short description of <code>invocation</code> for the history of a constraint.</div>
+</dd>
+<dt><a href="org/checkerframework/framework/util/typeinference8/types/Variable.html#describeDeclaredBound(org.checkerframework.framework.util.typeinference8.types.AbstractType)" class="member-name-link">describeDeclaredBound(AbstractType)</a> - Method in class org.checkerframework.framework.util.typeinference8.types.<a href="org/checkerframework/framework/util/typeinference8/types/Variable.html" title="class in org.checkerframework.framework.util.typeinference8.types">Variable</a></dt>
+<dd>
+<div class="block">Returns a sentence for an error message that says that <code>bound</code> is a declared bound of
+ this variable's type parameter.</div>
 </dd>
 <dt><a href="org/checkerframework/afu/scenelib/el/AElement.html#description" class="member-name-link">description</a> - Variable in class org.checkerframework.afu.scenelib.el.<a href="org/checkerframework/afu/scenelib/el/AElement.html" title="class in org.checkerframework.afu.scenelib.el">AElement</a></dt>
 <dd>
@@ -11410,6 +11435,12 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Utility methods for analyzing <code>Element</code>s.</div>
 </dd>
+<dt><a href="org/checkerframework/framework/util/ElementUtilsEnclosedElementsByNameTest.html" class="type-name-link" title="class in org.checkerframework.framework.util">ElementUtilsEnclosedElementsByNameTest</a> - Class in <a href="org/checkerframework/framework/util/package-summary.html">org.checkerframework.framework.util</a></dt>
+<dd>
+<div class="block">Tests for <a href="org/checkerframework/javacutil/ElementUtils.html#getEnclosedElementsByName(javax.lang.model.element.TypeElement,javax.lang.model.element.Name)"><code>ElementUtils.getEnclosedElementsByName(javax.lang.model.element.TypeElement, javax.lang.model.element.Name)</code></a>.</div>
+</dd>
+<dt><a href="org/checkerframework/framework/util/ElementUtilsEnclosedElementsByNameTest.html#%3Cinit%3E()" class="member-name-link">ElementUtilsEnclosedElementsByNameTest()</a> - Constructor for class org.checkerframework.framework.util.<a href="org/checkerframework/framework/util/ElementUtilsEnclosedElementsByNameTest.html" title="class in org.checkerframework.framework.util">ElementUtilsEnclosedElementsByNameTest</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="org/checkerframework/javacutil/ElementUtilsIsMemberOfTest.html" class="type-name-link" title="class in org.checkerframework.javacutil">ElementUtilsIsMemberOfTest</a> - Class in <a href="org/checkerframework/javacutil/package-summary.html">org.checkerframework.javacutil</a></dt>
 <dd>
 <div class="block">Tests for <a href="org/checkerframework/javacutil/ElementUtils.html#isMemberOf(javax.lang.model.element.Element,javax.lang.model.element.TypeElement)"><code>ElementUtils.isMemberOf(Element, TypeElement)</code></a>.</div>
@@ -13470,6 +13501,12 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Finds the method element for a given name and list of expected parameter types, as <a href="org/checkerframework/javacutil/Resolver.html#findMethod(java.lang.String,javax.lang.model.type.TypeMirror,com.sun.source.util.TreePath,java.util.List)"><code>Resolver.findMethod(String, TypeMirror, TreePath, java.util.List)</code></a>, optionally as a variable-arity
  invocation (JLS 15.12.2.4).</div>
+</dd>
+<dt><a href="org/checkerframework/javacutil/Resolver.html#findMethod(java.lang.String,javax.lang.model.type.TypeMirror,com.sun.source.util.TreePath,javax.lang.model.element.TypeElement,java.util.List,boolean)" class="member-name-link">findMethod(String, TypeMirror, TreePath, TypeElement, List&lt;TypeMirror&gt;, boolean)</a> - Method in class org.checkerframework.javacutil.<a href="org/checkerframework/javacutil/Resolver.html" title="class in org.checkerframework.javacutil">Resolver</a></dt>
+<dd>
+<div class="block">Finds the method element for a given name and list of expected parameter types, as <a href="org/checkerframework/javacutil/Resolver.html#findMethod(java.lang.String,javax.lang.model.type.TypeMirror,com.sun.source.util.TreePath,java.util.List,boolean)"><code>Resolver.findMethod(String, TypeMirror, TreePath, java.util.List, boolean)</code></a>, but resolves the call as
+ if it were written in <code>accessingClass</code>, which determines the methods that are
+ accessible.</div>
 </dd>
 <dt><a href="org/checkerframework/javacutil/TreePathUtil.html#findNearestEnclosingElement(com.sun.source.util.TreePath)" class="member-name-link">findNearestEnclosingElement(TreePath)</a> - Static method in class org.checkerframework.javacutil.<a href="org/checkerframework/javacutil/TreePathUtil.html" title="class in org.checkerframework.javacutil">TreePathUtil</a></dt>
 <dd>
@@ -15759,6 +15796,11 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/checkerframework/framework/type/GenericAnnotatedTypeFactory.html#getEmptyStore()" class="member-name-link">getEmptyStore()</a> - Method in class org.checkerframework.framework.type.<a href="org/checkerframework/framework/type/GenericAnnotatedTypeFactory.html" title="class in org.checkerframework.framework.type">GenericAnnotatedTypeFactory</a></dt>
 <dd>
 <div class="block">Returns the empty store.</div>
+</dd>
+<dt><a href="org/checkerframework/javacutil/ElementUtils.html#getEnclosedElementsByName(javax.lang.model.element.TypeElement,javax.lang.model.element.Name)" class="member-name-link">getEnclosedElementsByName(TypeElement, Name)</a> - Static method in class org.checkerframework.javacutil.<a href="org/checkerframework/javacutil/ElementUtils.html" title="class in org.checkerframework.javacutil">ElementUtils</a></dt>
+<dd>
+<div class="block">Returns the elements of <code>type.getEnclosedElements()</code> that have the given name, except
+ record components, in the same order.</div>
 </dd>
 <dt><a href="org/checkerframework/dataflow/analysis/AbstractAnalysis.html#getEnclosingClass(com.sun.source.tree.Tree)" class="member-name-link">getEnclosingClass(Tree)</a> - Method in class org.checkerframework.dataflow.analysis.<a href="org/checkerframework/dataflow/analysis/AbstractAnalysis.html" title="class in org.checkerframework.dataflow.analysis">AbstractAnalysis</a></dt>
 <dd>
@@ -32706,6 +32748,10 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Creates a qualifier typing constraint.</div>
 </dd>
+<dt><a href="org/checkerframework/framework/util/typeinference8/constraint/QualifierTyping.html#%3Cinit%3E(org.checkerframework.framework.util.typeinference8.types.AbstractQualifier,org.checkerframework.framework.util.typeinference8.types.AbstractQualifier,org.checkerframework.framework.util.typeinference8.constraint.Constraint.Kind,org.checkerframework.framework.util.typeinference8.types.Variable)" class="member-name-link">QualifierTyping(AbstractQualifier, AbstractQualifier, Constraint.Kind, Variable)</a> - Constructor for class org.checkerframework.framework.util.typeinference8.constraint.<a href="org/checkerframework/framework/util/typeinference8/constraint/QualifierTyping.html" title="class in org.checkerframework.framework.util.typeinference8.constraint">QualifierTyping</a></dt>
+<dd>
+<div class="block">Creates a qualifier typing constraint that is implied by the bounds of an inference variable.</div>
+</dd>
 <dt><a href="org/checkerframework/framework/type/AnnotatedTypeFactory.html#qualifierUpperBounds" class="member-name-link">qualifierUpperBounds</a> - Variable in class org.checkerframework.framework.type.<a href="org/checkerframework/framework/type/AnnotatedTypeFactory.html" title="class in org.checkerframework.framework.type">AnnotatedTypeFactory</a></dt>
 <dd>
 <div class="block">Holds the qualifier upper bounds for type uses.</div>
@@ -32965,6 +33011,10 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/checkerframework/framework/stub/BinaryStubReaderTest.html#recordMapsToRecordNotClassOrInterface()" class="member-name-link">recordMapsToRecordNotClassOrInterface()</a> - Method in class org.checkerframework.framework.stub.<a href="org/checkerframework/framework/stub/BinaryStubReaderTest.html" title="class in org.checkerframework.framework.stub">BinaryStubReaderTest</a></dt>
 <dd>
 <div class="block">Confirms a real record maps to <code>KIND_RECORD</code>, not <code>KIND_CLASS_OR_INTERFACE</code>.</div>
+</dd>
+<dt><a href="org/checkerframework/framework/util/ElementUtilsEnclosedElementsByNameTest.html#recordMembers()" class="member-name-link">recordMembers()</a> - Method in class org.checkerframework.framework.util.<a href="org/checkerframework/framework/util/ElementUtilsEnclosedElementsByNameTest.html" title="class in org.checkerframework.framework.util">ElementUtilsEnclosedElementsByNameTest</a></dt>
+<dd>
+<div class="block">Tests that the result contains the members of a record, but not its record components.</div>
 </dd>
 <dt><a href="org/checkerframework/framework/stubifier/JavaStubifierTest.html#recordOnlyFileIsKept()" class="member-name-link">recordOnlyFileIsKept()</a> - Method in class org.checkerframework.framework.stubifier.<a href="org/checkerframework/framework/stubifier/JavaStubifierTest.html" title="class in org.checkerframework.framework.stubifier">JavaStubifierTest</a></dt>
 <dd>
@@ -46926,6 +46976,11 @@ the order they are declared.</div>
 <dd>
 <div class="block">Version of com.sun.tools.javac.code.Types.wildUpperBound(Type) that works with both jdk8
  (called upperBound there) and jdk8u.</div>
+</dd>
+<dt><a href="org/checkerframework/framework/util/typeinference8/types/VariableBounds.html#withEqualQualifiers(org.checkerframework.framework.util.typeinference8.types.ProperType)" class="member-name-link">withEqualQualifiers(ProperType)</a> - Method in class org.checkerframework.framework.util.typeinference8.types.<a href="org/checkerframework/framework/util/typeinference8/types/VariableBounds.html" title="class in org.checkerframework.framework.util.typeinference8.types">VariableBounds</a></dt>
+<dd>
+<div class="block">Returns <code>type</code> with the qualifiers that this variable must have, such as
+ <code>@Nullable</code> for a bound <code>alpha = @Nullable beta</code> of this variable <code>alpha</code>.</div>
 </dd>
 <dt><a href="org/checkerframework/dataflow/analysis/ConditionalTransferResult.html#withExceptionalStores(java.util.Map)" class="member-name-link">withExceptionalStores(Map&lt;TypeMirror, S&gt;)</a> - Method in class org.checkerframework.dataflow.analysis.<a href="org/checkerframework/dataflow/analysis/ConditionalTransferResult.html" title="class in org.checkerframework.dataflow.analysis">ConditionalTransferResult</a></dt>
 <dd>&nbsp;</dd>

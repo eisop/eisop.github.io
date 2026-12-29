@@ -316,6 +316,12 @@ loadScripts(document, 'script');</script>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Returns all upper bounds, including those that are another inference variable.</div>
 </div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="ProperType.html" title="class in org.checkerframework.framework.util.typeinference8.types">ProperType</a></code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#withEqualQualifiers(org.checkerframework.framework.util.typeinference8.types.ProperType)" class="member-name-link">withEqualQualifiers</a><wbr>(<a href="ProperType.html" title="class in org.checkerframework.framework.util.typeinference8.types">ProperType</a>&nbsp;type)</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Returns <code>type</code> with the qualifiers that this variable must have, such as
+ <code>@Nullable</code> for a bound <code>alpha = @Nullable beta</code> of this variable <code>alpha</code>.</div>
+</div>
 </div>
 </div>
 </div>
@@ -581,6 +587,22 @@ loadScripts(document, 'script');</script>
 <dl class="notes">
 <dt>Returns:</dt>
 <dd>whether any of the bounds changed</dd>
+</dl>
+</section>
+</li>
+<li>
+<section class="detail" id="withEqualQualifiers(org.checkerframework.framework.util.typeinference8.types.ProperType)">
+<h3>withEqualQualifiers</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="ProperType.html" title="class in org.checkerframework.framework.util.typeinference8.types">ProperType</a></span>&nbsp;<span class="element-name">withEqualQualifiers</span><wbr><span class="parameters">(<a href="ProperType.html" title="class in org.checkerframework.framework.util.typeinference8.types">ProperType</a>&nbsp;type)</span></div>
+<div class="block">Returns <code>type</code> with the qualifiers that this variable must have, such as
+ <code>@Nullable</code> for a bound <code>alpha = @Nullable beta</code> of this variable <code>alpha</code>.
+ The other bounds of this variable do not determine them: in <code>type</code>, the qualifiers that
+ come from a bound on such a <code>beta</code> are ignored.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>type</code> - the type to instantiate this variable to</dd>
+<dt>Returns:</dt>
+<dd><code>type</code> with the qualifier bounds of this variable for equality</dd>
 </dl>
 </section>
 </li>

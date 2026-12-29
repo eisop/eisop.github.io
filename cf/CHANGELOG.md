@@ -3,6 +3,573 @@
 <!-- markdownlint-disable no-duplicate-heading -->
 <!-- pyml disable no-duplicate-heading -->
 
+## Version 3.55.1-eisop2 (December 29, 2026)
+
+### User-visible changes
+
+This release makes the checkers faster and more precise, and fixes many crashes. It also closes
+soundness gaps, so code that 3.55.1-eisop1 accepted can get new errors. In each topic below, "Newly
+reported" lists changes that can cause new errors, and "No longer reported" lists false errors that
+are gone. All crash fixes are in one list at the end.
+
+#### Upgrading
+
+- The `io.github.eisop:checker` Maven artifact contains only the checkers and depends on
+  `framework-all`, `checker-qual`, and `checker-util`. Build tools that read the Maven metadata,
+  such as Gradle, Maven, and Bazel, are unaffected. A manually downloaded processor path needs the
+  self-contained `checker-<version>-all.jar`, which is unchanged. The Maven artifacts of a release
+  are less than half as large, 31 MB instead of 76 MB.
+- A release contains the annotated JDK only as its binary stub file, not its source files.
+  `-AmergeStubsWithSource` uses the binary stub file. The debugging options `-AparseAllJdk` and
+  `-AbinaryStubDiffCheck` need a Checker Framework built from source.
+- The Nullness Checker reports a possibly-null `Boolean` condition as `condition.nullable` instead
+  of `unboxing.of.nullable` also if it is a result of a switch expression, or an operand of a
+  conditional expression whose other operand is a `boolean`. Change
+  `@SuppressWarnings("nullness:unboxing.of.nullable")` for such a condition to
+  `nullness:condition.nullable`.
+- Some type argument inference errors have another key. A method reference with a raw type before
+  `::`, such as `Box::get`, gets the error of its parameterized form, such as
+  `methodref.return.invalid`, instead of `type.arguments.not.inferred`, if the method has no type
+  parameters of its own. Arguments whose type arguments do not match each other, such as
+  `List<@Tainted String>` and `List<@Untainted String>`, get `type.arguments.not.inferred` instead
+  of `argument.type.incompatible` if the type variable is annotated in one of the parameter types.
+  For a type variable `U extends @Nullable Object`, an argument `U::toString` can get
+  `methodref.receiver.invalid` instead of `type.arguments.not.inferred`.
+- The type arguments of an unchecked method invocation are inferred without the target type, as in
+  javac. For `<T> T m(List<T> p)`, the Nullness Checker types `m(rawList)` as `@Nullable Object` in
+  every context. Write the type argument, as in `C.<Object>m(rawList)`, to use a different type.
+- `-AonlyUses` and `-AskipUses` select an anonymous class creation by the class or interface that it
+  extends or implements, not by the enclosing class.
+- `-AprintGitProperties` prints only the version, the commit, and the time of the commit. It no
+  longer prints who built the Checker Framework, on which machine, or the tags.
+
+#### Performance
+
+- The Nullness Checker no longer type-checks every class a second time for field initialization: on
+  the Guava 33.5.0 sources, 9% less time and 12% less allocation.
+- The Nullness Checker skips the dataflow analysis of its Key For subchecker for methods that cannot
+  refer to a map key, and that of its Initialization subchecker for methods in which every type is
+  `@Initialized`: on Guava, 10% less time and 13% less allocation.
+- Subtype checks of two declared types copy fewer types: for the Nullness Checker on Guava, 2% less
+  time and 5% less allocation.
+- The checkers search less for the declarations of elements in other files and for overridden methods:
+  for the Nullness Checker on the 1,581 files of KeY's core module, 4% less time and allocation.
+- The time to type a chain of generic calls with implicitly typed lambdas, such as
+  `strings.stream().map(e -> e.trim()).map(e -> e.trim())`, no longer doubles with each link.
+- The control flow graph of a method is built with less work. With the `dataflow-nullaway` artifact,
+  NullAway's benchmarks that compile Caffeine and NullAway allocate about 2% less and run 1-2%
+  faster.
+
+#### Nullness Checker
+
+Newly reported:
+
+- `m.get(k)` for a key `k` has the value type of `m`, instead of being non-null, if that type may be
+  null without being declared `@Nullable`: a type variable or wildcard, such as `V` in `Map<K, V>`
+  or `?` in `Map<K, ?>`, or a type with another qualifier, such as `@PolyNull`. `V v = m.get(k);` is
+  still accepted, but `m.get(k).toString()` is an error. The same holds for a
+  `Map<String, ? extends @Nullable CharSequence>`.
+- For a map with a non-null key type, `get` returns a non-null value for a `@KeyFor` argument only
+  if the argument is non-null. For a `Deque<@KeyFor("hm") String> dq`, `hm.get(dq.poll())` was
+  accepted and threw a `NullPointerException`. After `m.containsKey(k)` returns true on such a map,
+  `k` is non-null.
+- `keySet()` uses the `@KeyFor` annotation of the key type also if the key type is not the first
+  type argument of the receiver's class. For a class `StrMap<V> extends HashMap<String, V>`, the
+  annotation of the value type was used, so the keys of a `StrMap<@KeyFor("other") String>` were
+  treated as keys of `other`. An exception is a class that passes its type parameter to its
+  supertype with another `@KeyFor` annotation.
+- A possibly-null `Boolean` guard of a `case`, such as `case Integer i when b`, is a
+  `condition.nullable` error. Facts that a guard establishes no longer carry over to the following
+  cases.
+- All errors within a cast to a primitive type that unboxes a possibly-null value are reported, not
+  just `unboxing.of.nullable`.
+- A call whose primitive argument is boxed no longer matches the same call in an annotation, because
+  each evaluation can box the value to another object. For an `int i`, a method `map(Integer)`, and
+  a `@KeyFor("map(#1)") String k`, the result of `map(i).get(k)` is nullable.
+
+No longer reported:
+
+- `@KeyFor` is propagated from the type of a variable to the type arguments of a class instance
+  creation in its initializer, also across several steps in the class hierarchy, as in
+  `Collection<@KeyFor("m") String> c = new ArrayList<String>()`.
+- A local variable whose type is a type variable with a `@KeyForBottom` lower bound can be returned
+  as that type variable.
+
+#### Other checkers
+
+- **Index Checker:** offsets and the expressions of `@LessThan` respect parentheses, operator
+  precedence, and unary signs. For example, `a - (b - c)` was treated as `a - b - c`, which missed
+  errors and gave false errors. The checker no longer assumes that `i + d - d` is `i` for a
+  `double d`.
+- **Index Checker:** a `char` literal in a sum is no longer ignored, so `a[i + '+']` is an error for
+  an index `i` of `a`. For an `@LessThan("0") int n`, a difference such as `(b ? -100 : -200) - n`
+  is no longer assumed to be positive.
+- **Index Checker:** a `@HasSubsequence` error for a conditional or switch expression is reported
+  once.
+- **Signedness Checker:** a shift that does not match the signedness of the shifted value is
+  reported if a cast to `char` or a mask of type `long` does not discard all bits that depend on it,
+  as in `(char) (i >> 20)` for an `@Unsigned int i`. Some false errors for masked shifts by 32 or
+  more, as in `(i >> 36) & 0xFF`, are gone.
+- **Signedness Checker:** the result of a shift that is cast or masked is no longer assumed to be
+  nonnegative, so `@SignedPositive byte b = (byte) (i >> 8)` is an error. A left shift and a shift
+  by zero have the qualifier of the left operand.
+- **Lock Checker:** a method reference to a method that requires a lock to be held, as with
+  `@Holding`, is an error. The receiver of a method reference to a method with a `@GuardSatisfied`
+  receiver, such as `Object::toString`, is accepted if it is guarded by no lock.
+- **Lock Checker:** the new error `guardsatisfied.capture.disallowed` is reported if a lambda
+  expression, a method reference, or a local or anonymous class captures a `@GuardSatisfied`
+  reference. The function can be invoked when the locks are no longer held.
+- **Lock Checker:** a lambda expression and the code of a local or anonymous class start with no
+  lock held, except for the preconditions of a method and the lock of a `synchronized` method. A
+  field initializer of a local or anonymous class no longer makes its methods treat every lock as
+  held.
+- **Lock Checker:** in a local or anonymous class, the enclosing instance has the type of the
+  receiver of the method that declares the class, instead of `@GuardedBy({})`. Using a guarded
+  receiver in the class is an error unless the class holds the lock.
+- **Must Call and Resource Leak Checkers:** the receiver of a method reference is not checked, as
+  for a method invocation, so `in::hashCode` for an `InputStream in` is accepted.
+- **Resource Leak Checker:** the results with `-AatfDoNotCache` are the same as without it.
+- **Aliasing Checker:** `unique.leaked` is reported for a `@Unique` reference that initializes a
+  `var` variable, or that is stored or thrown in parentheses, in a cast, or in a conditional or
+  switch expression. In a constructor whose result is `@Unique`, it is also reported for `this`, as
+  in `new Box(this)`.
+- **Aliasing Checker:** `unique.leaked` is no longer reported for unboxing a `@Unique` reference,
+  for a switch expression that is passed to a `@NonLeaked` parameter, or for storing an enclosing
+  instance in a constructor whose result is `@Unique`.
+- **Aliasing Checker:** `unique.location.forbidden` is reported for an annotated array type with a
+  `@Unique` component type, as in `@Unique Object @MaybeAliased []`.
+- **GUI Effect Checker:** an anonymous class or lambda expression that is inferred to be `@UI` is
+  also reported if it is parenthesized or a result of a conditional or switch expression, if it is
+  passed to a constructor, or if it is the body of a lambda expression. Each one is reported once.
+- **Fenum Checker:** the greatest lower bound of `@Fenum("A")` and `@FenumTop` is `@Fenum("A")`, not
+  `@FenumTop`. For a `Box<? extends @Fenum("A") Named> b`, `b.get()` was accepted where a
+  `@Fenum("B")` value is required.
+- **Units Checker:** the greatest lower bound of `@m` and `@UnknownUnits` is `@m`, not the bottom
+  qualifier. For a `Box<? extends @m Integer> b`, `b.get()` was accepted where an `@s` value is
+  required.
+- **Units Checker:** arithmetic on a value whose type is a type variable uses the units of the upper
+  bound, instead of reporting false errors. In every checker, the result of a unary operator, as in
+  `-x`, has the annotations of the upper bound of such an operand.
+- **Regex, Signature, Nullness, Interning, Signedness, and Value Checkers:** a parenthesized literal
+  is treated like the plain literal where these checkers look for one, as in `m.group((2))`,
+  `System.getProperty(("java.version"))`, and `(u >> (8)) & 0xFF`. The Interning Checker also
+  accepts parenthesized operands in its heuristics for `equals` and `compareTo`.
+
+#### Contracts and dependent type annotations
+
+Newly reported:
+
+- A method reference to a method with a precondition, such as `@RequiresNonNull` or `@Holding`, is a
+  `contracts.precondition.methodref.invalid` error. This is conservative: it also applies where the
+  corresponding lambda would be accepted.
+- An annotation such as `@KeyFor("map(#1)")` names fields and methods only by their names. If the
+  expression would denote another member at a call, because the receiver's class hides the field or
+  a more specific overload would be selected, a requirement on an argument is an error, and an
+  annotation on the result is ignored. Previously, the annotation was taken to be about the other
+  member.
+- A method call in an annotation is resolved from the class that contains the annotation. In another
+  package, `@EnsuresNonNull("find(#1)")` for a package-private `find(String)` no longer refines a
+  call of the public overload `find(Object)`.
+- An expression with a formal parameter cannot be expressed at a call if converting the argument to
+  the parameter type can change its value: `#1 + 1` for a `long` parameter can overflow for an `int`
+  argument.
+- The annotation of an inherited field, such as `@KeyFor("this.map") String key`, is not used in a
+  subclass that declares another field `map`. An assignment to a field whose annotation cannot be
+  expressed at the access, as in `this.key = other.key`, is an `expression.unparsable.type.invalid`
+  error, and so is any use of the field if the annotation is on a type argument or an array
+  component type.
+- An annotation or contract that names `Outer.this` is about the enclosing instance of the receiver.
+  It is no longer applied to the receiver of a call `i.m()` or of a field access `i.key`: such a
+  postcondition is ignored, and such a precondition is not satisfied.
+- A constructor contract about the new object, such as `@EnsuresNonNull("this.f")`, is no longer
+  applied to `this` or to the enclosing instance at an invocation such as `new C()`.
+- A contract that names `super`, such as `@EnsuresNonNull("super.f")`, refines `other.f` after
+  `other.m()`, not the `f` of the caller.
+- An expression that cannot be parsed is also reported in an explicit type argument, as in
+  `this.<@KeyFor("map") String>m()`.
+- An increment or decrement in an expression in an annotation is an error, as an assignment is.
+  `s + t` and `t + s` are no longer treated as the same string.
+
+No longer reported:
+
+- An expression in an annotation, whether written or inferred, can call a private method that has
+  overloads, as in `for (var entry : privateMethod(x).entrySet())`.
+- An expression can call a variable-arity method with separate arguments, a method that a class
+  inherits from two interfaces, and an overloaded method such as `m(#1)` for an `Integer` if there
+  are methods `m(Object)` and `m(int)`.
+- An annotation for a static member of a generic class, such as `@KeyFor("C.m")`, names the class
+  without its type parameters. A lambda such as `m.keySet().forEach(s -> ...)` was rejected.
+- In the type arguments of an invocation, `@KeyFor("map")` and `@KeyFor("this.map")` are the same
+  type.
+- A contract on a method or constructor of a local class that names the `this` of an enclosing class
+  is applied to that instance.
+
+#### Flow refinement
+
+Newly reported:
+
+- Errors are no longer missed in loops when a value that an expression depends on changes in a later
+  pass of the analysis, as for `e.toString()` in `single(s).stream().map(e -> e.toString())` in a
+  loop in which `s` becomes null.
+- An assignment to a static field, as in `Sub.f = null`, affects refinements of the same field that
+  is accessed through another class or an instance. An assignment to a field or an array element
+  that may hold the same queue makes the result of `queue.peek()` nullable again.
+- `this`, `Outer.this`, and `super` are no longer confused: a refinement of `Outer.this.f` does not
+  apply to `this.f`, and one of `super.m()` applies to `this.m()` only if both calls invoke the same
+  implementation. If the class declares another method with the name of a method that is called
+  through `super`, a contract or dependent type annotation that calls the method by its name cannot
+  be used at that call.
+- The type of `Outer.super` is based on that of `Outer.this`, not on that of `this`, which missed
+  errors and gave false errors.
+
+No longer reported:
+
+- Parentheses around an expression no longer prevent a refinement, a contract, or a dependent type
+  annotation from applying to it.
+- A refinement of a call to a pure method by an `instanceof` with an annotated type, or by
+  `Optional.ifPresent`, also applies if the method has a variable-arity parameter or an argument is
+  unboxed.
+- In an inner class that extends its enclosing class, an unqualified access to a member that is not
+  inherited, such as a private field, refers to the enclosing instance.
+
+#### Lambdas, method references, and inferred type arguments
+
+Newly reported:
+
+- A lambda expression, method reference, or other result of a conditional or switch expression is
+  checked against the target type, and an error is reported at each result that is not compatible.
+  For example, `Function<@Nullable String, Integer> f = b ? String::length : s -> 1;` is an error,
+  and so is a result of type `List<@NonNull String>` where a `List<@Nullable String>` is expected.
+  The Nullness Checker also reports each possibly-null result of a switch expression that is
+  unboxed, switched on, or iterated over.
+- The inferred type arguments of a diamond and of a constructor reference are checked against the
+  bounds of the type parameters, as written ones are. A constructor reference such as
+  `NullBoxImpl::new` has the inferred type, not the raw type.
+- As in javac, the return type of a method reference with a raw type before `::` is erased. For
+  `interface Arg<T> { T get(); }`, the Nullness Checker reports
+  `Function<Arg, Object> f = Arg::get`.
+- A method reference to a method of an array type, such as `String[]::clone`, is checked like the
+  corresponding lambda expression, and so is a method reference that returns a captured type
+  variable.
+- The capture of a wildcard in the result of a generic method keeps its lower bound. In the Key For
+  hierarchy, `first(gen())` for `<T> List<? extends List<T>> gen()` and `<A> A first(List<A> l)` is
+  a `type.argument.type.incompatible` error, as `first(p)` is for a variable `p` of such a type.
+- Inference keeps captured type variables. For a `List<? super Integer> l` and
+  `<T> T pick(List<? super T> l)`, the result of `pick(l)` can be null, and so can that of
+  `supply(cs::value)` for a `Cell<? super Integer> cs`.
+
+No longer reported:
+
+- False errors for a lambda expression or method reference in a conditional expression, as in
+  `take(b ? () -> list() : ArrayList::new)`, or in parentheses, and
+  `type.invalid.annotations.on.location` for the parameter of an implicitly typed lambda.
+- Inference takes more results of a conditional or switch expression argument into account: a
+  generic method call next to a lambda, as in `just(b ? () -> body : BR.unsatisfied())`, and a
+  variable next to a lambda, as in `app(b ? f : x -> "b", "a")`. Some cases are not handled yet,
+  such as a result that is itself a generic method call.
+- Inference uses the qualifier of an annotated type variable in the type of a nested call. For
+  `<T> @Nullable T nullable(T t)`, `id(nullable(s))` is accepted.
+- False errors for a lambda expression or method reference whose inferred type contains a wildcard
+  or its capture, such as `stream.map(x -> Collectors.toList())` and `args.map(Arg::getClass)`.
+- False errors if a type argument is inferred from a wildcard with annotated bounds, from both `T`
+  and `@Nullable T`, or for `Comparator.comparing(Map.Entry<String, ?>::getKey)`.
+- False errors for a method reference through a raw receiver, as in `stream.map(raw::id)`, and to a
+  member of an inner class whose enclosing type has type arguments, as in
+  `Outer<@Nullable String>.Inner::m`.
+
+#### Generic types
+
+Newly reported:
+
+- A member that is inherited from a raw supertype, or that is accessed through a type variable or
+  intersection type with a raw bound, has its erased type, as a member of a raw type does. In a
+  `class MyList extends ArrayList`, `get(0).toString()` is a `dereference.of.nullable` error. A
+  member type of a raw type, such as `Outer.Inner` for a generic class `Outer`, is raw, too.
+- An inner class that is named or created through a subclass or an instance has the enclosing type
+  with its annotations, as in `Outer<@Nullable String>.Inner`, instead of a defaulted one. A
+  superclass constructor invocation whose enclosing instance has different qualifiers on its type
+  arguments is an `enclosingexpr.type.incompatible` error, also without `-AcheckEnclosingExpr`.
+- A class that inherits a generic class or interface along several paths with different qualifiers
+  is a `declaration.inconsistent.supertype.arguments` error. An example is a class that extends
+  `ArrayList<E>` and implements an interface that extends `List<@Nullable E>`.
+- The type arguments in `extends` and `implements` clauses get the defaults of their class, such as
+  those of `@DefaultQualifier`, wherever the class comes from, and are checked against their bounds
+  with these defaults. They are also no longer lost for a class that javac reads from the source
+  path with `-implicit:none`.
+- For a member class that is named through a class that inherits it, the written type arguments are
+  checked against their bounds, also in a method return type, and annotations on them are no longer
+  misplaced or dropped. This does not yet hold for all declarations in class files.
+- The annotations written on the constructed type of a constructor reference, as in
+  `@Tainted C::new`, instantiate the polymorphic qualifiers of the constructor, as for a `new`
+  expression.
+- More written types are validated: explicit type arguments, also those of a method reference, the
+  type before `::`, and type arguments in an array component type, a wildcard bound, a cast, or an
+  enclosing type. For `class Box<T extends @NonNull Object>`, `Outer<Box<@Nullable String>>.Inner`
+  is an error.
+- Captured wildcards are compared like other type variables. For a captured type variable `CAP`, a
+  `Box<@Nullable CAP>` is not a `Box<CAP>`. A primitive value that is assigned to a captured type
+  variable is checked against its lower bound, as in `l.add(u)` for a
+  `List<? super @Signed Integer>` and an `@Unsigned int u`.
+- For `B extends @Nullable Object` and `interface Box<T extends @Nullable Named>`, the value of
+  `b.get()` for a `Box<? extends B> b` is nullable. In the Fenum and Signedness Checkers, a local
+  variable to which such a value is assigned can lose its qualifier, which can give false errors.
+- An override whose receiver annotates a type argument that the supertype fixes with another
+  qualifier, as in `void poke(ListC<@NonNull X> this)` in `class ListC<X> extends Base<@NonNull X>`,
+  is an `override.receiver.invalid` error.
+- The type of `this` in an initializer, and of `Outer.this`, keeps the annotations in the bounds of
+  the type parameters, as `@Nullable E` in `F extends @Nullable E`.
+- The least upper bound of `@Nullable T` and `T` is `@Nullable T`, also if the type is inferred for
+  a `var` variable.
+
+No longer reported:
+
+- An annotation on a use of a type variable in a bound, such as `@Nullable T` in
+  `U extends Pair<T, @Nullable T>` or in `T extends Comparable<@Nullable T>`, applies to that use
+  only. This also reports errors that were missed.
+- False errors, and missed ones, for an inner class instance creation through a type variable, as in
+  `u.new Inner().new Deeper()`. Code that javac accepts only with an unchecked conversion can get
+  new errors. Creations with a class body are not handled yet.
+- False errors for the members of an inner class that extends its own outer class.
+- A wildcard whose capture is within the bound of its type parameter is no longer reported as
+  outside of it, for a type parameter that is bounded by another one.
+- False `invalid.annotation.location.bytecode` warnings for a raw use of a type that has a
+  superinterface with an annotation in a wildcard bound, as in
+  `Iterable<List<? extends @Nullable E>>`.
+- A field type that is read from a class file is the declared type. Checkers that use a viewpoint
+  adapter stored an adapted type, which could give false `type.invalid.conflicting.annos` errors.
+
+#### Variables declared using `var`, records, patterns, and multi-catch
+
+Newly reported:
+
+- A `var` variable has the type that its initializer has when the dataflow analysis first computes
+  it, independent of `-AatfDoNotCache`. If the initializer has a captured type, the variable has the
+  upper bound of the capture. Unsafe assignments to the variable were accepted.
+- A `var` variable without an initializer, as in `for (var x : list)` or `o instanceof Box(var x)`,
+  has the type arguments of the type that it is computed from.
+- If a pattern in a record pattern matches every value of the record component, as `var o` does, its
+  variable has the qualifiers of the component in every checker, unless a qualifier is written on
+  the pattern. An explicit type, as in `Box(List<String> l)`, is checked against that of the
+  component. An assignment to the variable, including `n--`, is checked against the qualifier of the
+  component; write the top qualifier on the pattern to avoid that. This also removes false errors in
+  the Signedness and Fenum Checkers.
+- The type arguments of a record pattern get their qualifiers from the matched value. For a
+  `Box<@Nullable String>`, the variable `s` in `case Box<String>(String s)` is `@Nullable`.
+- An annotation on a record component that names another component is adapted to a record pattern.
+  For `record R(Map<String, String> map, @KeyFor("map") String key)` and `R(var m, var k)`, the type
+  of `k` is `@KeyFor("m") String`. It cannot be expressed if the pattern binds no variable to the
+  component, if that variable is reassigned, or if the record declares the accessor explicitly or
+  comes from a class file.
+- A test such as `o instanceof @Nullable Comparable<T>` is checked for `instanceof.unsafe`, and an
+  annotation on a parameterized type in the bound of an intersection type gets the
+  `explicit.annotation.ignored` warning.
+- A multi-catch exception parameter is checked with the types of all alternatives, including their
+  type arguments and qualifiers. A qualifier written on the parameter, as in
+  `catch (@Untainted E1 | E2 e)`, applies to its uses; it was ignored. A call such as `e.iterator()`
+  is a `method.invocation.invalid` error if the receiver type is incompatible with one of the
+  alternatives.
+
+No longer reported:
+
+- The variable of a record pattern whose component type is bounded by a type variable `U` has the
+  type `U` rather than `@Nullable U`.
+
+#### Messages
+
+- A message prints the qualifier of a type variable use, as in `@Nullable T`, and prints the bounds
+  only if the types would otherwise look the same. An error for a `@Nullable T` that is used as a
+  `T` has a note that explains the difference. The manual explains when to write `@Nullable T`, in
+  the FAQ "Why do I need `@Nullable T` when the bound of `T` is already `@Nullable`?". With
+  `-AprintVerboseGenerics`, a qualified type variable use prints with its qualifier and its bounds.
+- An error in type argument inference says if a type in the unsatisfiable constraint is the declared
+  bound of a type parameter or an instantiation of it, as in
+  `@NonNull String is an instantiation of K, the declared bound of V from m(keys, values)`. If two
+  qualifiers of a type parameter conflict, the error names the type parameter.
+- An invalid type is reported once instead of once per check that looks at it, and
+  `interned.object.creation` once for an object creation that is the value of an assignment,
+  argument, or `return`.
+- If a checker and its subcheckers issue the same message at the same position, it is printed once,
+  except with `-Anomsgtext`. For example, the Nullness Checker printed each
+  `type.anno.before.modifier` warning three times.
+- A Java expression in a message has the parentheses that it needs.
+- With `-Adetailedmsgtext`, each argument of a message is on one line, with ` / ` between its lines,
+  and a note is part of the human-readable message only.
+
+#### Stub files, annotation processing, and Gradle daemons
+
+- A stub file can contain a class with an `extends` or `implements` clause that is also compiled
+  from source. The whole stub file was ignored with a `Parse problem` warning.
+- An ajava file for a record that has an initializer block is no longer ignored.
+- If an annotation processor that runs before a checker, such as Lombok, claims all annotations of
+  the first round, the checker now checks the classes of that round on JDK 9 and later. It reported
+  nothing for them.
+- An earlier compilation in the same JVM no longer suppresses warnings about a stub file, and no
+  longer adds its `-Aunits` and `-AunitsDirs` units to a later one.
+
+#### Crashes fixed
+
+Type argument inference no longer crashes for:
+
+- nested `Collectors`, such as `groupingBy(e -> e, groupingBy(it -> it))`, and a lambda that returns
+  a type with a wildcard, such as `stream.map(x -> Collectors.toList())`
+- captured wildcards, such as the capture of `? super Integer`, or `? extends V` nested in the type
+  of an argument
+- a diamond or generic call that is a constructor argument, the right-hand side of a compound
+  assignment, a result of a switch expression, or an argument of a call on a raw type. The
+  Initialization Checker also finds more objects that are under initialization, as in
+  `new Baz<>(new Bar<>(this))` and `new Qux(b ? this : x)`.
+- a lambda whose functional interface throws a type variable. The thrown exceptions are inferred as
+  in javac.
+- unchecked method invocations, and expressions that javac considers raw
+- method references with a raw type, an array type, or a wildcard type before `::`, such as
+  `Arg::getClass`, `int[]::clone`, and `FB<?>::top`, and method references to varargs methods
+- lambda parameters whose type is an inherited member class, and calls whose receiver has a union or
+  intersection type
+- the least upper bound of types such as `List<? extends Elem>` and `List<? super Elem>`
+
+The checkers no longer crash for:
+
+- recursive bounds with `-AusePermissiveDefaultsForUncheckedCode`, nested wildcards with
+  interdependent bounds, and values whose type is the capture of `? extends B`
+- an enhanced `for` loop over a value of an intersection type, and union types from a multi-catch
+- inner classes that are created through a type variable or named through a class that inherits
+  them, and conditional expressions with such operands
+- conflicting annotations on an anonymous class, a qualifier on a pattern variable that is not
+  permitted there, and a negated literal in an annotation, such as `offset = "-'a'"`
+- `m.keySet()` if the type of `m` is a type variable that is bounded by a map
+- assignments to an array element whose type has a wildcard with a type variable as bound
+- the Value, Index, Signedness, and SameLen Checkers on operands whose type is a type variable, on
+  an `@IntRange` whose `from` is greater than its `to`, on a Value annotation that does not fit the
+  Java type, and on sums of an index and a `char` or floating-point literal
+- the Signedness Checker on a `char` literal as shift amount or mask, and on a shift that is cast to
+  a floating-point type
+- the GUI Effect Checker on lambdas that are variable-arity arguments or in initializer blocks, and
+  the Aliasing Checker on `var` variables with a captured type and on varargs calls in a `@Unique`
+  constructor
+- the Initialized Fields Checker on a class that is compiled after a class it instantiates
+- concurrent compilations in one JVM, as in a Gradle daemon, and `-AatfDoNotCache` with the Resource
+  Leak Checker or a checker that uses a viewpoint adapter
+
+### Implementation details
+
+#### Changes that can affect checkers outside this repository
+
+- A `ThisReference` equals another only if both are the `this` of the same class. A checker that
+  compares a `JavaExpression` for a tree with the expressions in a store must pass the type of the
+  innermost class that encloses the tree to the new overloads
+  `JavaExpression.fromTree(ExpressionTree, TypeMirror)`,
+  `atMethodInvocation(MethodInvocationTree, TypeMirror)`, or
+  `atConstructorInvocation(NewClassTree, TypeMirror)`.
+- A `FieldAccess` through `super` equals one through the `this` of the class in which `super` is
+  used, which the `SuperReference` constructor takes. A `MethodCall` through `super` does so only if
+  both invoke the same implementation.
+- An expression that viewpoint adaptation cannot express is an `Unknown` for which the new method
+  `Unknown.hasOriginalExpression` returns false. `DependentTypesHelper` turns it into an error,
+  which the new methods `checkMethodInvocationForInexpressibleExpressions` and
+  `checkFieldAccessForInexpressibleExpressions` report. `ErrorAnnoReplacer` no longer replaces such
+  an annotation.
+- `JavaExpression.atFieldAccess` takes the accessed field as an additional argument.
+- A new overload of `ViewpointAdaptJavaExpression.viewpointAdapt` takes the class whose member's
+  declaration the adapted expression belongs to.
+- `BaseTypeVisitor#validateTypeOf` validates the type of a tree at most once per compilation unit. A
+  checker that reports additional errors when validating a type should override the new method
+  `BaseTypeVisitor#validateTypeOfUncached` instead, which must not depend on the visitor's current
+  path.
+- The operands of a `SwitchExpressionNode` are the nodes of the result expressions, which its
+  constructor takes, and the synthetic variable to which they are assigned.
+- In the control flow graph, the guard of a `case` follows the `CaseNode`, which tests only the
+  labels; the new method `CaseNode.setGuard` sets the guard. If the last case of an exhaustive
+  switch has a guard that is not the constant `true`, a node that throws a `MatchException` follows
+  it.
+- `CFAbstractTransfer.visitMarker` gives a `MarkerNode` no value.
+- `TreePathUtil.getContextForPolyExpression` returns null for the right-hand operand of a compound
+  assignment.
+- `AnnotatedArrayType#getErased` erases the underlying type together with the component type, and
+  `AnnotatedIntersectionType#getErased` returns the erasure of the first bound, as JLS 4.6
+  specifies.
+- `NumberUtils.castNumbers` returns null instead of throwing an exception if the type is not
+  numeric, and `NumberUtils.castRange` returns the given range.
+- `TypeArgumentMapper` follows type parameters through more than one supertype, as documented.
+
+#### Removed and deprecated
+
+- Removed `AnnotatedTypeMirror.EQUALITY_COMPARER`, `AnnotatedTypeMirror.HASHCODE_VISITOR`, and
+  `AsSuperVisitor#sameAnnotatedTypeFactory`. Each type factory has its own visitors; the new method
+  `AsSuperVisitor.of` returns the visitor of a type factory.
+- Removed `AnnotatedTypeFactory#getEnclosingSubType`. For the type of `Outer.super`, use
+  `AnnotatedTypeFactory#getEnclosingType` with the class `Outer`; for the innermost enclosing type
+  that is a subtype of a class, use `AnnotatedTypes#innermostEnclosingSubtype`.
+- Removed `AnnotatedTypeFactory#order`.
+- Removed the `TestUtilities` constants `IS_AT_LEAST_N_JVM` and `IS_AT_MOST_N_JVM`; compare
+  `SystemUtil.jreVersion` with N instead.
+- Deprecated `TypesUtils.areSameDeclaredTypes`, which compares the strings of the types. Use
+  `Types#isSameType`, or `TypesUtils.areSameRawDeclaredType` if type arguments do not matter.
+
+#### New methods
+
+- `AbstractAnalysis#postNodeValueChange` is called when the value of a node changes.
+  `ForwardAnalysisImpl` uses it to analyze again the nodes in other blocks that depend on the node.
+- `AnnotatedTypes.leastUpperBound(AnnotatedTypeFactory, AnnotatedUnionType)` returns the least upper
+  bound of the alternatives, and `AnnotatedIntersectionType#restrictBounds` sets the primary
+  annotations and restricts the bounds to them.
+- `AnnotatedTypeFactory#getFrozenAnnotatedType(Element)` returns the frozen type of an element,
+  without a deep copy if it is cached.
+- `QualifierPolymorphism#resolve(MemberReferenceTree, AnnotatedExecutableType,
+  AnnotatedExecutableType)` uses the annotations written on the constructed type of a constructor
+  reference, which `AnnotatedTypeFactory#getExplicitConstructorReferenceAnnos` returns. By default,
+  it calls the existing two-argument overload.
+- `BaseTypeVisitor#skipMethodReferenceReceiverSubtypeCheck` is the counterpart of
+  `skipReceiverSubtypeCheck` for the receiver of a method reference.
+- `SourceChecker#shouldReportMessages`: a checker that returns false drops the messages that it
+  reports.
+- `DiagMessage#withNote` adds a note to a diagnostic, on a line of its own after the message text.
+- `Resolver#findMethod` has an overload that can also find a method that is applicable by
+  variable-arity invocation, and one with an additional parameter for the accessing class, which
+  determines the accessible methods.
+- `ElementUtils`: `isMemberOf`, `getRecordAccessor`, `findClassWithMember`, and
+  `getEnclosedElementsByName`.
+- `TreeUtils`: `getOutermostAnnotatedTypeTree`, `getEnclosingExpression`, `getResultExpressions`,
+  `containsInnerClassNamedThroughSubclass`, and `MemberReferenceKind.hasExpressionQualifier`.
+  `TreePathUtil`: `pathToSwitchExpressionOfResult`. `ElementAnnotationApplier`:
+  `containsInnerClassNamedThroughSubclass`.
+- `TypesUtils.hasTypeArguments` returns true if a declared, intersection, or union type has type
+  arguments.
+
+#### Tests and artifacts
+
+- The test harness accepts `@below-javaN-jdk-skip-test` and `@above-javaN-jdk-skip-test` for every
+  JDK version N.
+- The shaded dataflow artifacts bundle only the dependency classes that they use, and the
+  `framework` sources jar no longer contains the annotated JDK. The Javadoc jars of `framework-all`,
+  `checker-qual-android`, and the shaded dataflow artifacts, and the sources jars of the latter,
+  contain a README that names the artifact with that documentation.
+
+### Closed issues
+
+eisop#2292, eisop#2310, eisop#2318, eisop#2390, eisop#2392, eisop#2393, eisop#2394, eisop#2395,
+eisop#2396, eisop#2397, eisop#2398, eisop#2420, eisop#2446, eisop#2524, eisop#2552, eisop#2555,
+eisop#2635, eisop#2691, eisop#2692, eisop#2693, eisop#2695, eisop#2708, eisop#2720, eisop#2721,
+eisop#2722, eisop#2724, eisop#2725, eisop#2730, eisop#2733, eisop#2735, eisop#2736, eisop#2737,
+eisop#2738, eisop#2743, eisop#2745, eisop#2746, eisop#2748, eisop#2749, eisop#2751, eisop#2754,
+eisop#2755, eisop#2756, eisop#2757, eisop#2758, eisop#2762, eisop#2765, eisop#2768, eisop#2771,
+eisop#2772, eisop#2775, eisop#2776, eisop#2780, eisop#2789, eisop#2790, eisop#2791, eisop#2801,
+eisop#2804, eisop#2805, eisop#2806, eisop#2807, eisop#2813, eisop#2814, eisop#2815, eisop#2816,
+eisop#2817, eisop#2818, eisop#2820, eisop#2821, eisop#2822, eisop#2823, eisop#2826, eisop#2827,
+eisop#2828, eisop#2830, eisop#2833, eisop#2835, eisop#2837, eisop#2844, eisop#2849, eisop#2852,
+eisop#2853, eisop#2860, eisop#2863, eisop#2864, eisop#2870, eisop#2871, eisop#2873, eisop#2874,
+eisop#2875, eisop#2877, eisop#2893, eisop#2894, eisop#2896, eisop#2900, eisop#2903, eisop#2904,
+eisop#2905, eisop#2907, eisop#2910, eisop#2911, eisop#2913, eisop#2915, eisop#2916, eisop#2918,
+eisop#2921, eisop#2922, eisop#2939, eisop#2940, eisop#2941, eisop#2942, eisop#2943, eisop#2945,
+eisop#2968, eisop#2974, eisop#2981, eisop#2984, eisop#2988, eisop#3002, eisop#3003, eisop#3012,
+eisop#3015, eisop#3017, eisop#3019, eisop#3021, eisop#3023, eisop#3024, eisop#3025, eisop#3026,
+eisop#3037, eisop#3038, eisop#3039, eisop#3040, eisop#3042, eisop#3045, eisop#3047, eisop#3053,
+eisop#3065, eisop#3068, eisop#3069, eisop#3070, eisop#3071, eisop#3073, eisop#3074, eisop#3075,
+eisop#3081, eisop#3093, eisop#3095, eisop#3096, eisop#3097, eisop#3098, eisop#3099, eisop#3100,
+eisop#3102, eisop#3106, eisop#3109, eisop#3114, eisop#3119, eisop#3123, eisop#3124, eisop#3126,
+eisop#3135, eisop#3138, eisop#3144, eisop#3161, eisop#3167, eisop#3171, eisop#3173, eisop#3177,
+eisop#3179, eisop#3183, eisop#3186, eisop#3189, eisop#3191, eisop#3196, eisop#3203, eisop#3232,
+eisop#3233, eisop#3239.
+
 ## Version 3.55.1-eisop1 (November 24, 2026)
 
 ### User-visible changes
@@ -771,185 +1338,29 @@ Other improvements and bug fixes:
 
 ### Closed issues
 
-eisop#104,
-eisop#228,
-eisop#386,
-eisop#412,
-eisop#433,
-eisop#470,
-eisop#622,
-eisop#627,
-eisop#719,
-eisop#720,
-eisop#737,
-eisop#771,
-eisop#778,
-eisop#786,
-eisop#792,
-eisop#833,
-eisop#849,
-eisop#863,
-eisop#949,
-eisop#1011,
-eisop#1015,
-eisop#1059,
-eisop#1060,
-eisop#1074,
-eisop#1077,
-eisop#1107,
-eisop#1198,
-eisop#1217,
-eisop#1243,
-eisop#1244,
-eisop#1291,
-eisop#1292,
-eisop#1299,
-eisop#1315,
-eisop#1359,
-eisop#1481,
-eisop#1542,
-eisop#1564,
-eisop#1592,
-eisop#1637,
-eisop#1642,
-eisop#1653,
-eisop#1678,
-eisop#1735,
-eisop#1801,
-eisop#1818,
-eisop#1819,
-eisop#1861,
-eisop#1862,
-eisop#1863,
-eisop#1865,
-eisop#1887,
-eisop#1926,
-eisop#1958,
-eisop#1965,
-eisop#1971,
-eisop#1983,
-eisop#1986,
-eisop#1987,
-eisop#1990,
-eisop#1991,
-eisop#2009,
-eisop#2011,
-eisop#2020,
-eisop#2021,
-eisop#2029,
-eisop#2032,
-eisop#2034,
-eisop#2036,
-eisop#2037,
-eisop#2047,
-eisop#2048,
-eisop#2050,
-eisop#2051,
-eisop#2052,
-eisop#2056,
-eisop#2059,
-eisop#2061,
-eisop#2064,
-eisop#2072,
-eisop#2074,
-eisop#2076,
-eisop#2081,
-eisop#2083,
-eisop#2084,
-eisop#2086,
-eisop#2089,
-eisop#2091,
-eisop#2094,
-eisop#2098,
-eisop#2100,
-eisop#2104,
-eisop#2105,
-eisop#2106,
-eisop#2107,
-eisop#2114,
-eisop#2115,
-eisop#2135,
-eisop#2140,
-eisop#2146,
-eisop#2155,
-eisop#2156,
-eisop#2158,
-eisop#2159,
-eisop#2160,
-eisop#2163,
-eisop#2164,
-eisop#2179,
-eisop#2187,
-eisop#2224,
-eisop#2258,
-eisop#2259,
-eisop#2260,
-eisop#2261,
-eisop#2266,
-eisop#2267,
-eisop#2271,
-eisop#2287,
-eisop#2288,
-eisop#2290,
-eisop#2323,
-eisop#2324,
-eisop#2326,
-eisop#2329,
-eisop#2330,
-eisop#2332,
-eisop#2334,
-eisop#2335,
-eisop#2336,
-eisop#2337,
-eisop#2343,
-eisop#2344,
-eisop#2348,
-eisop#2349,
-eisop#2354,
-eisop#2355,
-eisop#2356,
-eisop#2357,
-eisop#2358,
-eisop#2366,
-eisop#2372,
-eisop#2389,
-eisop#2391,
-eisop#2404,
-eisop#2411,
-eisop#2418,
-eisop#2461,
-eisop#2478,
-eisop#2479,
-eisop#2485,
-eisop#2490,
-eisop#2491,
-eisop#2499,
-eisop#2574,
-eisop#2582,
-eisop#2590,
-eisop#2591,
-eisop#2592,
-eisop#2593,
-eisop#2594,
-eisop#2601,
-eisop#2602,
-eisop#2603,
-eisop#2612,
-eisop#2623,
-eisop#2625,
-eisop#2633,
-eisop#2640,
-eisop#2641,
-eisop#2642,
-eisop#2651,
-eisop#2655,
-eisop#2662,
-typetools#399,
-typetools#602,
-typetools#2816,
-typetools#3203,
-typetools#6291,
-typetools#8055.
+eisop#104, eisop#228, eisop#386, eisop#412, eisop#433, eisop#470, eisop#622, eisop#627, eisop#719,
+eisop#720, eisop#737, eisop#771, eisop#778, eisop#786, eisop#792, eisop#833, eisop#849, eisop#863,
+eisop#949, eisop#1011, eisop#1015, eisop#1059, eisop#1060, eisop#1074, eisop#1077, eisop#1107,
+eisop#1198, eisop#1217, eisop#1243, eisop#1244, eisop#1291, eisop#1292, eisop#1299, eisop#1315,
+eisop#1359, eisop#1481, eisop#1542, eisop#1564, eisop#1592, eisop#1637, eisop#1642, eisop#1653,
+eisop#1678, eisop#1735, eisop#1801, eisop#1818, eisop#1819, eisop#1861, eisop#1862, eisop#1863,
+eisop#1865, eisop#1887, eisop#1926, eisop#1958, eisop#1965, eisop#1971, eisop#1983, eisop#1986,
+eisop#1987, eisop#1990, eisop#1991, eisop#2009, eisop#2011, eisop#2020, eisop#2021, eisop#2029,
+eisop#2032, eisop#2034, eisop#2036, eisop#2037, eisop#2047, eisop#2048, eisop#2050, eisop#2051,
+eisop#2052, eisop#2056, eisop#2059, eisop#2061, eisop#2064, eisop#2072, eisop#2074, eisop#2076,
+eisop#2081, eisop#2083, eisop#2084, eisop#2086, eisop#2089, eisop#2091, eisop#2094, eisop#2098,
+eisop#2100, eisop#2104, eisop#2105, eisop#2106, eisop#2107, eisop#2114, eisop#2115, eisop#2135,
+eisop#2140, eisop#2146, eisop#2155, eisop#2156, eisop#2158, eisop#2159, eisop#2160, eisop#2163,
+eisop#2164, eisop#2179, eisop#2187, eisop#2224, eisop#2258, eisop#2259, eisop#2260, eisop#2261,
+eisop#2266, eisop#2267, eisop#2271, eisop#2287, eisop#2288, eisop#2290, eisop#2294, eisop#2323,
+eisop#2324, eisop#2326, eisop#2329, eisop#2330, eisop#2332, eisop#2334, eisop#2335, eisop#2336,
+eisop#2337, eisop#2343, eisop#2344, eisop#2348, eisop#2349, eisop#2354, eisop#2355, eisop#2356,
+eisop#2357, eisop#2358, eisop#2366, eisop#2372, eisop#2389, eisop#2391, eisop#2404, eisop#2411,
+eisop#2418, eisop#2461, eisop#2478, eisop#2479, eisop#2485, eisop#2490, eisop#2491, eisop#2499,
+eisop#2574, eisop#2582, eisop#2590, eisop#2591, eisop#2592, eisop#2593, eisop#2594, eisop#2601,
+eisop#2602, eisop#2603, eisop#2612, eisop#2623, eisop#2625, eisop#2633, eisop#2640, eisop#2641,
+eisop#2642, eisop#2651, eisop#2655, eisop#2662, typetools#399, typetools#602, typetools#2816,
+typetools#3203, typetools#6291, typetools#8055.
 
 ## Version 3.55.1 (2026-04-03)
 

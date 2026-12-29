@@ -2068,7 +2068,8 @@ implements <a href="../util/OptionConfiguration.html" title="interface in org.ch
 <h3>printStoredMessages</h3>
 <div class="member-signature"><span class="modifiers">protected</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">printStoredMessages</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/jdk.compiler/com/sun/source/tree/CompilationUnitTree.html" title="class or interface in com.sun.source.tree" class="external-link">CompilationUnitTree</a>&nbsp;unit)</span></div>
 <div class="block">Prints error messages for this checker and all subcheckers such that the errors are ordered
- by line and column number and then by checker. (See <a href="SourceChecker.CheckerMessage.html#compareTo(org.checkerframework.framework.source.SourceChecker.CheckerMessage)"><code>SourceChecker.CheckerMessage.compareTo(CheckerMessage)</code></a> for more precise order.)</div>
+ by line and column number and then by checker. (See <a href="SourceChecker.CheckerMessage.html#compareTo(org.checkerframework.framework.source.SourceChecker.CheckerMessage)"><code>SourceChecker.CheckerMessage.compareTo(CheckerMessage)</code></a> for more precise order.) If several checkers issue
+ the same message at the same position, it is printed once, except with <code>-Anomsgtext</code>.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
 <dd><code>unit</code> - current compilation unit</dd>
