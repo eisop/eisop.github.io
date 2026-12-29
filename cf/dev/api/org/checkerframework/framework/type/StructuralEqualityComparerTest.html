@@ -92,10 +92,17 @@ loadScripts(document, 'script');</script>
 <hr>
 <div class="type-signature"><span class="modifiers">public class </span><span class="element-name type-name-label">StructuralEqualityComparerTest</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
-<div class="block">Tests <a href="StructuralEqualityComparer.html" title="class in org.checkerframework.framework.type"><code>StructuralEqualityComparer</code></a> on the null type, which is the lower bound of a type
- variable or wildcard without one: such a bound differs from any other lower bound in both operand
- orders, for wildcards and for captured type variables, and two null types are equal if their
- qualifiers are. Each comparison uses a fresh history, so that no cached result decides it.</div>
+<div class="block">Tests <a href="StructuralEqualityComparer.html" title="class in org.checkerframework.framework.type"><code>StructuralEqualityComparer</code></a> on the null type and on union types. Each comparison
+ uses a fresh history, so that no cached result decides it.
+
+ <p>The null type is the lower bound of a type variable or wildcard without one: such a bound
+ differs from any other lower bound in both operand orders, for wildcards and for captured type
+ variables, and two null types are equal if their qualifiers are.
+
+ <p>The alternatives of two union types are compared by class. All union types in these tests,
+ except in <a href="#unionsWithDifferentPrimaryAnnotationsDiffer()"><code>unionsWithDifferentPrimaryAnnotationsDiffer()</code></a>, have the same primary annotation,
+ so that the alternatives decide the result. Two further tests check that the alternatives of a
+ union type follow its primary annotation.</div>
 </section>
 <section class="summary">
 <ul class="summary-list">
@@ -123,11 +130,32 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-first">Modifier and Type</div>
 <div class="table-header col-second">Method</div>
 <div class="table-header col-last">Description</div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#createFactory()" class="member-name-link">createFactory</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#additionalAlternativeWithOtherAnnotationDiffers()" class="member-name-link">additionalAlternativeWithOtherAnnotationDiffers</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">An additional alternative with another qualifier than the other type matters.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#additionalAlternativeWithPrimaryAnnotationIsEqual()" class="member-name-link">additionalAlternativeWithPrimaryAnnotationIsEqual</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">An additional alternative with the primary annotation of the other type does not matter.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#asSuperOfUnionKeepsAlternatives()" class="member-name-link">asSuperOfUnionKeepsAlternatives</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Viewing a union type as a supertype gives the least upper bound of the qualifiers of its
+ alternatives, and does not change the union type.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code>static void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4"><code><a href="#createFactory()" class="member-name-link">createFactory</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab1 method-summary-table-tab4">
 <div class="block">Runs a checker on <code>SOURCE</code> so that its type factory can create the types of its
  fields.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#lazyAlternativesHavePrimaryAnnotation()" class="member-name-link">lazyAlternativesHavePrimaryAnnotation</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Alternatives that are created after the union type was annotated have its annotation.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
 <div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#nullTypesCompareQualifiers()" class="member-name-link">nullTypesCompareQualifiers</a>()</code></div>
@@ -140,29 +168,65 @@ loadScripts(document, 'script');</script>
 <div class="block">A combination of kinds that is not handled, other than with the null type, is a bug.</div>
 </div>
 <div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#superCaptureDiffersFromUnboundedCapture()" class="member-name-link">superCaptureDiffersFromUnboundedCapture</a>()</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#reorderedUnionsAreEqual()" class="member-name-link">reorderedUnionsAreEqual</a>()</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">The order of the alternatives does not matter.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#sameUnionsAreEqual()" class="member-name-link">sameUnionsAreEqual</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Two union types with the same alternatives and qualifiers are equal.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#shallowCopyOfUnionHasOwnAlternatives()" class="member-name-link">shallowCopyOfUnionHasOwnAlternatives</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">A shallow copy of a union type does not share the annotations of the alternatives.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#superCaptureDiffersFromUnboundedCapture()" class="member-name-link">superCaptureDiffersFromUnboundedCapture</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">The capture of a <code>? super</code> wildcard differs from one without a lower bound.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#superWildcardDiffersFromUnboundedWildcard()" class="member-name-link">superWildcardDiffersFromUnboundedWildcard</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#superWildcardDiffersFromUnboundedWildcard()" class="member-name-link">superWildcardDiffersFromUnboundedWildcard</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">A <code>? super</code> wildcard differs from a wildcard without a lower bound.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#unboundedCaptureDiffersFromSuperCapture()" class="member-name-link">unboundedCaptureDiffersFromSuperCapture</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#unboundedCaptureDiffersFromSuperCapture()" class="member-name-link">unboundedCaptureDiffersFromSuperCapture</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">The capture of a wildcard without a lower bound differs from that of a <code>? super</code>.</div>
 </div>
-<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#unboundedWildcardDiffersFromSuperWildcard()" class="member-name-link">unboundedWildcardDiffersFromSuperWildcard</a>()</code></div>
-<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#unboundedWildcardDiffersFromSuperWildcard()" class="member-name-link">unboundedWildcardDiffersFromSuperWildcard</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">A wildcard without a lower bound differs from a <code>? super</code> wildcard.</div>
 </div>
-<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
-<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#unboundedWildcardsAreEqual()" class="member-name-link">unboundedWildcardsAreEqual</a>()</code></div>
-<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#unboundedWildcardsAreEqual()" class="member-name-link">unboundedWildcardsAreEqual</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Two wildcards without a lower bound are equal.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#unionAnnotationsApplyToAlternatives()" class="member-name-link">unionAnnotationsApplyToAlternatives</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Changing the primary annotation of a union type changes the annotations of its alternatives,
+ also if they differ from the primary annotation.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#unionsWithDifferentPrimaryAnnotationsDiffer()" class="member-name-link">unionsWithDifferentPrimaryAnnotationsDiffer</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Two union types with different primary annotations differ.</div>
+</div>
+<div class="col-first odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#unionsWithSwappedQualifiersDiffer()" class="member-name-link">unionsWithSwappedQualifiersDiffer</a>()</code></div>
+<div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">The qualifiers are compared by class, not as a collection.</div>
+</div>
+<div class="col-first even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code>void</code></div>
+<div class="col-second even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4"><code><a href="#unmatchedAlternativesOnBothSides()" class="member-name-link">unmatchedAlternativesOnBothSides</a>()</code></div>
+<div class="col-last even-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
+<div class="block">Each type can have an alternative that the other does not have.</div>
 </div>
 </div>
 </div>
@@ -255,6 +319,86 @@ loadScripts(document, 'script');</script>
 <h3>otherKindCombinationsThrow</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">otherKindCombinationsThrow</span>()</div>
 <div class="block">A combination of kinds that is not handled, other than with the null type, is a bug.</div>
+</section>
+</li>
+<li>
+<section class="detail" id="sameUnionsAreEqual()">
+<h3>sameUnionsAreEqual</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">sameUnionsAreEqual</span>()</div>
+<div class="block">Two union types with the same alternatives and qualifiers are equal.</div>
+</section>
+</li>
+<li>
+<section class="detail" id="reorderedUnionsAreEqual()">
+<h3>reorderedUnionsAreEqual</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">reorderedUnionsAreEqual</span>()</div>
+<div class="block">The order of the alternatives does not matter.</div>
+</section>
+</li>
+<li>
+<section class="detail" id="unionsWithSwappedQualifiersDiffer()">
+<h3>unionsWithSwappedQualifiersDiffer</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">unionsWithSwappedQualifiersDiffer</span>()</div>
+<div class="block">The qualifiers are compared by class, not as a collection.</div>
+</section>
+</li>
+<li>
+<section class="detail" id="additionalAlternativeWithPrimaryAnnotationIsEqual()">
+<h3>additionalAlternativeWithPrimaryAnnotationIsEqual</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">additionalAlternativeWithPrimaryAnnotationIsEqual</span>()</div>
+<div class="block">An additional alternative with the primary annotation of the other type does not matter.</div>
+</section>
+</li>
+<li>
+<section class="detail" id="additionalAlternativeWithOtherAnnotationDiffers()">
+<h3>additionalAlternativeWithOtherAnnotationDiffers</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">additionalAlternativeWithOtherAnnotationDiffers</span>()</div>
+<div class="block">An additional alternative with another qualifier than the other type matters.</div>
+</section>
+</li>
+<li>
+<section class="detail" id="unmatchedAlternativesOnBothSides()">
+<h3>unmatchedAlternativesOnBothSides</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">unmatchedAlternativesOnBothSides</span>()</div>
+<div class="block">Each type can have an alternative that the other does not have.</div>
+</section>
+</li>
+<li>
+<section class="detail" id="unionsWithDifferentPrimaryAnnotationsDiffer()">
+<h3>unionsWithDifferentPrimaryAnnotationsDiffer</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">unionsWithDifferentPrimaryAnnotationsDiffer</span>()</div>
+<div class="block">Two union types with different primary annotations differ.</div>
+</section>
+</li>
+<li>
+<section class="detail" id="unionAnnotationsApplyToAlternatives()">
+<h3>unionAnnotationsApplyToAlternatives</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">unionAnnotationsApplyToAlternatives</span>()</div>
+<div class="block">Changing the primary annotation of a union type changes the annotations of its alternatives,
+ also if they differ from the primary annotation. Adding one only applies to an alternative
+ without an annotation.</div>
+</section>
+</li>
+<li>
+<section class="detail" id="shallowCopyOfUnionHasOwnAlternatives()">
+<h3>shallowCopyOfUnionHasOwnAlternatives</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">shallowCopyOfUnionHasOwnAlternatives</span>()</div>
+<div class="block">A shallow copy of a union type does not share the annotations of the alternatives.</div>
+</section>
+</li>
+<li>
+<section class="detail" id="lazyAlternativesHavePrimaryAnnotation()">
+<h3>lazyAlternativesHavePrimaryAnnotation</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">lazyAlternativesHavePrimaryAnnotation</span>()</div>
+<div class="block">Alternatives that are created after the union type was annotated have its annotation.</div>
+</section>
+</li>
+<li>
+<section class="detail" id="asSuperOfUnionKeepsAlternatives()">
+<h3>asSuperOfUnionKeepsAlternatives</h3>
+<div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type">void</span>&nbsp;<span class="element-name">asSuperOfUnionKeepsAlternatives</span>()</div>
+<div class="block">Viewing a union type as a supertype gives the least upper bound of the qualifiers of its
+ alternatives, and does not change the union type.</div>
 </section>
 </li>
 </ul>

@@ -3,6 +3,7 @@ cfgconstruction
 com.google.errorprone.annotations
 constantpropagation
 livevar
+operandrevisit
 org.checkerframework.afu.annotator
 org.checkerframework.afu.annotator.find
 org.checkerframework.afu.annotator.scanner

@@ -161,7 +161,9 @@ loadScripts(document, 'script');</script>
 <div class="table-header col-last">Description</div>
 <div class="col-constructor-name even-row-color"><code><a href="#%3Cinit%3E(org.checkerframework.framework.type.AnnotatedTypeFactory,org.checkerframework.checker.nullness.KeyForPropagator)" class="member-name-link">KeyForPropagationTreeAnnotator</a><wbr>(<a href="../../framework/type/AnnotatedTypeFactory.html" title="class in org.checkerframework.framework.type">AnnotatedTypeFactory</a>&nbsp;atypeFactory,
  <a href="KeyForPropagator.html" title="class in org.checkerframework.checker.nullness">KeyForPropagator</a>&nbsp;propagationTreeAnnotator)</code></div>
-<div class="col-last even-row-color">&nbsp;</div>
+<div class="col-last even-row-color">
+<div class="block">Creates a KeyForPropagationTreeAnnotator.</div>
+</div>
 </div>
 </section>
 </li>
@@ -199,7 +201,8 @@ loadScripts(document, 'script');</script>
  <a href="../../framework/type/AnnotatedTypeMirror.html" title="class in org.checkerframework.framework.type">AnnotatedTypeMirror</a>&nbsp;type)</code></div>
 <div class="col-last odd-row-color method-summary-table method-summary-table-tab2 method-summary-table-tab4">
 <div class="block">Transfers annotations on type arguments from the initializer to the variableTree, if the
- initializer is a call to java.util.Map.keySet.</div>
+ initializer is a call to java.util.Map.keySet and the class of the variable is that of the
+ initializer or a direct supertype of it.</div>
 </div>
 </div>
 </div>
@@ -229,6 +232,12 @@ loadScripts(document, 'script');</script>
 <h3>KeyForPropagationTreeAnnotator</h3>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="element-name">KeyForPropagationTreeAnnotator</span><wbr><span class="parameters">(<a href="../../framework/type/AnnotatedTypeFactory.html" title="class in org.checkerframework.framework.type">AnnotatedTypeFactory</a>&nbsp;atypeFactory,
  <a href="KeyForPropagator.html" title="class in org.checkerframework.checker.nullness">KeyForPropagator</a>&nbsp;propagationTreeAnnotator)</span></div>
+<div class="block">Creates a KeyForPropagationTreeAnnotator.</div>
+<dl class="notes">
+<dt>Parameters:</dt>
+<dd><code>atypeFactory</code> - the type factory</dd>
+<dd><code>propagationTreeAnnotator</code> - the propagator that copies <code>@KeyFor</code> annotations</dd>
+</dl>
 </section>
 </li>
 </ul>
@@ -256,7 +265,14 @@ loadScripts(document, 'script');</script>
 <div class="member-signature"><span class="modifiers">public</span>&nbsp;<span class="return-type"><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Void.html" title="class or interface in java.lang" class="external-link">Void</a></span>&nbsp;<span class="element-name">visitVariable</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/jdk.compiler/com/sun/source/tree/VariableTree.html" title="class or interface in com.sun.source.tree" class="external-link">VariableTree</a>&nbsp;variableTree,
  <a href="../../framework/type/AnnotatedTypeMirror.html" title="class in org.checkerframework.framework.type">AnnotatedTypeMirror</a>&nbsp;type)</span></div>
 <div class="block">Transfers annotations on type arguments from the initializer to the variableTree, if the
- initializer is a call to java.util.Map.keySet.</div>
+ initializer is a call to java.util.Map.keySet and the class of the variable is that of the
+ initializer or a direct supertype of it.
+
+ <p>This makes the initializer compatible with the declaration, but the uses of the variable
+ keep the type as written. So, if the set is mutable, a value that is not a key can be added
+ to it through the variable. The restriction to direct supertypes limits this unsoundness: it
+ covers <code>Set</code> and <code>Collection</code> for the <code>Set</code> that <code>Map.keySet</code>
+ returns.</div>
 <dl class="notes">
 <dt>Specified by:</dt>
 <dd><code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/jdk.compiler/com/sun/source/tree/TreeVisitor.html#visitVariable(com.sun.source.tree.VariableTree,P)" title="class or interface in com.sun.source.tree" class="external-link">visitVariable</a></code>&nbsp;in interface&nbsp;<code><a href="https://docs.oracle.com/en/java/javase/21/docs/api/jdk.compiler/com/sun/source/tree/TreeVisitor.html" title="class or interface in com.sun.source.tree" class="external-link">TreeVisitor</a>&lt;<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Void.html" title="class or interface in java.lang" class="external-link">Void</a>,<wbr><a href="../../framework/type/AnnotatedTypeMirror.html" title="class in org.checkerframework.framework.type">AnnotatedTypeMirror</a>&gt;</code></dd>

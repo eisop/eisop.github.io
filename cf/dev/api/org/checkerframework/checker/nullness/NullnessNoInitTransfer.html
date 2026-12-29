@@ -573,8 +573,9 @@ loadScripts(document, 'script');</script>
  <p>Provided that m is of a type that implements interface java.util.Map:
 
  <ul>
-   <li>Given a call m.get(k), if k is @KeyFor("m") and m's value type is @NonNull, then the
-       result is @NonNull in the thenStore and elseStore of the transfer result. If m's key
+   <li>Given a call m.get(k), if k is @KeyFor("m"), then the result has m's value type: it
+       is @NonNull, in the thenStore and elseStore of the transfer result, if the value type
+       is, and it is V, not @Nullable V, if the value type is a type variable V. If m's key
        type is @NonNull, k must also be non-null, because null is not a key of m.
    <li>Given a call m.containsKey(k), if m's key type is @NonNull, then k is @NonNull in the
        thenStore of the transfer result.

@@ -92,9 +92,14 @@ loadScripts(document, 'script');</script>
 <hr>
 <div class="type-signature"><span class="modifiers">public class </span><span class="element-name type-name-label">OffsetEquation</span>
 <span class="extends-implements">extends <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html" title="class or interface in java.lang" class="external-link">Object</a></span></div>
-<div class="block">An offset equation is 2 sets of Java expression strings, one set of added terms and one set of
+<div class="block">An offset equation is 2 multisets of Java expression strings, one of added terms and one of
  subtracted terms, and a single integer constant. The Java expression strings have been
  standardized and viewpoint-adapted.
+
+ <p>The terms are integers, whose types are unknown. An offset equation reorders them, so it
+ assumes that the addition of terms does not overflow, as the Index Checker does. Two expressions
+ with equal offset equations always have the same value only if all their additions are int
+ additions.
 
  <p>An OffsetEquation is mutable.</div>
 </section>
@@ -483,13 +488,15 @@ loadScripts(document, 'script');</script>
 <section class="detail" id="createOffsetFromJavaExpression(java.lang.String)">
 <h3>createOffsetFromJavaExpression</h3>
 <div class="member-signature"><span class="modifiers">public static</span>&nbsp;<span class="return-type"><a href="OffsetEquation.html" title="class in org.checkerframework.checker.index.upperbound">OffsetEquation</a></span>&nbsp;<span class="element-name">createOffsetFromJavaExpression</span><wbr><span class="parameters">(<a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link">String</a>&nbsp;expressionEquation)</span></div>
-<div class="block">Creates an offset equation from the expressionEquation. The expressionEquation may be several
- Java expressions added or subtracted from each other. The expressionEquation may also start
- with + or -. If the expressionEquation is the empty string, then the offset equation returned
- is zero.</div>
+<div class="block">Creates an offset equation from the expressionEquation. Its int and char literals that are
+ added or subtracted are combined to one int value. Other operands of additions and
+ subtractions are terms of the equation. If the expressionEquation is the empty string, then
+ the offset equation returned is zero. If it cannot be parsed, if an operand is a
+ floating-point literal, or if the sum of the literals is not an int, then the offset equation
+ returned has an error.</div>
 <dl class="notes">
 <dt>Parameters:</dt>
-<dd><code>expressionEquation</code> - a Java expression made up of sums and differences</dd>
+<dd><code>expressionEquation</code> - a Java expression</dd>
 <dt>Returns:</dt>
 <dd>an offset equation created from expressionEquation</dd>
 </dl>
@@ -523,9 +530,8 @@ loadScripts(document, 'script');</script>
  char&nbsp;op)</span></div>
 <div class="block">Creates an offset equation from the Node.
 
- <p>If node is an addition or subtracted node, then this method is called recursively on the
- left and right-hand nodes and the two equations are added/subtracted to each other depending
- on the value of op.
+ <p>If node is an addition, subtraction, or negation, then this method is called recursively
+ on its operands, which are added or subtracted depending on the value of op.
 
  <p>Otherwise the return equation is created by converting the node to a <a href="../../../dataflow/expression/JavaExpression.html" title="class in org.checkerframework.dataflow.expression"><code>JavaExpression</code></a> and then added as a term to the
  returned equation. If op is '-' then it is a subtracted term.</div>
