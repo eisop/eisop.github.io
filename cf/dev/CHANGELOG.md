@@ -3,6 +3,14 @@
 <!-- markdownlint-disable no-duplicate-heading -->
 <!-- pyml disable no-duplicate-heading -->
 
+## Version 3.55.1-eisop3 (December 30, 2026)
+
+### User-visible changes
+
+### Implementation details
+
+### Closed issues
+
 ## Version 3.55.1-eisop2 (December 29, 2026)
 
 ### User-visible changes
@@ -52,7 +60,7 @@ are gone. All crash fixes are in one list at the end.
   `@Initialized`: on Guava, 10% less time and 13% less allocation.
 - Subtype checks of two declared types copy fewer types: for the Nullness Checker on Guava, 2% less
   time and 5% less allocation.
-- The checkers search less for the declarations of elements in other files and for overridden methods:
+- The checkers search less for declarations of elements in other files and for overridden methods:
   for the Nullness Checker on the 1,581 files of KeY's core module, 4% less time and allocation.
 - The time to type a chain of generic calls with implicitly typed lambdas, such as
   `strings.stream().map(e -> e.trim()).map(e -> e.trim())`, no longer doubles with each link.
@@ -437,6 +445,7 @@ The checkers no longer crash for:
 - conflicting annotations on an anonymous class, a qualifier on a pattern variable that is not
   permitted there, and a negated literal in an annotation, such as `offset = "-'a'"`
 - `m.keySet()` if the type of `m` is a type variable that is bounded by a map
+- assignments to an array element whose type has a wildcard with a type variable as bound
 - the Value, Index, Signedness, and SameLen Checkers on operands whose type is a type variable, on
   an `@IntRange` whose `from` is greater than its `to`, on a Value annotation that does not fit the
   Java type, and on sums of an index and a `char` or floating-point literal
@@ -513,10 +522,10 @@ The checkers no longer crash for:
   annotations and restricts the bounds to them.
 - `AnnotatedTypeFactory#getFrozenAnnotatedType(Element)` returns the frozen type of an element,
   without a deep copy if it is cached.
-- `QualifierPolymorphism#resolve(MemberReferenceTree, AnnotatedExecutableType,
-  AnnotatedExecutableType)` uses the annotations written on the constructed type of a constructor
-  reference, which `AnnotatedTypeFactory#getExplicitConstructorReferenceAnnos` returns. By default,
-  it calls the existing two-argument overload.
+- The new overload of `QualifierPolymorphism#resolve` that takes a `MemberReferenceTree` uses the
+  annotations written on the constructed type of a constructor reference, which
+  `AnnotatedTypeFactory#getExplicitConstructorReferenceAnnos` returns. By default, it calls the
+  existing two-argument overload.
 - `BaseTypeVisitor#skipMethodReferenceReceiverSubtypeCheck` is the counterpart of
   `skipReceiverSubtypeCheck` for the receiver of a method reference.
 - `SourceChecker#shouldReportMessages`: a checker that returns false drops the messages that it
@@ -566,7 +575,8 @@ eisop#3065, eisop#3068, eisop#3069, eisop#3070, eisop#3071, eisop#3073, eisop#30
 eisop#3081, eisop#3093, eisop#3095, eisop#3096, eisop#3097, eisop#3098, eisop#3099, eisop#3100,
 eisop#3102, eisop#3106, eisop#3109, eisop#3114, eisop#3119, eisop#3123, eisop#3124, eisop#3126,
 eisop#3135, eisop#3138, eisop#3144, eisop#3161, eisop#3167, eisop#3171, eisop#3173, eisop#3177,
-eisop#3179, eisop#3183, eisop#3186, eisop#3189, eisop#3191, eisop#3196, eisop#3203, eisop#3233.
+eisop#3179, eisop#3183, eisop#3186, eisop#3189, eisop#3191, eisop#3196, eisop#3203, eisop#3232,
+eisop#3233, eisop#3239.
 
 ## Version 3.55.1-eisop1 (November 24, 2026)
 
