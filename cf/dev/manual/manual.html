@@ -80,7 +80,7 @@ Custom pluggable types for Java
 <!--CUT STYLE book--><!--CUT DEF chapter 1 --><div class="center">
 <img src="CFLogo.png">
 </div><table class="title"><tr><td style="padding:1ex"><h1 class="titlemain">The Checker Framework Manual: <br>
-Custom pluggable types for Java</h1><h3 class="titlerest"><a href="https://eisop.github.io/"><span style="font-family:monospace">https://eisop.github.io/</span></a></h3><h3 class="titlerest">Version 3.55.1-eisop3 (30 Dec 2026)</h3></td></tr>
+Custom pluggable types for Java</h1><h3 class="titlerest"><a href="https://eisop.github.io/"><span style="font-family:monospace">https://eisop.github.io/</span></a></h3><h3 class="titlerest">Version 3.55.1-eisop3 (31 Dec 2026)</h3></td></tr>
 </table><p><span style="font-weight:bold">For the impatient:</span>
 Section <a href="#installation">1.3</a>
 describes how to <span style="font-weight:bold">install and use</span> pluggable type-checkers.</p><p>This manual is also available in <a href="https://eisop.github.io/cf/manual/checker-framework-manual.pdf">PDF</a>.</p><!--TOC chapter id="sec1" Contents-->
@@ -751,7 +751,12 @@ The “<span style="font-family:monospace">checker.jar</span>” should be liter
 option (“<span style="font-family:monospace">A</span>” stands for “annotation”). All of the distributed
 checkers support the following command-line options.
 Each checker may support additional command-line options; see the checker’s
-documentation.</p><p>To pass an option to only a particular checker,
+documentation.</p><p>An on/off option, such as <span style="font-family:monospace">-AassumePure</span>, is turned on by <span style="font-family:monospace">-AassumePure</span>,
+<span style="font-family:monospace">-AassumePure=true</span>, or <span style="font-family:monospace">-AassumePure=on</span>, and turned off by
+<span style="font-family:monospace">-AassumePure=false</span> or <span style="font-family:monospace">-AassumePure=off</span>. Any other value is an error.
+If you do not write it, it has its default value: most on/off options are off by
+default, but some, such as <span style="font-family:monospace">-AstoreInBytecode</span>, are on, and <span style="font-family:monospace">-Amode</span> can
+turn an option on or off.</p><p>To pass an option to only a particular checker,
 prefix the option with the canonical or simple name
 of a checker, followed by an underscore “<span style="font-family:monospace">_</span>”.
 Such an option will apply to a checker with that name, any subclass of that
@@ -883,8 +888,8 @@ Chapter <a href="#initialized-fields-checker">26</a>.
 </p><ul class="itemize"><li class="li-itemize"><span style="font-family:monospace">-Amode=</span><span style="font-family:monospace"><em>mode</em></span>
 Enable a checker-defined group of options. Each checker documents the modes it supports and
 the options each one enables. A mode only sets an option that you did not set yourself, so an
-option you write keeps the value you gave it; but most options are on/off flags with no
-negative form, so writing one cannot turn off what a mode enables.
+option you write keeps the value you gave it; for example,
+<span style="font-family:monospace">-AassumePure=false</span> turns off <span style="font-family:monospace">-AassumePure</span> if the mode enables it.
 </li><li class="li-itemize"><span style="font-family:monospace">-Alint</span>
 Enable or disable optional checks; see Section <a href="#lint-options">33.8</a>.
 </li><li class="li-itemize"><span style="font-family:monospace">-AwarnRedundantAnnotations</span>
@@ -1697,11 +1702,9 @@ permissive defaults (Section <a href="#defaults-classfile">32.5.6</a>) for both
 This is a shorthand for <span style="font-family:monospace">-AonlyAnnotatedFor -AassumeInitialized
 -AassumeKeyFor -AjspecifyUnrecognizedLocations -AassumePure
 -AstoreInBytecode=false -AassumeAssertions=enabled
--AusePermissiveDefaultsForUncheckedCode=source,bytecode</span>. The first five are on/off
-flags with no negative form, so there is currently no way to enable this mode but turn
-one of them back off.
-The last three take a value, so writing one together with
-<span style="font-family:monospace">-Amode=jspecify</span> overrides what the mode assumes; for example,
+-AusePermissiveDefaultsForUncheckedCode=source,bytecode</span>. Writing one of these options
+together with <span style="font-family:monospace">-Amode=jspecify</span> overrides what the mode assumes; for example,
+<span style="font-family:monospace">-AassumeInitialized=false</span> checks initialization,
 <span style="font-family:monospace">-AstoreInBytecode=true</span> stores the defaulted qualifiers after all,
 <span style="font-family:monospace">-AassumeAssertions=neither</span> restores the default treatment of <span style="font-family:monospace">assert</span>
 statements (Section <a href="#type-refinement-assertions">32.7.6</a>), and
@@ -13334,8 +13337,11 @@ required parsing of the option.</p>
 <h4 id="creating-providing-command-line-options-modes" class="subsubsection">Modes <a href="#creating-providing-command-line-options-modes"><img src="chainlink.svg" width="10" height="10"></a></h4><!--SEC END --><p>A mode is a named group of options. Declare the modes that a checker supports with
 <a href="../api/org/checkerframework/framework/source/SupportedModes.html"><span style="font-family:monospace">@SupportedModes</span></a>:</p><pre>
   <a href="../api/org/checkerframework/framework/source/SupportedModes.html"><span style="font-family:monospace">@SupportedModes</span></a>("sound", "convenience")
-</pre><p>Define the options each mode enables by overriding <span style="font-family:monospace">addOptionsForMode</span>. Use
-<span style="font-family:monospace">putIfAbsent</span>, so that an option written on the command line wins over the mode.
+</pre><p>Define the options each mode enables by overriding <span style="font-family:monospace">addOptionsForMode</span>. To turn an
+option on, use <span style="font-family:monospace">putIfAbsent</span>, so that an option written on the command line wins over
+the mode. To turn an option off or to give it another value, call <span style="font-family:monospace">put</span> only if
+<span style="font-family:monospace">containsKey</span> returns false: an option written without a value has the value
+<span style="font-family:monospace">null</span>, which <span style="font-family:monospace">putIfAbsent</span> would overwrite.
 Call <span style="font-family:monospace">super</span> and ignore an unrecognized mode: another checker in the same run
 may have defined it.</p><pre class="verbatim">  @Override
   protected void addOptionsForMode(
@@ -13380,7 +13386,8 @@ and checker-prefixed options always take precedence over contradictory unprefixe
 For example, if an enclosing checker declares:
 </p><pre class="verbatim">@SupportedOptions({"myOption"})
 public class MyParentChecker extends BaseTypeChecker { ... }
-</pre><p>any subchecker can query <span style="font-family:monospace">checker.hasOption("myOption")</span> or <span style="font-family:monospace">checker.getOption("myOption")</span>
+</pre><p>any subchecker can query <span style="font-family:monospace">checker.getBooleanOption("myOption")</span>, for an on/off option,
+or <span style="font-family:monospace">checker.getOption("myOption")</span>, for an option that takes a value,
 directly without needing to inspect its parent checker.
 The framework automatically resolves the value with the proper specificity precedence:
 </p><pre class="verbatim">    -AMySubchecker_myOption=val1    (highest precedence)

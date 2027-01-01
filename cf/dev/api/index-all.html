@@ -79,6 +79,10 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Tests that an above marker skips only when the JDK version is strictly higher.</div>
 </dd>
+<dt><a href="org/checkerframework/framework/source/BooleanOptionTest.html#absent()" class="member-name-link">absent()</a> - Method in class org.checkerframework.framework.source.<a href="org/checkerframework/framework/source/BooleanOptionTest.html" title="class in org.checkerframework.framework.source">BooleanOptionTest</a></dt>
+<dd>
+<div class="block">An option that is not written has the default value.</div>
+</dd>
 <dt><a href="org/checkerframework/framework/util/TreePathCacherTest.html#absentTreeIsNull()" class="member-name-link">absentTreeIsNull()</a> - Method in class org.checkerframework.framework.util.<a href="org/checkerframework/framework/util/TreePathCacherTest.html" title="class in org.checkerframework.framework.util">TreePathCacherTest</a></dt>
 <dd>
 <div class="block">Checks that a tree from a different compilation unit is reported (and cached) as not present.</div>
@@ -3395,7 +3399,7 @@ loadScripts(document, 'script');</script>
 <dd>&nbsp;</dd>
 <dt><a href="org/checkerframework/framework/flow/CFAbstractTransfer.html#assumeDeterministic" class="member-name-link">assumeDeterministic</a> - Variable in class org.checkerframework.framework.flow.<a href="org/checkerframework/framework/flow/CFAbstractTransfer.html" title="class in org.checkerframework.framework.flow">CFAbstractTransfer</a></dt>
 <dd>
-<div class="block">True if <code>-AassumeDeterministic</code> or <code>-AassumePure</code> was passed.</div>
+<div class="block">True if <code>-AassumeDeterministic</code> or <code>-AassumePure</code> is enabled.</div>
 </dd>
 <dt><a href="org/checkerframework/checker/initialization/InitializationFieldAccessTreeAnnotator.html#assumeInitialized" class="member-name-link">assumeInitialized</a> - Variable in class org.checkerframework.checker.initialization.<a href="org/checkerframework/checker/initialization/InitializationFieldAccessTreeAnnotator.html" title="class in org.checkerframework.checker.initialization">InitializationFieldAccessTreeAnnotator</a></dt>
 <dd>
@@ -3411,15 +3415,15 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="org/checkerframework/common/basetype/BaseTypeVisitor.html#assumePureGetters" class="member-name-link">assumePureGetters</a> - Variable in class org.checkerframework.common.basetype.<a href="org/checkerframework/common/basetype/BaseTypeVisitor.html" title="class in org.checkerframework.common.basetype">BaseTypeVisitor</a></dt>
 <dd>
-<div class="block">True if "-AassumePureGetters" was passed on the command line.</div>
+<div class="block">True if "-AassumePureGetters" is enabled.</div>
 </dd>
 <dt><a href="org/checkerframework/framework/flow/CFAbstractTransfer.html#assumePureGetters" class="member-name-link">assumePureGetters</a> - Variable in class org.checkerframework.framework.flow.<a href="org/checkerframework/framework/flow/CFAbstractTransfer.html" title="class in org.checkerframework.framework.flow">CFAbstractTransfer</a></dt>
 <dd>
-<div class="block">True if <code>-AassumePureGetters</code> was passed.</div>
+<div class="block">True if <code>-AassumePureGetters</code> is enabled.</div>
 </dd>
 <dt><a href="org/checkerframework/framework/flow/CFAbstractTransfer.html#assumeSideEffectFree" class="member-name-link">assumeSideEffectFree</a> - Variable in class org.checkerframework.framework.flow.<a href="org/checkerframework/framework/flow/CFAbstractTransfer.html" title="class in org.checkerframework.framework.flow">CFAbstractTransfer</a></dt>
 <dd>
-<div class="block">True if <code>-AassumeSideEffectFree</code> or <code>-AassumePure</code> was passed.</div>
+<div class="block">True if <code>-AassumeSideEffectFree</code> or <code>-AassumePure</code> is enabled.</div>
 </dd>
 <dt><a href="org/checkerframework/framework/util/typeinference8/types/AbstractType.html#asSuper(javax.lang.model.type.TypeMirror)" class="member-name-link">asSuper(TypeMirror)</a> - Method in class org.checkerframework.framework.util.typeinference8.types.<a href="org/checkerframework/framework/util/typeinference8/types/AbstractType.html" title="class in org.checkerframework.framework.util.typeinference8.types">AbstractType</a></dt>
 <dd>
@@ -4394,6 +4398,12 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Create a new BooleanLiteralNode.</div>
 </dd>
+<dt><a href="org/checkerframework/framework/source/BooleanOptionTest.html" class="type-name-link" title="class in org.checkerframework.framework.source">BooleanOptionTest</a> - Class in <a href="org/checkerframework/framework/source/package-summary.html">org.checkerframework.framework.source</a></dt>
+<dd>
+<div class="block">Unit tests for <a href="org/checkerframework/framework/source/SourceChecker.html#getBooleanOption(java.lang.String,boolean)"><code>SourceChecker.getBooleanOption(String, boolean)</code></a>.</div>
+</dd>
+<dt><a href="org/checkerframework/framework/source/BooleanOptionTest.html#%3Cinit%3E()" class="member-name-link">BooleanOptionTest()</a> - Constructor for class org.checkerframework.framework.source.<a href="org/checkerframework/framework/source/BooleanOptionTest.html" title="class in org.checkerframework.framework.source">BooleanOptionTest</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="org/checkerframework/dataflow/cfg/builder/CFGTranslationPhaseOne.AssertMethodTuple.html#booleanParam" class="member-name-link">booleanParam</a> - Variable in class org.checkerframework.dataflow.cfg.builder.<a href="org/checkerframework/dataflow/cfg/builder/CFGTranslationPhaseOne.AssertMethodTuple.html" title="class in org.checkerframework.dataflow.cfg.builder">CFGTranslationPhaseOne.AssertMethodTuple</a></dt>
 <dd>
 <div class="block">0-based index of the parameter of the expression that is tested by the assert method.</div>
@@ -5968,6 +5978,23 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">The path to checker-util.jar.</div>
 </dd>
+<dt><a href="org/checkerframework/checker/test/junit/CheckerVersionOutputTest.html" class="type-name-link" title="class in org.checkerframework.checker.test.junit">CheckerVersionOutputTest</a> - Class in <a href="org/checkerframework/checker/test/junit/package-summary.html">org.checkerframework.checker.test.junit</a></dt>
+<dd>
+<div class="block">Tests that a checker prints the version in the git.properties file of this build, which is the
+ one in checker.jar.</div>
+</dd>
+<dt><a href="org/checkerframework/checker/test/junit/CheckerVersionOutputTest.html#%3Cinit%3E()" class="member-name-link">CheckerVersionOutputTest()</a> - Constructor for class org.checkerframework.checker.test.junit.<a href="org/checkerframework/checker/test/junit/CheckerVersionOutputTest.html" title="class in org.checkerframework.checker.test.junit">CheckerVersionOutputTest</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="org/checkerframework/checker/test/junit/CheckerVersionOutputTest.CrashingChecker.html" class="type-name-link" title="class in org.checkerframework.checker.test.junit">CheckerVersionOutputTest.CrashingChecker</a> - Class in <a href="org/checkerframework/checker/test/junit/package-summary.html">org.checkerframework.checker.test.junit</a></dt>
+<dd>
+<div class="block">A checker that crashes when it starts.</div>
+</dd>
+<dt><a href="org/checkerframework/framework/source/CheckerVersionTest.html" class="type-name-link" title="class in org.checkerframework.framework.source">CheckerVersionTest</a> - Class in <a href="org/checkerframework/framework/source/package-summary.html">org.checkerframework.framework.source</a></dt>
+<dd>
+<div class="block">Unit tests for <code>SourceChecker.checkerVersion(java.util.Properties)</code>.</div>
+</dd>
+<dt><a href="org/checkerframework/framework/source/CheckerVersionTest.html#%3Cinit%3E()" class="member-name-link">CheckerVersionTest()</a> - Constructor for class org.checkerframework.framework.source.<a href="org/checkerframework/framework/source/CheckerVersionTest.html" title="class in org.checkerframework.framework.source">CheckerVersionTest</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="org/checkerframework/checker/calledmethods/CalledMethodsVisitor.html#checkExceptionalPostcondition(org.checkerframework.checker.calledmethods.EnsuresCalledMethodOnExceptionContract,com.sun.source.tree.MethodTree)" class="member-name-link">checkExceptionalPostcondition(EnsuresCalledMethodOnExceptionContract, MethodTree)</a> - Method in class org.checkerframework.checker.calledmethods.<a href="org/checkerframework/checker/calledmethods/CalledMethodsVisitor.html" title="class in org.checkerframework.checker.calledmethods">CalledMethodsVisitor</a></dt>
 <dd>
 <div class="block">Check if the given postcondition is really ensured by the body of the given method.</div>
@@ -7734,6 +7761,14 @@ loadScripts(document, 'script');</script>
 <div class="block">Inserts the result of applying <code>merger</code> to <code>value</code> and the previous value for
  <code>expr</code>.</div>
 </dd>
+<dt><a href="org/checkerframework/checker/calledmethods/CalledMethodsChecker.html#computeReturnsReceiverDisabled()" class="member-name-link">computeReturnsReceiverDisabled()</a> - Method in class org.checkerframework.checker.calledmethods.<a href="org/checkerframework/checker/calledmethods/CalledMethodsChecker.html" title="class in org.checkerframework.checker.calledmethods">CalledMethodsChecker</a></dt>
+<dd>
+<div class="block">Computes the result of <a href="org/checkerframework/checker/calledmethods/CalledMethodsChecker.html#isReturnsReceiverDisabled()"><code>CalledMethodsChecker.isReturnsReceiverDisabled()</code></a>, which caches it.</div>
+</dd>
+<dt><a href="org/checkerframework/checker/rlccalledmethods/RLCCalledMethodsChecker.html#computeReturnsReceiverDisabled()" class="member-name-link">computeReturnsReceiverDisabled()</a> - Method in class org.checkerframework.checker.rlccalledmethods.<a href="org/checkerframework/checker/rlccalledmethods/RLCCalledMethodsChecker.html" title="class in org.checkerframework.checker.rlccalledmethods">RLCCalledMethodsChecker</a></dt>
+<dd>
+<div class="block">Disable the Returns Receiver Checker unless it has been explicitly enabled with the <a href="org/checkerframework/checker/resourceleak/ResourceLeakChecker.html#ENABLE_RETURNS_RECEIVER"><code>ResourceLeakChecker.ENABLE_RETURNS_RECEIVER</code></a> option.</div>
+</dd>
 <dt><a href="org/checkerframework/framework/util/visualize/LspTypeInformationPresenter.LspTypeInformationReporter.html#computeTypeOccurrenceRange(com.sun.source.tree.Tree)" class="member-name-link">computeTypeOccurrenceRange(Tree)</a> - Method in class org.checkerframework.framework.util.visualize.<a href="org/checkerframework/framework/util/visualize/LspTypeInformationPresenter.LspTypeInformationReporter.html" title="class in org.checkerframework.framework.util.visualize">LspTypeInformationPresenter.LspTypeInformationReporter</a></dt>
 <dd>
 <div class="block">Computes the 0-based inclusive message range for the given tree.</div>
@@ -8527,8 +8562,8 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="org/checkerframework/checker/calledmethods/CalledMethodsChecker.html#COUNT_FRAMEWORK_BUILD_CALLS" class="member-name-link">COUNT_FRAMEWORK_BUILD_CALLS</a> - Static variable in class org.checkerframework.checker.calledmethods.<a href="org/checkerframework/checker/calledmethods/CalledMethodsChecker.html" title="class in org.checkerframework.checker.calledmethods">CalledMethodsChecker</a></dt>
 <dd>
-<div class="block">If this option is supplied, count the number of analyzed calls to build() in supported
- builder frameworks and print it when analysis is complete.</div>
+<div class="block">If this option is enabled, count the number of analyzed calls to build() in supported builder
+ frameworks and print it when analysis is complete.</div>
 </dd>
 <dt><a href="org/checkerframework/checker/resourceleak/ResourceLeakChecker.html#COUNT_MUST_CALL" class="member-name-link">COUNT_MUST_CALL</a> - Static variable in class org.checkerframework.checker.resourceleak.<a href="org/checkerframework/checker/resourceleak/ResourceLeakChecker.html" title="class in org.checkerframework.checker.resourceleak">ResourceLeakChecker</a></dt>
 <dd>
@@ -8544,6 +8579,12 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">The Covariant.value field/element.</div>
 </dd>
+<dt><a href="org/checkerframework/checker/test/junit/CheckerVersionOutputTest.html#crash()" class="member-name-link">crash()</a> - Method in class org.checkerframework.checker.test.junit.<a href="org/checkerframework/checker/test/junit/CheckerVersionOutputTest.html" title="class in org.checkerframework.checker.test.junit">CheckerVersionOutputTest</a></dt>
+<dd>
+<div class="block">Tests the message about a crash, which users copy into bug reports.</div>
+</dd>
+<dt><a href="org/checkerframework/checker/test/junit/CheckerVersionOutputTest.CrashingChecker.html#%3Cinit%3E()" class="member-name-link">CrashingChecker()</a> - Constructor for class org.checkerframework.checker.test.junit.<a href="org/checkerframework/checker/test/junit/CheckerVersionOutputTest.CrashingChecker.html" title="class in org.checkerframework.checker.test.junit">CheckerVersionOutputTest.CrashingChecker</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="org/checkerframework/checker/index/upperbound/UBQualifier.UpperBoundLiteralQualifier.html#create(int)" class="member-name-link">create(int)</a> - Static method in class org.checkerframework.checker.index.upperbound.<a href="org/checkerframework/checker/index/upperbound/UBQualifier.UpperBoundLiteralQualifier.html" title="class in org.checkerframework.checker.index.upperbound">UBQualifier.UpperBoundLiteralQualifier</a></dt>
 <dd>
 <div class="block">Creates an UpperBoundLiteralQualifier.</div>
@@ -9220,6 +9261,8 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/checkerframework/checker/nullness/NullnessNoInitSubchecker.html#createSourceVisitor()" class="member-name-link">createSourceVisitor()</a> - Method in class org.checkerframework.checker.nullness.<a href="org/checkerframework/checker/nullness/NullnessNoInitSubchecker.html" title="class in org.checkerframework.checker.nullness">NullnessNoInitSubchecker</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="org/checkerframework/checker/rlccalledmethods/RLCCalledMethodsChecker.html#createSourceVisitor()" class="member-name-link">createSourceVisitor()</a> - Method in class org.checkerframework.checker.rlccalledmethods.<a href="org/checkerframework/checker/rlccalledmethods/RLCCalledMethodsChecker.html" title="class in org.checkerframework.checker.rlccalledmethods">RLCCalledMethodsChecker</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="org/checkerframework/checker/test/junit/CheckerVersionOutputTest.CrashingChecker.html#createSourceVisitor()" class="member-name-link">createSourceVisitor()</a> - Method in class org.checkerframework.checker.test.junit.<a href="org/checkerframework/checker/test/junit/CheckerVersionOutputTest.CrashingChecker.html" title="class in org.checkerframework.checker.test.junit">CheckerVersionOutputTest.CrashingChecker</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="org/checkerframework/checker/testchecker/ainfer/AinferTestChecker.html#createSourceVisitor()" class="member-name-link">createSourceVisitor()</a> - Method in class org.checkerframework.checker.testchecker.ainfer.<a href="org/checkerframework/checker/testchecker/ainfer/AinferTestChecker.html" title="class in org.checkerframework.checker.testchecker.ainfer">AinferTestChecker</a></dt>
 <dd>&nbsp;</dd>
@@ -11524,6 +11567,10 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">An empty store.</div>
 </dd>
+<dt><a href="org/checkerframework/checker/test/junit/InvalidBooleanOptionTest.html#emptyValue()" class="member-name-link">emptyValue()</a> - Method in class org.checkerframework.checker.test.junit.<a href="org/checkerframework/checker/test/junit/InvalidBooleanOptionTest.html" title="class in org.checkerframework.checker.test.junit">InvalidBooleanOptionTest</a></dt>
+<dd>
+<div class="block">For javac, <code>-Aopt=</code> is an option without a value, which is valid.</div>
+</dd>
 <dt><a href="org/checkerframework/checker/resourceleak/ResourceLeakChecker.html#ENABLE_RETURNS_RECEIVER" class="member-name-link">ENABLE_RETURNS_RECEIVER</a> - Static variable in class org.checkerframework.checker.resourceleak.<a href="org/checkerframework/checker/resourceleak/ResourceLeakChecker.html" title="class in org.checkerframework.checker.resourceleak">ResourceLeakChecker</a></dt>
 <dd>
 <div class="block">The Returns Receiver Checker is disabled by default for the Resource Leak Checker, as it adds
@@ -13689,6 +13736,10 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="org/checkerframework/common/returnsreceiver/FluentAPIGenerator.html#%3Cinit%3E()" class="member-name-link">FluentAPIGenerator()</a> - Constructor for class org.checkerframework.common.returnsreceiver.<a href="org/checkerframework/common/returnsreceiver/FluentAPIGenerator.html" title="class in org.checkerframework.common.returnsreceiver">FluentAPIGenerator</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="org/checkerframework/checker/test/junit/CheckerVersionOutputTest.html#folder" class="member-name-link">folder</a> - Variable in class org.checkerframework.checker.test.junit.<a href="org/checkerframework/checker/test/junit/CheckerVersionOutputTest.html" title="class in org.checkerframework.checker.test.junit">CheckerVersionOutputTest</a></dt>
+<dd>
+<div class="block">The directory for the source file.</div>
+</dd>
 <dt><a href="org/checkerframework/checker/test/junit/UnitsCompilationIsolationTest.html#folder" class="member-name-link">folder</a> - Variable in class org.checkerframework.checker.test.junit.<a href="org/checkerframework/checker/test/junit/UnitsCompilationIsolationTest.html" title="class in org.checkerframework.checker.test.junit">UnitsCompilationIsolationTest</a></dt>
 <dd>
 <div class="block">The directory for the source file.</div>
@@ -14943,6 +14994,11 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/checkerframework/framework/util/OptionConfiguration.html#getBooleanOption(java.lang.String,boolean)" class="member-name-link">getBooleanOption(String, boolean)</a> - Method in interface org.checkerframework.framework.util.<a href="org/checkerframework/framework/util/OptionConfiguration.html" title="interface in org.checkerframework.framework.util">OptionConfiguration</a></dt>
 <dd>
 <div class="block">Determines the boolean value of the option with the given name.</div>
+</dd>
+<dt><a href="org/checkerframework/framework/source/SourceChecker.html#getBooleanOptionNoSubcheckers(java.lang.String)" class="member-name-link">getBooleanOptionNoSubcheckers(String)</a> - Method in class org.checkerframework.framework.source.<a href="org/checkerframework/framework/source/SourceChecker.html" title="class in org.checkerframework.framework.source">SourceChecker</a></dt>
+<dd>
+<div class="block">Like <a href="org/checkerframework/framework/source/SourceChecker.html#getBooleanOption(java.lang.String)"><code>SourceChecker.getBooleanOption(String)</code></a>, but does not consider options only passed to
+ subcheckers.</div>
 </dd>
 <dt><a href="org/checkerframework/common/value/ValueAnnotatedTypeFactory.html#getBooleanValue(javax.lang.model.element.AnnotationMirror)" class="member-name-link">getBooleanValue(AnnotationMirror)</a> - Method in class org.checkerframework.common.value.<a href="org/checkerframework/common/value/ValueAnnotatedTypeFactory.html" title="class in org.checkerframework.common.value">ValueAnnotatedTypeFactory</a></dt>
 <dd>
@@ -20962,7 +21018,7 @@ loadScripts(document, 'script');</script>
 <dd>&nbsp;</dd>
 <dt><a href="org/checkerframework/framework/util/OptionConfiguration.html#hasOption(java.lang.String)" class="member-name-link">hasOption(String)</a> - Method in interface org.checkerframework.framework.util.<a href="org/checkerframework/framework/util/OptionConfiguration.html" title="interface in org.checkerframework.framework.util">OptionConfiguration</a></dt>
 <dd>
-<div class="block">Returns true if the given option is provided.</div>
+<div class="block">Returns true if the given option is provided, whatever its value is.</div>
 </dd>
 <dt><a href="org/checkerframework/framework/source/SourceChecker.html#hasOptionNoSubcheckers(java.lang.String)" class="member-name-link">hasOptionNoSubcheckers(String)</a> - Method in class org.checkerframework.framework.source.<a href="org/checkerframework/framework/source/SourceChecker.html" title="class in org.checkerframework.framework.source">SourceChecker</a></dt>
 <dd>
@@ -21504,7 +21560,7 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="org/checkerframework/common/basetype/BaseTypeValidator.html#ignoreTargetLocations" class="member-name-link">ignoreTargetLocations</a> - Variable in class org.checkerframework.common.basetype.<a href="org/checkerframework/common/basetype/BaseTypeValidator.html" title="class in org.checkerframework.common.basetype">BaseTypeValidator</a></dt>
 <dd>
-<div class="block">True if "-AignoreTargetLocations" was passed on the command line.</div>
+<div class="block">True if "-AignoreTargetLocations" is enabled.</div>
 </dd>
 <dt><a href="org/checkerframework/checker/formatter/util/FormatUtil.IllegalFormatConversionCategoryException.html#%3Cinit%3E(org.checkerframework.checker.formatter.qual.ConversionCategory,org.checkerframework.checker.formatter.qual.ConversionCategory)" class="member-name-link">IllegalFormatConversionCategoryException(ConversionCategory, ConversionCategory)</a> - Constructor for exception class org.checkerframework.checker.formatter.util.<a href="org/checkerframework/checker/formatter/util/FormatUtil.IllegalFormatConversionCategoryException.html" title="class in org.checkerframework.checker.formatter.util">FormatUtil.IllegalFormatConversionCategoryException</a></dt>
 <dd>
@@ -21573,6 +21629,10 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="org/checkerframework/dataflow/cfg/node/ImplicitThisNode.html#%3Cinit%3E(javax.lang.model.type.TypeMirror)" class="member-name-link">ImplicitThisNode(TypeMirror)</a> - Constructor for class org.checkerframework.dataflow.cfg.node.<a href="org/checkerframework/dataflow/cfg/node/ImplicitThisNode.html" title="class in org.checkerframework.dataflow.cfg.node">ImplicitThisNode</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="org/checkerframework/checker/test/junit/InvalidBooleanOptionTest.html#implied()" class="member-name-link">implied()</a> - Method in class org.checkerframework.checker.test.junit.<a href="org/checkerframework/checker/test/junit/InvalidBooleanOptionTest.html" title="class in org.checkerframework.checker.test.junit">InvalidBooleanOptionTest</a></dt>
+<dd>
+<div class="block">Options without an effect, because another option or the checker implies them.</div>
+</dd>
 <dt><a href="org/checkerframework/afu/scenelib/el/AScene.html#imports" class="member-name-link">imports</a> - Variable in class org.checkerframework.afu.scenelib.el.<a href="org/checkerframework/afu/scenelib/el/AScene.html" title="class in org.checkerframework.afu.scenelib.el">AScene</a></dt>
 <dd>
 <div class="block">Contains for each annotation type a set of imports to be added to the source if the
@@ -21997,7 +22057,11 @@ loadScripts(document, 'script');</script>
  index <code>i</code> corresponds to the (0-based) i^th initializer of the indicated kind (static or
  instance).</div>
 </dd>
+<dt><a href="org/checkerframework/checker/calledmethods/CalledMethodsChecker.html#initChecker()" class="member-name-link">initChecker()</a> - Method in class org.checkerframework.checker.calledmethods.<a href="org/checkerframework/checker/calledmethods/CalledMethodsChecker.html" title="class in org.checkerframework.checker.calledmethods">CalledMethodsChecker</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="org/checkerframework/checker/index/upperbound/UpperBoundChecker.html#initChecker()" class="member-name-link">initChecker()</a> - Method in class org.checkerframework.checker.index.upperbound.<a href="org/checkerframework/checker/index/upperbound/UpperBoundChecker.html" title="class in org.checkerframework.checker.index.upperbound">UpperBoundChecker</a></dt>
+<dd>&nbsp;</dd>
+<dt><a href="org/checkerframework/checker/resourceleak/ResourceLeakChecker.html#initChecker()" class="member-name-link">initChecker()</a> - Method in class org.checkerframework.checker.resourceleak.<a href="org/checkerframework/checker/resourceleak/ResourceLeakChecker.html" title="class in org.checkerframework.checker.resourceleak">ResourceLeakChecker</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="org/checkerframework/checker/testchecker/lubglb/FenumLubGlbChecker.html#initChecker()" class="member-name-link">initChecker()</a> - Method in class org.checkerframework.checker.testchecker.lubglb.<a href="org/checkerframework/checker/testchecker/lubglb/FenumLubGlbChecker.html" title="class in org.checkerframework.checker.testchecker.lubglb">FenumLubGlbChecker</a></dt>
 <dd>&nbsp;</dd>
@@ -22809,6 +22873,17 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">The value() element/field of a @IntVal annotation.</div>
 </dd>
+<dt><a href="org/checkerframework/framework/source/BooleanOptionTest.html#invalid()" class="member-name-link">invalid()</a> - Method in class org.checkerframework.framework.source.<a href="org/checkerframework/framework/source/BooleanOptionTest.html" title="class in org.checkerframework.framework.source">BooleanOptionTest</a></dt>
+<dd>
+<div class="block">Any other value is an error.</div>
+</dd>
+<dt><a href="org/checkerframework/checker/test/junit/InvalidBooleanOptionTest.html" class="type-name-link" title="class in org.checkerframework.checker.test.junit">InvalidBooleanOptionTest</a> - Class in <a href="org/checkerframework/checker/test/junit/package-summary.html">org.checkerframework.checker.test.junit</a></dt>
+<dd>
+<div class="block">Tests that the compiler reports an invalid value of an on/off option as one error, whenever and
+ wherever the option is read.</div>
+</dd>
+<dt><a href="org/checkerframework/checker/test/junit/InvalidBooleanOptionTest.html#%3Cinit%3E()" class="member-name-link">InvalidBooleanOptionTest()</a> - Constructor for class org.checkerframework.checker.test.junit.<a href="org/checkerframework/checker/test/junit/InvalidBooleanOptionTest.html" title="class in org.checkerframework.checker.test.junit">InvalidBooleanOptionTest</a></dt>
+<dd>&nbsp;</dd>
 <dt><a href="org/checkerframework/checker/formatter/qual/InvalidFormat.html" class="type-name-link" title="annotation interface in org.checkerframework.checker.formatter.qual">InvalidFormat</a> - Annotation Interface in <a href="org/checkerframework/checker/formatter/qual/package-summary.html">org.checkerframework.checker.formatter.qual</a></dt>
 <dd>
 <div class="block">This annotation, attached to a <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/String.html" title="class or interface in java.lang" class="external-link"><code>String</code></a> type, indicates that the string is
@@ -24596,11 +24671,7 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="org/checkerframework/checker/calledmethods/CalledMethodsChecker.html#isReturnsReceiverDisabled()" class="member-name-link">isReturnsReceiverDisabled()</a> - Method in class org.checkerframework.checker.calledmethods.<a href="org/checkerframework/checker/calledmethods/CalledMethodsChecker.html" title="class in org.checkerframework.checker.calledmethods">CalledMethodsChecker</a></dt>
 <dd>
-<div class="block">Was the Returns Receiver Checker disabled on the command line?</div>
-</dd>
-<dt><a href="org/checkerframework/checker/rlccalledmethods/RLCCalledMethodsChecker.html#isReturnsReceiverDisabled()" class="member-name-link">isReturnsReceiverDisabled()</a> - Method in class org.checkerframework.checker.rlccalledmethods.<a href="org/checkerframework/checker/rlccalledmethods/RLCCalledMethodsChecker.html" title="class in org.checkerframework.checker.rlccalledmethods">RLCCalledMethodsChecker</a></dt>
-<dd>
-<div class="block">Disable the Returns Receiver Checker unless it has been explicitly enabled with the <a href="org/checkerframework/checker/resourceleak/ResourceLeakChecker.html#ENABLE_RETURNS_RECEIVER"><code>ResourceLeakChecker.ENABLE_RETURNS_RECEIVER</code></a> option.</div>
+<div class="block">Is the Returns Receiver Checker disabled?</div>
 </dd>
 <dt><a href="org/checkerframework/dataflow/analysis/AbstractAnalysis.html#isRunning" class="member-name-link">isRunning</a> - Variable in class org.checkerframework.dataflow.analysis.<a href="org/checkerframework/dataflow/analysis/AbstractAnalysis.html" title="class in org.checkerframework.dataflow.analysis">AbstractAnalysis</a></dt>
 <dd>
@@ -28119,6 +28190,14 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">The javac <a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.compiler/javax/lang/model/util/Types.html" title="class or interface in javax.lang.model.util" class="external-link"><code>Types</code></a> object.</div>
 </dd>
+<dt><a href="org/checkerframework/framework/source/CheckerVersionTest.html#modifiedRelease()" class="member-name-link">modifiedRelease()</a> - Method in class org.checkerframework.framework.source.<a href="org/checkerframework/framework/source/CheckerVersionTest.html" title="class in org.checkerframework.framework.source">CheckerVersionTest</a></dt>
+<dd>
+<div class="block">A modified release is not the release.</div>
+</dd>
+<dt><a href="org/checkerframework/framework/source/CheckerVersionTest.html#modifiedSnapshot()" class="member-name-link">modifiedSnapshot()</a> - Method in class org.checkerframework.framework.source.<a href="org/checkerframework/framework/source/CheckerVersionTest.html" title="class in org.checkerframework.framework.source">CheckerVersionTest</a></dt>
+<dd>
+<div class="block">The version of a snapshot shows uncommitted changes.</div>
+</dd>
 <dt><a href="org/checkerframework/afu/scenelib/io/ASTPath.html#MODIFIERS" class="member-name-link">MODIFIERS</a> - Static variable in class org.checkerframework.afu.scenelib.io.<a href="org/checkerframework/afu/scenelib/io/ASTPath.html" title="class in org.checkerframework.afu.scenelib.io">ASTPath</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="org/checkerframework/framework/stub/BinaryStubData.html#modules" class="member-name-link">modules</a> - Variable in class org.checkerframework.framework.stub.<a href="org/checkerframework/framework/stub/BinaryStubData.html" title="class in org.checkerframework.framework.stub">BinaryStubData</a></dt>
@@ -28629,6 +28708,10 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">The NoClassDefFoundError type.</div>
 </dd>
+<dt><a href="org/checkerframework/checker/test/junit/InvalidBooleanOptionTest.html#noCode()" class="member-name-link">noCode()</a> - Method in class org.checkerframework.checker.test.junit.<a href="org/checkerframework/checker/test/junit/InvalidBooleanOptionTest.html" title="class in org.checkerframework.checker.test.junit">InvalidBooleanOptionTest</a></dt>
+<dd>
+<div class="block">An option for the analysis of code, in a program without code.</div>
+</dd>
 <dt><a href="org/checkerframework/framework/util/NoContractsFromMethod.html" class="type-name-link" title="class in org.checkerframework.framework.util">NoContractsFromMethod</a> - Class in <a href="org/checkerframework/framework/util/package-summary.html">org.checkerframework.framework.util</a></dt>
 <dd>
 <div class="block">Dummy implementation of <a href="org/checkerframework/framework/util/ContractsFromMethod.html" title="interface in org.checkerframework.framework.util"><code>ContractsFromMethod</code></a> that only returns empty sets.</div>
@@ -28960,6 +29043,10 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/checkerframework/dataflow/util/PurityChecker.PurityResult.html#notSEFreeReasons" class="member-name-link">notSEFreeReasons</a> - Variable in class org.checkerframework.dataflow.util.<a href="org/checkerframework/dataflow/util/PurityChecker.PurityResult.html" title="class in org.checkerframework.dataflow.util">PurityChecker.PurityResult</a></dt>
 <dd>
 <div class="block">Reasons that the referenced method is not side-effect-free.</div>
+</dd>
+<dt><a href="org/checkerframework/framework/source/CheckerVersionTest.html#noVersion()" class="member-name-link">noVersion()</a> - Method in class org.checkerframework.framework.source.<a href="org/checkerframework/framework/source/CheckerVersionTest.html" title="class in org.checkerframework.framework.source">CheckerVersionTest</a></dt>
+<dd>
+<div class="block">Without a version, the result is null.</div>
 </dd>
 <dt><a href="org/checkerframework/afu/annotator/Main.html#nowarn" class="member-name-link">nowarn</a> - Static variable in class org.checkerframework.afu.annotator.<a href="org/checkerframework/afu/annotator/Main.html" title="class in org.checkerframework.afu.annotator">Main</a></dt>
 <dd>&nbsp;</dd>
@@ -29537,6 +29624,10 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="org/checkerframework/javacutil/Pair.html#of(T1,T2)" class="member-name-link">of(T1, T2)</a> - Static method in class org.checkerframework.javacutil.<a href="org/checkerframework/javacutil/Pair.html" title="class in org.checkerframework.javacutil">Pair</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="org/checkerframework/framework/source/BooleanOptionTest.html#off()" class="member-name-link">off()</a> - Method in class org.checkerframework.framework.source.<a href="org/checkerframework/framework/source/BooleanOptionTest.html" title="class in org.checkerframework.framework.source">BooleanOptionTest</a></dt>
+<dd>
+<div class="block">An option can be turned off, whatever the default is.</div>
+</dd>
 <dt><a href="org/checkerframework/afu/scenelib/el/RelativeLocation.html#offset" class="member-name-link">offset</a> - Variable in class org.checkerframework.afu.scenelib.el.<a href="org/checkerframework/afu/scenelib/el/RelativeLocation.html" title="class in org.checkerframework.afu.scenelib.el">RelativeLocation</a></dt>
 <dd>
 <div class="block">The bytecode offset of the construct.</div>
@@ -29587,6 +29678,10 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Don't insert the given annotation.</div>
 </dd>
+<dt><a href="org/checkerframework/framework/source/BooleanOptionTest.html#on()" class="member-name-link">on()</a> - Method in class org.checkerframework.framework.source.<a href="org/checkerframework/framework/source/BooleanOptionTest.html" title="class in org.checkerframework.framework.source">BooleanOptionTest</a></dt>
+<dd>
+<div class="block">An option without a value is on, whatever the default is.</div>
+</dd>
 <dt><a href="org/checkerframework/afu/annotator/find/CastInsertion.html#onArrayLiteral" class="member-name-link">onArrayLiteral</a> - Variable in class org.checkerframework.afu.annotator.find.<a href="org/checkerframework/afu/annotator/find/CastInsertion.html" title="class in org.checkerframework.afu.annotator.find">CastInsertion</a></dt>
 <dd>
 <div class="block">True if insertion is to take place on a bare array literal.</div>
@@ -29621,6 +29716,10 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="org/checkerframework/afu/scenelib/Annotations.html#onlyTypeAnnotationTargets" class="member-name-link">onlyTypeAnnotationTargets</a> - Static variable in class org.checkerframework.afu.scenelib.<a href="org/checkerframework/afu/scenelib/Annotations.html" title="class in org.checkerframework.afu.scenelib">Annotations</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="org/checkerframework/framework/source/CheckerVersionTest.html#onlyVersion()" class="member-name-link">onlyVersion()</a> - Method in class org.checkerframework.framework.source.<a href="org/checkerframework/framework/source/CheckerVersionTest.html" title="class in org.checkerframework.framework.source">CheckerVersionTest</a></dt>
+<dd>
+<div class="block">Missing information about the commit does not hide the version.</div>
+</dd>
 <dt><a href="org/checkerframework/dataflow/cfg/node/InstanceOfNode.html#operand" class="member-name-link">operand</a> - Variable in class org.checkerframework.dataflow.cfg.node.<a href="org/checkerframework/dataflow/cfg/node/InstanceOfNode.html" title="class in org.checkerframework.dataflow.cfg.node">InstanceOfNode</a></dt>
 <dd>
 <div class="block">The value being tested.</div>
@@ -32915,6 +33014,10 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Reads an unsigned long from the RandomAccessFile f.</div>
 </dd>
+<dt><a href="org/checkerframework/checker/test/junit/CheckerVersionOutputTest.html#readVersion()" class="member-name-link">readVersion()</a> - Method in class org.checkerframework.checker.test.junit.<a href="org/checkerframework/checker/test/junit/CheckerVersionOutputTest.html" title="class in org.checkerframework.checker.test.junit">CheckerVersionOutputTest</a></dt>
+<dd>
+<div class="block">Computes the expected version.</div>
+</dd>
 <dt><a href="org/checkerframework/afu/scenelib/Annotations.html#rebuild(org.checkerframework.afu.scenelib.Annotation)" class="member-name-link">rebuild(Annotation)</a> - Static method in class org.checkerframework.afu.scenelib.<a href="org/checkerframework/afu/scenelib/Annotations.html" title="class in org.checkerframework.afu.scenelib">Annotations</a></dt>
 <dd>
 <div class="block">Clones the annotation <code>a</code> using the factory <code>af</code> by iterating through its fields
@@ -33379,6 +33482,10 @@ loadScripts(document, 'script');</script>
 <div class="block">A <a href="org/checkerframework/afu/scenelib/el/RelativeLocation.html" title="class in org.checkerframework.afu.scenelib.el"><code>RelativeLocation</code></a> holds location information for a instanceof, cast, or new: either the
  bytecode offset or the source code index.</div>
 </dd>
+<dt><a href="org/checkerframework/framework/source/CheckerVersionTest.html#release()" class="member-name-link">release()</a> - Method in class org.checkerframework.framework.source.<a href="org/checkerframework/framework/source/CheckerVersionTest.html" title="class in org.checkerframework.framework.source">CheckerVersionTest</a></dt>
+<dd>
+<div class="block">The version of a release is only its number.</div>
+</dd>
 <dt><a href="org/checkerframework/checker/lock/qual/ReleasesNoLocks.html" class="type-name-link" title="annotation interface in org.checkerframework.checker.lock.qual">ReleasesNoLocks</a> - Annotation Interface in <a href="org/checkerframework/checker/lock/qual/package-summary.html">org.checkerframework.checker.lock.qual</a></dt>
 <dd>
 <div class="block">The method maintains a strictly nondecreasing lock held count on the current thread for any locks
@@ -33745,6 +33852,10 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">Report all instantiations of a class/interface that has this annotation, including any subclass.</div>
 </dd>
+<dt><a href="org/checkerframework/checker/test/junit/InvalidBooleanOptionTest.html#reportedOnce()" class="member-name-link">reportedOnce()</a> - Method in class org.checkerframework.checker.test.junit.<a href="org/checkerframework/checker/test/junit/InvalidBooleanOptionTest.html" title="class in org.checkerframework.checker.test.junit">InvalidBooleanOptionTest</a></dt>
+<dd>
+<div class="block">An option that is used for every method call and at the end is reported only once.</div>
+</dd>
 <dt><a href="org/checkerframework/checker/resourceleak/ResourceLeakChecker.html#reportError(java.lang.Object,java.lang.String,java.lang.Object...)" class="member-name-link">reportError(Object, String, Object...)</a> - Method in class org.checkerframework.checker.resourceleak.<a href="org/checkerframework/checker/resourceleak/ResourceLeakChecker.html" title="class in org.checkerframework.checker.resourceleak">ResourceLeakChecker</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="org/checkerframework/framework/source/SourceChecker.html#reportError(java.lang.Object,java.lang.String,java.lang.Object...)" class="member-name-link">reportError(Object, String, Object...)</a> - Method in class org.checkerframework.framework.source.<a href="org/checkerframework/framework/source/SourceChecker.html" title="class in org.checkerframework.framework.source">SourceChecker</a></dt>
@@ -34013,6 +34124,10 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="org/checkerframework/javacutil/Resolver.html#%3Cinit%3E(javax.annotation.processing.ProcessingEnvironment)" class="member-name-link">Resolver(ProcessingEnvironment)</a> - Constructor for class org.checkerframework.javacutil.<a href="org/checkerframework/javacutil/Resolver.html" title="class in org.checkerframework.javacutil">Resolver</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="org/checkerframework/checker/test/junit/InvalidBooleanOptionTest.html#resolveReflection()" class="member-name-link">resolveReflection()</a> - Method in class org.checkerframework.checker.test.junit.<a href="org/checkerframework/checker/test/junit/InvalidBooleanOptionTest.html" title="class in org.checkerframework.checker.test.junit">InvalidBooleanOptionTest</a></dt>
+<dd>
+<div class="block">The Value Checker never resolves reflection.</div>
+</dd>
 <dt><a href="org/checkerframework/common/reflection/DefaultReflectionResolver.html#resolveReflectiveCall(org.checkerframework.framework.type.AnnotatedTypeFactory,com.sun.source.tree.MethodInvocationTree,org.checkerframework.framework.type.AnnotatedTypeFactory.ParameterizedExecutableType)" class="member-name-link">resolveReflectiveCall(AnnotatedTypeFactory, MethodInvocationTree, AnnotatedTypeFactory.ParameterizedExecutableType)</a> - Method in class org.checkerframework.common.reflection.<a href="org/checkerframework/common/reflection/DefaultReflectionResolver.html" title="class in org.checkerframework.common.reflection">DefaultReflectionResolver</a></dt>
 <dd>&nbsp;</dd>
 <dt><a href="org/checkerframework/common/reflection/ReflectionResolver.html#resolveReflectiveCall(org.checkerframework.framework.type.AnnotatedTypeFactory,com.sun.source.tree.MethodInvocationTree,org.checkerframework.framework.type.AnnotatedTypeFactory.ParameterizedExecutableType)" class="member-name-link">resolveReflectiveCall(AnnotatedTypeFactory, MethodInvocationTree, AnnotatedTypeFactory.ParameterizedExecutableType)</a> - Method in interface org.checkerframework.common.reflection.<a href="org/checkerframework/common/reflection/ReflectionResolver.html" title="interface in org.checkerframework.common.reflection">ReflectionResolver</a></dt>
@@ -36456,7 +36571,7 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="org/checkerframework/common/basetype/BaseTypeVisitor.html#showchecks" class="member-name-link">showchecks</a> - Variable in class org.checkerframework.common.basetype.<a href="org/checkerframework/common/basetype/BaseTypeVisitor.html" title="class in org.checkerframework.common.basetype">BaseTypeVisitor</a></dt>
 <dd>
-<div class="block">True if "-Ashowchecks" was passed on the command line.</div>
+<div class="block">True if "-Ashowchecks" is enabled.</div>
 </dd>
 <dt><a href="org/checkerframework/dataflow/cfg/visualize/CFGVisualizer.html#shutdown()" class="member-name-link">shutdown()</a> - Method in interface org.checkerframework.dataflow.cfg.visualize.<a href="org/checkerframework/dataflow/cfg/visualize/CFGVisualizer.html" title="interface in org.checkerframework.dataflow.cfg.visualize">CFGVisualizer</a></dt>
 <dd>
@@ -36882,6 +36997,14 @@ loadScripts(document, 'script');</script>
 <dt><a href="org/checkerframework/common/basetype/BaseTypeVisitor.html#slowTypecheckingTree" class="member-name-link">slowTypecheckingTree</a> - Variable in class org.checkerframework.common.basetype.<a href="org/checkerframework/common/basetype/BaseTypeVisitor.html" title="class in org.checkerframework.common.basetype">BaseTypeVisitor</a></dt>
 <dd>
 <div class="block">The tree of the most recent "slow typechecking" warning.</div>
+</dd>
+<dt><a href="org/checkerframework/framework/source/CheckerVersionTest.html#snapshot()" class="member-name-link">snapshot()</a> - Method in class org.checkerframework.framework.source.<a href="org/checkerframework/framework/source/CheckerVersionTest.html" title="class in org.checkerframework.framework.source">CheckerVersionTest</a></dt>
+<dd>
+<div class="block">The version of a snapshot names the commit.</div>
+</dd>
+<dt><a href="org/checkerframework/framework/source/CheckerVersionTest.html#snapshotOfBranch()" class="member-name-link">snapshotOfBranch()</a> - Method in class org.checkerframework.framework.source.<a href="org/checkerframework/framework/source/CheckerVersionTest.html" title="class in org.checkerframework.framework.source">CheckerVersionTest</a></dt>
+<dd>
+<div class="block">The version of a snapshot names the branch, if one was checked out.</div>
 </dd>
 <dt><a href="org/checkerframework/afu/scenelib/el/AnnotationDef.html#source" class="member-name-link">source</a> - Variable in class org.checkerframework.afu.scenelib.el.<a href="org/checkerframework/afu/scenelib/el/AnnotationDef.html" title="class in org.checkerframework.afu.scenelib.el">AnnotationDef</a></dt>
 <dd>
@@ -37516,6 +37639,10 @@ loadScripts(document, 'script');</script>
 <dd>&nbsp;</dd>
 <dt><a href="org/checkerframework/afu/scenelib/toys/SubAnnotation.html" class="type-name-link" title="annotation interface in org.checkerframework.afu.scenelib.toys">SubAnnotation</a> - Annotation Interface in <a href="org/checkerframework/afu/scenelib/toys/package-summary.html">org.checkerframework.afu.scenelib.toys</a></dt>
 <dd>&nbsp;</dd>
+<dt><a href="org/checkerframework/checker/test/junit/InvalidBooleanOptionTest.html#subcheckers()" class="member-name-link">subcheckers()</a> - Method in class org.checkerframework.checker.test.junit.<a href="org/checkerframework/checker/test/junit/InvalidBooleanOptionTest.html" title="class in org.checkerframework.checker.test.junit">InvalidBooleanOptionTest</a></dt>
+<dd>
+<div class="block">Options that are read to determine the subcheckers, before an error can be reported.</div>
+</dd>
 <dt><a href="org/checkerframework/framework/type/GenericAnnotatedTypeFactory.html#subcheckerSharedCFG" class="member-name-link">subcheckerSharedCFG</a> - Variable in class org.checkerframework.framework.type.<a href="org/checkerframework/framework/type/GenericAnnotatedTypeFactory.html" title="class in org.checkerframework.framework.type">GenericAnnotatedTypeFactory</a></dt>
 <dd>
 <div class="block">Subcheckers share the same ControlFlowGraph for each analyzed code statement.</div>
@@ -40389,6 +40516,10 @@ loadScripts(document, 'script');</script>
 <dd>
 <div class="block">The annotated type factory.</div>
 </dd>
+<dt><a href="org/checkerframework/checker/test/junit/InvalidBooleanOptionTest.html#typeFactory()" class="member-name-link">typeFactory()</a> - Method in class org.checkerframework.checker.test.junit.<a href="org/checkerframework/checker/test/junit/InvalidBooleanOptionTest.html" title="class in org.checkerframework.checker.test.junit">InvalidBooleanOptionTest</a></dt>
+<dd>
+<div class="block">An option that a type factory reads.</div>
+</dd>
 <dt><a href="org/checkerframework/framework/test/junit/ConcurrentCompilationTest.html#typeFactoryIsFreed()" class="member-name-link">typeFactoryIsFreed()</a> - Method in class org.checkerframework.framework.test.junit.<a href="org/checkerframework/framework/test/junit/ConcurrentCompilationTest.html" title="class in org.checkerframework.framework.test.junit">ConcurrentCompilationTest</a></dt>
 <dd>
 <div class="block">Tests that a finished compilation does not stay in memory: no static field leads to its type
@@ -41769,7 +41900,7 @@ loadScripts(document, 'script');</script>
 </dd>
 <dt><a href="org/checkerframework/checker/calledmethods/CalledMethodsChecker.html#USE_VALUE_CHECKER" class="member-name-link">USE_VALUE_CHECKER</a> - Static variable in class org.checkerframework.checker.calledmethods.<a href="org/checkerframework/checker/calledmethods/CalledMethodsChecker.html" title="class in org.checkerframework.checker.calledmethods">CalledMethodsChecker</a></dt>
 <dd>
-<div class="block">If this option is supplied, use the Value Checker to reduce false positives when analyzing
+<div class="block">If this option is enabled, use the Value Checker to reduce false positives when analyzing
  calls to the AWS SDK.</div>
 </dd>
 <dt><a href="org/checkerframework/framework/source/SourceChecker.html#useAllcheckersPrefix" class="member-name-link">useAllcheckersPrefix</a> - Variable in class org.checkerframework.framework.source.<a href="org/checkerframework/framework/source/SourceChecker.html" title="class in org.checkerframework.framework.source">SourceChecker</a></dt>
@@ -43100,6 +43231,10 @@ the order they are declared.</div>
 <dt><a href="org/checkerframework/framework/stubifier/BinaryStubWriter.html#VERSION" class="member-name-link">VERSION</a> - Static variable in class org.checkerframework.framework.stubifier.<a href="org/checkerframework/framework/stubifier/BinaryStubWriter.html" title="class in org.checkerframework.framework.stubifier">BinaryStubWriter</a></dt>
 <dd>
 <div class="block">Format version of the binary stub file.</div>
+</dd>
+<dt><a href="org/checkerframework/checker/test/junit/CheckerVersionOutputTest.html#versionOption()" class="member-name-link">versionOption()</a> - Method in class org.checkerframework.checker.test.junit.<a href="org/checkerframework/checker/test/junit/CheckerVersionOutputTest.html" title="class in org.checkerframework.checker.test.junit">CheckerVersionOutputTest</a></dt>
+<dd>
+<div class="block">Tests <code>-Aversion</code>.</div>
 </dd>
 <dt><a href="org/checkerframework/dataflow/expression/ViewpointAdaptJavaExpression.html#viewpointAdapt(org.checkerframework.dataflow.expression.JavaExpression,java.util.List)" class="member-name-link">viewpointAdapt(JavaExpression, List&lt;JavaExpression&gt;)</a> - Static method in class org.checkerframework.dataflow.expression.<a href="org/checkerframework/dataflow/expression/ViewpointAdaptJavaExpression.html" title="class in org.checkerframework.dataflow.expression">ViewpointAdaptJavaExpression</a></dt>
 <dd>
@@ -46822,7 +46957,7 @@ the order they are declared.</div>
 </dd>
 <dt><a href="org/checkerframework/common/basetype/BaseTypeVisitor.html#warnRedundantAnnotations" class="member-name-link">warnRedundantAnnotations</a> - Variable in class org.checkerframework.common.basetype.<a href="org/checkerframework/common/basetype/BaseTypeVisitor.html" title="class in org.checkerframework.common.basetype">BaseTypeVisitor</a></dt>
 <dd>
-<div class="block">True if "-AwarnRedundantAnnotations" was passed on the command line.</div>
+<div class="block">True if "-AwarnRedundantAnnotations" is enabled.</div>
 </dd>
 <dt><a href="org/checkerframework/common/basetype/BaseTypeVisitor.html#warnRedundantAnnotations(com.sun.source.tree.Tree,org.checkerframework.framework.type.AnnotatedTypeMirror)" class="member-name-link">warnRedundantAnnotations(Tree, AnnotatedTypeMirror)</a> - Method in class org.checkerframework.common.basetype.<a href="org/checkerframework/common/basetype/BaseTypeVisitor.html" title="class in org.checkerframework.common.basetype">BaseTypeVisitor</a></dt>
 <dd>
